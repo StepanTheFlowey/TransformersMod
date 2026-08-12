@@ -44,7 +44,6 @@ public final class TFTextureHelper {
 
 	public static boolean isBoundTexture(final ResourceLocation resourceLocation) {
 		final ITextureObject texture = Minecraft.getMinecraft().getTextureManager().getTexture(resourceLocation);
-
 		return texture != null && texture.getGlTextureId() == GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
 	}
 }

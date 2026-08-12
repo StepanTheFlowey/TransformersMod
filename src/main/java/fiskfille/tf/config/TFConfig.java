@@ -5,9 +5,8 @@ import fiskfille.tf.common.transformer.base.Transformer;
 import net.minecraftforge.common.config.Configuration;
 
 import java.util.HashMap;
-import java.util.Map;
 
-public class TFConfig {
+public final class TFConfig {
 	private static final String CATEGORY_GENERAL = "Options";
 	private static final String CATEGORY_AESTHETIC = "Aesthetic";
 	private static final String CATEGORY_PROJECTILES = "Projectiles";
@@ -22,7 +21,7 @@ public class TFConfig {
 	public static boolean oldPortalRender;
 	public static int controlPanelMaxRange;
 
-	public static Map<Transformer, Boolean> canTransform = new HashMap<>();
+	public static HashMap<Transformer, Boolean> canTransform = new HashMap<>();
 
 	public static Configuration configFile;
 
@@ -45,9 +44,5 @@ public class TFConfig {
 			final String name = transformer.getName();
 			canTransform.put(transformer, config.getBoolean("Can Transform As " + name, CATEGORY_TRANSFORMATION, true, "If false, you will not be able to transform as " + name + ". Useful for servers."));
 		}
-	}
-
-	public static Boolean canTransform(final Transformer transformer) {
-		return transformer != null ? TFConfig.canTransform.get(transformer) : true;
 	}
 }

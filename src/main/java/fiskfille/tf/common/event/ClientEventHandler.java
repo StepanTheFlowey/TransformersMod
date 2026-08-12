@@ -514,7 +514,6 @@ public class ClientEventHandler {
 							modelRenderer.setRotationAngles(bipedLegs2[i].rotateAngleX, bipedLegs2[i].rotateAngleY, bipedLegs2[i].rotateAngleZ);
 
 							modelRenderer.render(0.0625F);
-
 							GL11.glPopMatrix();
 						}
 					}

@@ -5,7 +5,7 @@ import fiskfille.tf.common.transformer.base.Transformer;
 
 import java.util.HashMap;
 
-public class TFModelRegistry {
+public final class TFModelRegistry {
 	private static final HashMap<Transformer, TransformerModel> models = new HashMap<>();
 
 	public static void registerModel(final Transformer transformer, final TransformerModel model) {
