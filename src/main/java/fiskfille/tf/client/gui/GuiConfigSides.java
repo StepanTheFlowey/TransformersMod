@@ -33,11 +33,11 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import net.minecraftforge.client.ForgeHooksClient;
 import net.minecraftforge.common.util.ForgeDirection;
+import org.joml.Vector3d;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 import org.lwjgl.opengl.GL14;
 
-import javax.vecmath.Vector3d;
 import java.util.List;
 
 @SideOnly(Side.CLIENT)
@@ -59,7 +59,7 @@ public class GuiConfigSides extends GuiContainerTF {
 
 		world = tile.getWorldObj();
 		renderBlocks = new RenderBlocks(world);
-		camera = new Vector3d(-machine.xCoord - 0.5F, -machine.yCoord - 0.5F, -machine.zCoord - 0.5F);
+		camera = new Vector3d(-machine.xCoord - 0.5D, -machine.yCoord - 0.5D, -machine.zCoord - 0.5D);
 		configurables.add(new DimensionalCoords(tile));
 	}
 

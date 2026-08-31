@@ -11,9 +11,9 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
+import org.joml.Vector4d;
 import org.lwjgl.opengl.GL11;
 
-import javax.vecmath.Vector4d;
 import java.util.HashMap;
 import java.util.Map;
 
