@@ -122,7 +122,7 @@ public class GuiColorPresets extends GuiScreen {
 			for(final ColorPreset preset : presets) {
 				if(mouseX >= preset.posX && mouseX < preset.posX + 50 && mouseY >= preset.posY && mouseY < preset.posY + 50) {
 					GuiColor.layerColors[0] = TFRenderHelper.hexToRGB(preset.primaryColor);
-					GuiColor.layerColors[2] = TFRenderHelper.hexToRGB(preset.secondaryColor);
+					GuiColor.layerColors[1] = TFRenderHelper.hexToRGB(preset.secondaryColor);
 					GuiColor.fromPresetMenu = true;
 
 					mc.displayGuiScreen(parent);
@@ -239,7 +239,9 @@ public class GuiColorPresets extends GuiScreen {
 				GL11.glRotatef((ticks + partialTicks) / 2, 0, 1, 0);
 				RenderManager.instance.playerViewY = 180;
 				TFRenderHelper.startGlScissor(width / 2 - 200, height / 6, 100, 150);
+
 				RenderManager.instance.renderEntityWithPosYaw(entity, 0, 0, 0, 0, 1);
+
 				TFRenderHelper.endGlScissor();
 				GL11.glPopMatrix();
 				RenderHelper.disableStandardItemLighting();
