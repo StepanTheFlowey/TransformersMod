@@ -8,7 +8,6 @@ import fiskfille.tf.client.model.transformer.ModelCloudtrap;
 import fiskfille.tf.client.model.transformer.ModelTransformerBase;
 import fiskfille.tf.client.model.transformer.vehicle.ModelCloudtrapVehicle;
 import fiskfille.tf.client.model.transformer.vehicle.ModelVehicleBase;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
@@ -87,8 +86,8 @@ public class TFModelCloudtrap extends TransformerModel {
 	}
 
 	@Override
-	public ResourceLocation getTexture(final Entity entity, final String suffix) {
-		return new ResourceLocation(TransformersMod.MODID, String.format("textures/models/cloudtrap/cloudtrap%s.png", suffix));
+	public ResourceLocation getTexture(final String suffix) {
+		return new ResourceLocation(TransformersMod.MODID, "textures/models/cloudtrap/cloudtrap" + suffix + ".png");
 	}
 
 	@Override

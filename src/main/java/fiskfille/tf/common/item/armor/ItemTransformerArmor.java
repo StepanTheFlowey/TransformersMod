@@ -80,7 +80,7 @@ public abstract class ItemTransformerArmor extends ItemArmor implements ISpecial
 
 	@Override
 	public String getArmorTexture(final ItemStack stack, final Entity entity, final int slot, final String type) {
-		return TFModelRegistry.getModel(getTransformer()).getTexture(entity, "").toString();
+		return TFModelRegistry.getModel(getTransformer()).getTexture("").toString();
 	}
 
 	@Override

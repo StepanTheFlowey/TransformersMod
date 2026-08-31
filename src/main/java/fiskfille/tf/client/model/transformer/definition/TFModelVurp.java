@@ -9,7 +9,6 @@ import fiskfille.tf.client.model.transformer.ModelVurp;
 import fiskfille.tf.client.model.transformer.stealth.ModelVurpStealth;
 import fiskfille.tf.client.model.transformer.vehicle.ModelVehicleBase;
 import fiskfille.tf.client.model.transformer.vehicle.ModelVurpVehicle;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
@@ -91,8 +90,8 @@ public class TFModelVurp extends TransformerModel {
 	}
 
 	@Override
-	public ResourceLocation getTexture(final Entity entity, final String suffix) {
-		return new ResourceLocation(TransformersMod.MODID, String.format("textures/models/vurp/vurp%s.png", suffix));
+	public ResourceLocation getTexture(final String suffix) {
+		return new ResourceLocation(TransformersMod.MODID, "textures/models/vurp/vurp" + suffix + ".png");
 	}
 
 	@Override

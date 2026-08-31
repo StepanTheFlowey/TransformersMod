@@ -8,7 +8,6 @@ import fiskfille.tf.client.model.transformer.ModelPurge;
 import fiskfille.tf.client.model.transformer.ModelTransformerBase;
 import fiskfille.tf.client.model.transformer.vehicle.ModelPurgeVehicle;
 import fiskfille.tf.client.model.transformer.vehicle.ModelVehicleBase;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
@@ -84,8 +83,8 @@ public class TFModelPurge extends TransformerModel {
 	}
 
 	@Override
-	public ResourceLocation getTexture(final Entity entity, final String suffix) {
-		return new ResourceLocation(TransformersMod.MODID, String.format("textures/models/purge/purge%s.png", suffix));
+	public ResourceLocation getTexture(final String suffix) {
+		return new ResourceLocation(TransformersMod.MODID, "textures/models/purge/purge" + suffix + ".png");
 	}
 
 	@Override

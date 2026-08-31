@@ -6,7 +6,6 @@ import fiskfille.tf.client.model.tools.ModelRendererTF;
 import fiskfille.tf.client.model.transformer.ModelTransformerBase;
 import fiskfille.tf.client.model.transformer.vehicle.ModelVehicleBase;
 import fiskfille.tf.helper.TFHelper;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
@@ -32,7 +31,7 @@ public abstract class TransformerModel {
 
 	public abstract ModelRendererTF getHead();
 
-	public abstract ResourceLocation getTexture(Entity entity, String suffix);
+	public abstract ResourceLocation getTexture(final String suffix);
 
 	public abstract float getFootHeight();
 

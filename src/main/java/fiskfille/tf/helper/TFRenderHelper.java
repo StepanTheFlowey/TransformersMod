@@ -81,26 +81,26 @@ public final class TFRenderHelper {
 
 				final TextureManager textureManager = Minecraft.getMinecraft().getTextureManager();
 				if(TFArmorDyeHelper.isDyed(item)) {
-					textureManager.bindTexture(tfModel.getTexture(null, "_primary"));
+					textureManager.bindTexture(tfModel.getTexture("_primary"));
 					TFRenderHelper.glColor(TFArmorDyeHelper.getPrimaryColor(item));
 					model.render(0.0625F);
 
-					textureManager.bindTexture(tfModel.getTexture(null, "_secondary"));
+					textureManager.bindTexture(tfModel.getTexture("_secondary"));
 					TFRenderHelper.glColor(TFArmorDyeHelper.getSecondaryColor(item));
 					model.render(0.0625F);
 
-					textureManager.bindTexture(tfModel.getTexture(null, "_base"));
+					textureManager.bindTexture(tfModel.getTexture("_base"));
 					GL11.glColor3f(1, 1, 1);
 				}
 				else {
-					textureManager.bindTexture(tfModel.getTexture(null, ""));
+					textureManager.bindTexture(tfModel.getTexture(""));
 				}
 
 				model.render(0.0625F);
 
 				if(tfModel.hasLightsLayer()) {
 					setLighting(LIGHTING_LUMINOUS);
-					textureManager.bindTexture(tfModel.getTexture(null, "_lights"));
+					textureManager.bindTexture(tfModel.getTexture("_lights"));
 					model.render(0.0625F);
 					resetLighting();
 				}

@@ -57,25 +57,25 @@ public final class RenderItemArmor implements IItemRenderer {
 
 		final TextureManager textureManager = Minecraft.getMinecraft().getTextureManager();
 		if(TFArmorDyeHelper.isDyed(item)) {
-			textureManager.bindTexture(tfModel.getTexture(null, "_primary"));
+			textureManager.bindTexture(tfModel.getTexture("_primary"));
 			TFRenderHelper.glColor(TFArmorDyeHelper.getPrimaryColor(item));
 			renderArmor(type, model);
 
-			textureManager.bindTexture(tfModel.getTexture(null, "_secondary"));
+			textureManager.bindTexture(tfModel.getTexture("_secondary"));
 			TFRenderHelper.glColor(TFArmorDyeHelper.getSecondaryColor(item));
 			renderArmor(type, model);
 
-			textureManager.bindTexture(tfModel.getTexture(null, "_base"));
+			textureManager.bindTexture(tfModel.getTexture("_base"));
 			GL11.glColor3f(1, 1, 1);
 		}
 		else {
-			textureManager.bindTexture(tfModel.getTexture(null, ""));
+			textureManager.bindTexture(tfModel.getTexture(""));
 		}
 
 		renderArmor(type, model);
 
 		if(tfModel.hasLightsLayer()) {
-			textureManager.bindTexture(tfModel.getTexture(null, "_lights"));
+			textureManager.bindTexture(tfModel.getTexture("_lights"));
 			TFRenderHelper.setLighting(TFRenderHelper.LIGHTING_LUMINOUS);
 			renderArmor(type, model);
 			TFRenderHelper.resetLighting();
