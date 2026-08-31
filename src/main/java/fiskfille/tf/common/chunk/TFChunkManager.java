@@ -12,7 +12,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
-public class TFChunkManager {
+public final class TFChunkManager {
 	private static final HashMap<World, LinkedList<Ticket>> ticketsForWorld = new HashMap<>();
 	private static final HashMap<ForcedChunk, Integer> chunkForcers = new HashMap<>();
 
