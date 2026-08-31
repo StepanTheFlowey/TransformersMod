@@ -30,14 +30,8 @@ public final class TFModelHelper {
 	 *
 	 * @param model
 	 * @param entity
-	 * @param limbSwing
-	 * @param limbSwingAmount
-	 * @param ticks
-	 * @param rotationYaw
-	 * @param rotationPitch
-	 * @param scale
 	 */
-	public static void renderBipedPre(final ModelBiped model, final Entity entity, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final float scale) {
+	public static void renderBipedPre(final ModelBiped model, final Entity entity) {
 		ModelOffset offset = TFModelHelper.getOffsets(entity);
 
 		if(!offset.isInitialized()) {

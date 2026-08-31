@@ -5,17 +5,15 @@ import cpw.mods.fml.relauncher.SideOnly;
 import fiskfille.tf.helper.TFHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.AbstractClientPlayer;
-import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.entity.RenderPlayer;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.inventory.Slot;
 import net.minecraft.util.MathHelper;
 import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
-public final class ASMHooksClient {
+public final class Hooks {
 	public static int getBrightnessForRender(final Entity entity) {
 		if(entity instanceof EntityPlayer) {
 			final float scale = TFHelper.getHeight((EntityPlayer) entity) / 1.8F;
@@ -34,11 +32,7 @@ public final class ASMHooksClient {
 		GL11.glTranslated(x, y, z);
 	}
 
-	public static double getScaledSneakOffset(final EntityPlayer player) {
-		return 0.125D;
-	}
-
-	public static void renderSlotPost(final GuiContainer gui, final Slot slot) {
+	public static void renderSlotPost() {
 		OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, GL11.GL_ONE, GL11.GL_ZERO);
 	}
 }

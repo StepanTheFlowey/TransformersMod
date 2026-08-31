@@ -3,7 +3,6 @@ package fiskfille.tf.asm.transformers;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import fiskfille.tf.asm.TFTranslator;
-import org.objectweb.asm.tree.FieldNode;
 import org.objectweb.asm.tree.MethodNode;
 
 import java.util.List;
@@ -38,11 +37,6 @@ public abstract class ClassTransformerMethodProcess extends ClassTransformerBase
 	}
 
 	public abstract void processMethod(MethodNode method);
-
-	@Override
-	public boolean processFields(final List<FieldNode> fields) {
-		return true;
-	}
 
 	@Override
 	public void setupMappings() {
