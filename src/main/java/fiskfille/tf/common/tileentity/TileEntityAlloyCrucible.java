@@ -22,6 +22,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.Vec3;
 import net.minecraftforge.common.util.Constants.NBT;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
@@ -132,7 +133,7 @@ public final class TileEntityAlloyCrucible extends TileEntityMachineContainer im
 	}
 
 	public ItemStack[] getStacksToSmelt() {
-		final LinkedList<ItemStack> list = Lists.newLinkedList();
+		final LinkedList<ItemStack> list = new LinkedList<>();
 
 		if(smeltingMode != EnumSmeltingMode.FURNACE) {
 			for(int i = 0; i < 3; ++i) {
@@ -206,7 +207,7 @@ public final class TileEntityAlloyCrucible extends TileEntityMachineContainer im
 						inventory[3].stackSize += result.stackSize;
 					}
 
-					final List<ItemStack> list = Lists.newArrayList(getStacksToSmelt());
+					final ArrayList<ItemStack> list = Lists.newArrayList(getStacksToSmelt());
 
 					for(int i = 0; i < 3; ++i) {
 						if(inventory[i] != null && list.contains(inventory[i])) {

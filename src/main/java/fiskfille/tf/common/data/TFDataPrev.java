@@ -30,10 +30,6 @@ public class TFDataPrev extends TFData {
 	}
 
 	@Override
-	public void incr(final EntityPlayer player, final Object value) {
-	}
-
-	@Override
 	public void incrWithoutNotify(final EntityPlayer player, final Object value) {
 	}
 }

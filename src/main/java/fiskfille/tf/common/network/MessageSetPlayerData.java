@@ -11,6 +11,7 @@ import io.netty.buffer.ByteBuf;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 
+import java.util.HashMap;
 import java.util.Map;
 
 public class MessageSetPlayerData extends MessageSyncBase {
@@ -18,7 +19,7 @@ public class MessageSetPlayerData extends MessageSyncBase {
 
 	public MessageSetPlayerData() {}
 
-	public MessageSetPlayerData(final EntityPlayer player, final Map<TFData, Object> data) {
+	public MessageSetPlayerData(final EntityPlayer player, final HashMap<TFData, Object> data) {
 		super(player);
 		id = player.getEntityId();
 		playerData = data;
@@ -39,7 +40,7 @@ public class MessageSetPlayerData extends MessageSyncBase {
 	public static class Handler implements IMessageHandler<MessageSetPlayerData, IMessage> {
 		@Override
 		public IMessage onMessage(final MessageSetPlayerData message, final MessageContext ctx) {
-			final Map<TFData, Object> playerData = message.playerData;
+			final HashMap<TFData, Object> playerData = message.playerData;
 
 			if(ctx.side.isClient()) {
 				final Entity entity = TransformersMod.proxy.getPlayer().worldObj.getEntityByID(message.id);

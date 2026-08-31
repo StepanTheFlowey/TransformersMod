@@ -2,7 +2,6 @@ package fiskfille.tf.common.data;
 
 import com.google.common.base.Predicate;
 import com.google.common.base.Predicates;
-import com.google.common.collect.Lists;
 import fiskfille.tf.TransformersAPI;
 import fiskfille.tf.common.achievement.TFAchievements;
 import fiskfille.tf.common.event.PlayerTransformEvent;
@@ -17,8 +16,8 @@ import net.minecraft.nbt.*;
 import net.minecraftforge.common.MinecraftForge;
 
 import java.lang.reflect.Field;
-import java.util.List;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 import static fiskfille.tf.common.data.TFPredicates.*;
 
@@ -37,7 +36,7 @@ public class TFData<T> {
 	public static final TFData<Transformer> PREV_TRANSFORMER = new TFData<>(null, Predicates.alwaysTrue());
 	public static final TFData<Float> PREV_NITRO = new TFData<>(1F, Predicates.alwaysTrue());
 
-	public static final List<TFData<?>> VALUES = Lists.newArrayList();
+	public static final ArrayList<TFData<?>> VALUES = new ArrayList<>();
 
 	static {
 		for(final Field field : TFData.class.getFields()) {
@@ -69,10 +68,10 @@ public class TFData<T> {
 		this.defaultValue = defaultValue;
 	}
 
-	public static void writeToNBT(final NBTTagCompound nbt, final Map<TFData, Object> data) {
+	public static void writeToNBT(final NBTTagCompound nbt, final HashMap<TFData, Object> data) {
 		final NBTTagCompound nbttagcompound = new NBTTagCompound();
 
-		for(final Map.Entry<TFData, Object> e : data.entrySet()) {
+		for(final HashMap.Entry<TFData, Object> e : data.entrySet()) {
 			if(e.getKey().save) {
 				Object obj = e.getValue();
 
@@ -87,7 +86,7 @@ public class TFData<T> {
 		nbt.setTag("DataArray", nbttagcompound);
 	}
 
-	public static Map<TFData, Object> readFromNBT(final NBTTagCompound nbt, final Map<TFData, Object> data) {
+	public static HashMap<TFData, Object> readFromNBT(final NBTTagCompound nbt, final HashMap<TFData, Object> data) {
 		final NBTTagCompound nbttagcompound = nbt.getCompoundTag("DataArray");
 
 		for(final TFData<?> type : TFData.VALUES) {
@@ -137,78 +136,45 @@ public class TFData<T> {
 
 	public boolean setWithoutNotify(final EntityPlayer player, final T value) {
 		if(get(player) == null || !get(player).equals(value)) {
-//            if (canSet.apply(player))
-			{
-				if(this == ALT_MODE) {
-					if(!MinecraftForge.EVENT_BUS.post(new PlayerTransformEvent(player, TFHelper.getTransformer(player), (Integer) value, STEALTH_FORCE.get(player)))) {
-						player.triggerAchievement(TFAchievements.transform);
+			if(this == ALT_MODE) {
+				if(!MinecraftForge.EVENT_BUS.post(new PlayerTransformEvent(player, TFHelper.getTransformer(player), (Integer) value, STEALTH_FORCE.get(player)))) {
+					player.triggerAchievement(TFAchievements.transform);
 
-						if((Integer) value == -1) {
-							STEALTH_FORCE.setWithoutNotify(player, false);
-						}
-					}
-					else {
-						return false;
+					if((Integer) value == -1) {
+						STEALTH_FORCE.setWithoutNotify(player, false);
 					}
 				}
-
-				for(final TFData type : TFData.VALUES) {
-					if(type instanceof TFDataPrev && ((TFDataPrev) type).tracking == this) {
-						TFPlayerData.getData(player).putData(type, get(player));
-					}
+				else {
+					return false;
 				}
-
-				TFPlayerData.getData(player).putData(this, value);
-
-				return true;
 			}
-//            else
-//            {
-//                // reset to default
-//            }
+
+			for(final TFData type : TFData.VALUES) {
+				if(type instanceof TFDataPrev && ((TFDataPrev) type).tracking == this) {
+					TFPlayerData.getData(player).putData(type, get(player));
+				}
+			}
+
+			TFPlayerData.getData(player).putData(this, value);
+
+			return true;
 		}
 
 		return false;
 	}
 
-	public void incr(final EntityPlayer player, final T value) {
-		if(value instanceof Integer) {
-			final Integer i = (Integer) get(player) + (Integer) value;
-			set(player, (T) i);
-		}
-		else if(value instanceof Float) {
-			final Float f = (Float) get(player) + (Float) value;
-			set(player, (T) f);
-		}
-		else if(value instanceof Double) {
-			final Double d = (Double) get(player) + (Double) value;
-			set(player, (T) d);
-		}
-		else if(value instanceof String) {
-			final String s = get(player) + (String) value;
-			set(player, (T) s);
-		}
-		else {
-			throw new RuntimeException("Cannot increment a non-numerical data type unless a String!");
-		}
-	}
-
 	public void incrWithoutNotify(final EntityPlayer player, final T value) {
 		if(value instanceof Integer) {
-			final Integer i = (Integer) get(player) + (Integer) value;
-			setWithoutNotify(player, (T) i);
+			setWithoutNotify(player, (T) ((Integer) ((Integer) get(player) + (Integer) value)));
 		}
 		else if(value instanceof Float) {
-			final Float f = (Float) get(player) + (Float) value;
-			setWithoutNotify(player, (T) f);
+			setWithoutNotify(player, (T) ((Float) ((Float) get(player) + (Float) value)));
 		}
 		else if(value instanceof Double) {
-			final Double d = (Double) get(player) + (Double) value;
-			setWithoutNotify(player, (T) d);
+			setWithoutNotify(player, (T) ((Double) ((Double) get(player) + (Double) value)));
 		}
 		else if(value instanceof String) {
-			final String s = get(player) + (String) value;
-			setWithoutNotify(player, (T) s);
+			setWithoutNotify(player, (T) (get(player) + (String) value));
 		}
 		else {
 			throw new RuntimeException("Cannot increment a non-numerical data type unless a String!");

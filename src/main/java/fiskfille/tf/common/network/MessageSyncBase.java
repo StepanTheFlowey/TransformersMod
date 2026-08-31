@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public abstract class MessageSyncBase implements IMessage {
-	public Map<TFData, Object> playerData;
+	public HashMap<TFData, Object> playerData;
 
 	public MessageSyncBase() {}
 

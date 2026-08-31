@@ -1,7 +1,5 @@
 package fiskfille.tf.common.item;
 
-import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import fiskfille.tf.common.data.TFWorldData;
 import fiskfille.tf.common.event.ItemHandlerEvent;
 import fiskfille.tf.common.event.ItemStitchEvent;
@@ -10,21 +8,21 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
 import java.lang.reflect.Field;
-import java.util.List;
-import java.util.Map;
+import java.util.HashMap;
+import java.util.LinkedList;
 
-public class ItemHandler {
-	private static final Map<Class, String> itemHandlers = Maps.newHashMap();
+public final class ItemHandler {
+	private static final HashMap<Class, String> itemHandlers = new HashMap<>();
 	public static boolean hasInit = false;
 
 	public static void init() {
-		final List<String> names = Lists.newLinkedList();
-		final List<String> domains = Lists.newLinkedList();
+		final LinkedList<String> names = new LinkedList<>();
+		final LinkedList<String> domains = new LinkedList<>();
 
 		MinecraftForge.EVENT_BUS.post(new ItemHandlerEvent.Init(itemHandlers));
 		hasInit = true;
 
-		for(final Map.Entry<Class, String> e : itemHandlers.entrySet()) {
+		for(final HashMap.Entry<Class, String> e : itemHandlers.entrySet()) {
 			for(final Field field : e.getKey().getFields()) {
 				final String s = field.getType().getName();
 
@@ -43,7 +41,7 @@ public class ItemHandler {
 		final TFWorldData data = TFWorldData.get(world);
 		MinecraftForge.EVENT_BUS.post(new ItemStitchEvent.Pre(world));
 
-		for(final Map.Entry<Class, String> e : itemHandlers.entrySet()) {
+		for(final HashMap.Entry<Class, String> e : itemHandlers.entrySet()) {
 			for(final Field field : e.getKey().getFields()) {
 				final String s = field.getType().getName();
 

@@ -17,6 +17,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
 import java.lang.reflect.Constructor;
+import java.util.ArrayList;
 import java.util.List;
 
 public class GuiHandlerTF implements IGuiHandler {
@@ -160,7 +161,7 @@ public class GuiHandlerTF implements IGuiHandler {
 	}
 
 	public static class TFGui {
-		private static final List<TFGui> guis = Lists.newArrayList();
+		private static final List<TFGui> guis = new ArrayList<>();
 		public static TFGui ALLOY_CRUCIBLE;
 		public static TFGui ASSEMBLY_TABLE;
 		public static TFGui DISPLAY_STATION;

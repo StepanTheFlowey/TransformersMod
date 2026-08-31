@@ -1,6 +1,5 @@
 package fiskfille.tf.client.gui;
 
-import com.google.common.collect.Lists;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import fiskfille.tf.TransformersAPI;
@@ -25,7 +24,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
-import java.util.List;
+import java.util.ArrayList;
 
 @SideOnly(Side.CLIENT)
 public class GuiDisplayStation extends GuiContainerTF {
@@ -106,7 +105,7 @@ public class GuiDisplayStation extends GuiContainerTF {
 		drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
 		GuiInventory.func_147046_a(x + 63, y + 85, 30, x + 63 - mouseX, y + 85 - 50 - mouseY, mc.thePlayer);
 
-		final List<Transformer> list = Lists.newArrayList();
+		final ArrayList<Transformer> list = new ArrayList<>();
 		for(int i = 0; i < 4; ++i) {
 			final ItemStack itemstack = tileentity.getStackInSlot(i);
 

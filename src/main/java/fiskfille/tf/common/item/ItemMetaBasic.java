@@ -1,7 +1,5 @@
 package fiskfille.tf.common.item;
 
-import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -15,15 +13,16 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.util.StringUtils;
 import net.minecraft.world.World;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class ItemMetaBasic extends Item {
-	public static Map<String, Integer> subItems = Maps.newHashMap();
+	public static HashMap<String, Integer> subItems = new HashMap<>();
 	public static String[] iconNames;
 	public static String[] iconDomains;
-	public final Map<String, IIcon> mappedIcons = Maps.newHashMap();
+	public final HashMap<String, IIcon> mappedIcons = new HashMap<>();
 
 	public ItemMetaBasic() {
 		setHasSubtypes(true);
@@ -31,9 +30,9 @@ public class ItemMetaBasic extends Item {
 
 	@Override
 	public void getSubItems(final Item item, final CreativeTabs tab, final List list) {
-		final List<Double> list1 = Lists.newArrayList();
+		final ArrayList<Double> list1 = new ArrayList<>();
 
-		for(final Map.Entry<String, Integer> e : subItems.entrySet()) {
+		for(final HashMap.Entry<String, Integer> e : subItems.entrySet()) {
 			list1.add(e.getValue().doubleValue());
 		}
 
@@ -67,7 +66,7 @@ public class ItemMetaBasic extends Item {
 
 	public String getNameFromId(final int id) {
 		if(subItems.containsValue(id)) {
-			for(final Map.Entry<String, Integer> e : subItems.entrySet()) {
+			for(final HashMap.Entry<String, Integer> e : subItems.entrySet()) {
 				if(e.getValue() == id) {
 					return e.getKey();
 				}

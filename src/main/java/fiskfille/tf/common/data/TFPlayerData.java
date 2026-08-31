@@ -7,19 +7,20 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IExtendedEntityProperties;
 
+import java.util.HashMap;
 import java.util.Map;
 
 public class TFPlayerData implements IExtendedEntityProperties {
 	public static final String IDENTIFIER = "TFPlayer";
 
-	public Map<TFData, Object> data = createDataMap();
+	public HashMap<TFData, Object> data = createDataMap();
 
 	public static TFPlayerData getData(final EntityLivingBase player) {
 		return (TFPlayerData) player.getExtendedProperties(IDENTIFIER);
 	}
 
-	private Map<TFData, Object> createDataMap() {
-		final Map<TFData, Object> map = Maps.newHashMap();
+	private HashMap<TFData, Object> createDataMap() {
+		final HashMap<TFData, Object> map = new HashMap<>(TFData.VALUES.size());
 
 		for(final TFData data : TFData.VALUES) {
 			map.put(data, data.defaultValue);
@@ -45,7 +46,7 @@ public class TFPlayerData implements IExtendedEntityProperties {
 		final NBTTagCompound nbttagcompound = compound.getCompoundTag(IDENTIFIER);
 
 		if(nbttagcompound.getBoolean("Saved")) {
-			data = TFData.readFromNBT(nbttagcompound, data);
+			TFData.readFromNBT(nbttagcompound, data);
 		}
 	}
 

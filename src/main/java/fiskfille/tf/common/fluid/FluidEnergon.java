@@ -1,6 +1,5 @@
 package fiskfille.tf.common.fluid;
 
-import com.google.common.collect.Maps;
 import fiskfille.tf.TransformersAPI;
 import fiskfille.tf.common.energon.Energon;
 import fiskfille.tf.common.energon.IEnergon;
@@ -36,7 +35,7 @@ public class FluidEnergon extends Fluid {
 
 	public static FluidStack create(final Energon energon, final int amount) {
 		final FluidStack stack = new FluidStack(TFFluids.energon, amount);
-		final Map<String, Float> ratios = Maps.newHashMap();
+		final HashMap<String, Float> ratios = new HashMap<>();
 
 		for(final Energon energon1 : TransformersAPI.getEnergonTypes()) {
 			ratios.put(energon1.getId(), energon.getId().equals(energon1.getId()) ? 1F : 0);
@@ -48,14 +47,14 @@ public class FluidEnergon extends Fluid {
 	}
 
 	public static void merge(final FluidStack stack1, final FluidStack stack2, final int amount) {
-		Map<String, Float> ratios1 = getRatios(stack1);
-		final Map<String, Float> ratios2 = getRatios(stack2);
+		HashMap<String, Float> ratios1 = getRatios(stack1);
+		final HashMap<String, Float> ratios2 = getRatios(stack2);
 
 		if(stack1.amount == 0) {
 			ratios1 = ratios2;
 		}
 		else {
-			for(final Map.Entry<String, Float> e : ratios1.entrySet()) {
+			for(final HashMap.Entry<String, Float> e : ratios1.entrySet()) {
 				final float f = (float) amount / stack1.amount;
 				e.setValue(e.getValue() * (1 - f) + ratios2.get(e.getKey()) * f);
 			}
@@ -64,7 +63,7 @@ public class FluidEnergon extends Fluid {
 		setRatios(stack1, ratios1);
 	}
 
-	public static void setRatios(final FluidStack stack, final Map<String, Float> ratios) {
+	public static void setRatios(final FluidStack stack, final HashMap<String, Float> ratios) {
 		final NBTTagCompound nbttagcompound = new NBTTagCompound();
 
 		for(final Energon energon : TransformersAPI.getEnergonTypes()) {

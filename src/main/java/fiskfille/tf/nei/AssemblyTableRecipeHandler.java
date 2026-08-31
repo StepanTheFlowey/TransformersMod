@@ -10,7 +10,6 @@ import fiskfille.tf.common.recipe.AssemblyTableCraftingManager;
 import fiskfille.tf.common.recipe.AssemblyTableRecipe;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.util.StatCollector;
 import org.lwjgl.opengl.GL11;
 
@@ -40,17 +39,8 @@ public final class AssemblyTableRecipeHandler extends TemplateRecipeHandler {
 	@Override
 	public void loadCraftingRecipes(final String outputId, final Object... results) {
 		if(outputId.equals("assembly_table")) {
-			for(final IRecipe irecipe : (List<IRecipe>) AssemblyTableCraftingManager.getInstance().getRecipeList()) {
-				CachedAssemblyRecipe recipe = null;
-
-				if(irecipe instanceof AssemblyTableRecipe) {
-					recipe = new CachedAssemblyRecipe((AssemblyTableRecipe) irecipe);
-				}
-
-				if(recipe == null) {
-					continue;
-				}
-
+			for(final AssemblyTableRecipe irecipe : AssemblyTableCraftingManager.getInstance().getRecipeList()) {
+				final CachedAssemblyRecipe recipe = new CachedAssemblyRecipe(irecipe);
 				recipe.computeVisuals();
 				arecipes.add(recipe);
 			}
@@ -66,18 +56,9 @@ public final class AssemblyTableRecipeHandler extends TemplateRecipeHandler {
 			result.setItemDamage(0);
 		}
 
-		for(final IRecipe irecipe : (List<IRecipe>) AssemblyTableCraftingManager.getInstance().getRecipeList()) {
+		for(final AssemblyTableRecipe irecipe : AssemblyTableCraftingManager.getInstance().getRecipeList()) {
 			if(NEIServerUtils.areStacksSameTypeCrafting(irecipe.getRecipeOutput(), result)) {
-				CachedAssemblyRecipe recipe = null;
-
-				if(irecipe instanceof AssemblyTableRecipe) {
-					recipe = new CachedAssemblyRecipe((AssemblyTableRecipe) irecipe);
-				}
-
-				if(recipe == null) {
-					continue;
-				}
-
+				final CachedAssemblyRecipe recipe = new CachedAssemblyRecipe(irecipe);
 				recipe.computeVisuals();
 				arecipes.add(recipe);
 			}
@@ -86,14 +67,10 @@ public final class AssemblyTableRecipeHandler extends TemplateRecipeHandler {
 
 	@Override
 	public void loadUsageRecipes(final ItemStack ingredient) {
-		for(final IRecipe irecipe : (List<IRecipe>) AssemblyTableCraftingManager.getInstance().getRecipeList()) {
-			CachedAssemblyRecipe recipe = null;
+		for(final AssemblyTableRecipe irecipe : AssemblyTableCraftingManager.getInstance().getRecipeList()) {
+			final CachedAssemblyRecipe recipe = new CachedAssemblyRecipe(irecipe);
 
-			if(irecipe instanceof AssemblyTableRecipe) {
-				recipe = new CachedAssemblyRecipe((AssemblyTableRecipe) irecipe);
-			}
-
-			if(recipe == null || !recipe.contains(recipe.ingredients, ingredient.getItem())) {
+			if(!recipe.contains(recipe.ingredients, ingredient.getItem())) {
 				continue;
 			}
 

@@ -18,7 +18,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.*;
 
 import java.util.ArrayList;
-import java.util.Map;
+import java.util.HashMap;
 
 public final class TileEntityEnergonTank extends TileEntityMachineContainer implements IFluidHandlerTF, ISidedInventory, IMultiTile {
 	public TileDataEnergonTank data = new TileDataEnergonTank(16000);
@@ -115,7 +115,7 @@ public final class TileEntityEnergonTank extends TileEntityMachineContainer impl
 				int y = tileBase.yCoord;
 				float f = 0;
 
-				final Map<String, Float> ratios = FluidEnergon.getRatios(mix);
+				final HashMap<String, Float> ratios = FluidEnergon.getRatios(mix);
 				final ArrayList<TileEntityEnergonTank> tiles = new ArrayList<>();
 
 				while(y < worldObj.getHeight() && TFTileHelper.getTileBase(worldObj.getTileEntity(xCoord, y, zCoord)) == tileBase) {
@@ -123,9 +123,9 @@ public final class TileEntityEnergonTank extends TileEntityMachineContainer impl
 					tiles.add(tile);
 
 					if(tile.getTank().getFluid() != null) {
-						final Map<String, Float> ratios1 = FluidEnergon.getRatios(tile.getTank().getFluid());
+						final HashMap<String, Float> ratios1 = FluidEnergon.getRatios(tile.getTank().getFluid());
 
-						for(final Map.Entry<String, Float> e : ratios1.entrySet()) {
+						for(final HashMap.Entry<String, Float> e : ratios1.entrySet()) {
 							ratios.put(e.getKey(), ratios.get(e.getKey()) + e.getValue() * tile.getTank().getFluidAmount());
 						}
 
@@ -136,7 +136,7 @@ public final class TileEntityEnergonTank extends TileEntityMachineContainer impl
 				}
 
 				if(data.getFluid() != null) {
-					for(final Map.Entry<String, Float> e : ratios.entrySet()) {
+					for(final HashMap.Entry<String, Float> e : ratios.entrySet()) {
 						ratios.put(e.getKey(), ratios.get(e.getKey()) / f);
 					}
 

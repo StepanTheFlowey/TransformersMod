@@ -1,6 +1,5 @@
 package fiskfille.tf.common.data;
 
-import com.google.common.collect.Maps;
 import fiskfille.tf.common.item.ItemMetaBasic;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
@@ -10,13 +9,13 @@ import net.minecraft.world.storage.MapStorage;
 import net.minecraftforge.common.util.Constants.NBT;
 
 import java.util.Arrays;
-import java.util.Map;
+import java.util.HashMap;
 
 public class TFWorldData extends WorldSavedData {
 	public static final String KEY = "TFWorld";
 	public static TFWorldData instance;
 
-	public final Map<String, Integer> subItems = Maps.newHashMap();
+	public final HashMap<String, Integer> subItems = new HashMap<>();
 
 	public TFWorldData(final String s) {
 		super(s);
@@ -66,7 +65,7 @@ public class TFWorldData extends WorldSavedData {
 	public void writeToNBT(final NBTTagCompound nbt) {
 		final NBTTagList list = new NBTTagList();
 
-		for(final Map.Entry<String, Integer> e : subItems.entrySet()) {
+		for(final HashMap.Entry<String, Integer> e : subItems.entrySet()) {
 			final NBTTagCompound nbttagcompound = new NBTTagCompound();
 			nbttagcompound.setInteger("id", e.getValue());
 			nbttagcompound.setString("name", e.getKey());

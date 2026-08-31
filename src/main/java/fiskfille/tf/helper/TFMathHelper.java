@@ -1,13 +1,11 @@
 package fiskfille.tf.helper;
 
-import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.util.MathHelper;
 
 import java.awt.*;
-import java.util.List;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 public final class TFMathHelper {
 	public static int[] split(final int number, final int digits, final int m) {
@@ -31,11 +29,11 @@ public final class TFMathHelper {
 		return aint;
 	}
 
-	public static <T> Object getMinKey(final Map<T, Integer> map) {
+	public static <T> Object getMinKey(final HashMap<T, Integer> map) {
 		T minKey = null;
 		int minValue = Integer.MAX_VALUE;
 
-		for(final Map.Entry<T, Integer> e : map.entrySet()) {
+		for(final HashMap.Entry<T, Integer> e : map.entrySet()) {
 			final int value = e.getValue();
 
 			if(value < minValue) {
@@ -48,7 +46,7 @@ public final class TFMathHelper {
 	}
 
 	public static MapColor getClosestMapColor(final int color) {
-		final List<Integer> colors = Lists.newArrayList();
+		final ArrayList<Integer> colors = new ArrayList<>();
 
 		for(int i = 0; i < MapColor.mapColorArray.length; ++i) {
 			final MapColor mapColor = MapColor.mapColorArray[i];
@@ -71,8 +69,8 @@ public final class TFMathHelper {
 		return MapColor.airColor;
 	}
 
-	public static int getClosestColor(final int color, final List<Integer> colors) {
-		final Map<Integer, Integer> distances = Maps.newHashMap();
+	public static int getClosestColor(final int color, final ArrayList<Integer> colors) {
+		final HashMap<Integer, Integer> distances = new HashMap<>();
 		final Color color1 = new Color(color);
 
 		for(final int color2 : colors) {

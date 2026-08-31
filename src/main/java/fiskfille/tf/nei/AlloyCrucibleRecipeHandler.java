@@ -5,7 +5,6 @@ import codechicken.nei.NEIServerUtils;
 import codechicken.nei.PositionedStack;
 import codechicken.nei.recipe.GuiRecipe;
 import codechicken.nei.recipe.TemplateRecipeHandler;
-import com.google.common.collect.Lists;
 import cpw.mods.fml.common.ObfuscationReflectionHelper;
 import fiskfille.tf.TransformersMod;
 import fiskfille.tf.client.gui.GuiAlloyCrucible;
@@ -156,7 +155,7 @@ public final class AlloyCrucibleRecipeHandler extends TemplateRecipeHandler {
 			ingredients = new ArrayList<>();
 
 			for(int i = 0; i < alloy.getIngredients().length; ++i) {
-				final LinkedList<ItemStack> ingredients = Lists.newLinkedList();
+				final LinkedList<ItemStack> ingredients = new LinkedList<>();
 				final List<String> list = alloy.getOreDictNames(i);
 
 				for(final String s : list) {

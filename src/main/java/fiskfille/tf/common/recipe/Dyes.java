@@ -1,7 +1,5 @@
 package fiskfille.tf.common.recipe;
 
-import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import fiskfille.tf.TransformersMod;
 import fiskfille.tf.common.item.TFItems;
 import net.minecraft.block.Block;
@@ -16,8 +14,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 
 import java.lang.reflect.Field;
+import java.util.HashMap;
 import java.util.LinkedList;
-import java.util.Map;
 
 public class Dyes {
 	public static final int BLACK = 0;
@@ -42,8 +40,9 @@ public class Dyes {
 	public static final int DARK_GRAY = 18;
 	public static final int PALE_GREEN = 19;
 	public static final int PALE_BROWN = 20;
-	public static final LinkedList<Integer> dyes = Lists.newLinkedList();
-	private static final Map<Integer, String> names = Maps.newHashMap();
+
+	public static final LinkedList<Integer> dyes = new LinkedList<>();
+	private static final HashMap<Integer, String> names = new HashMap<>();
 
 	static {
 		for(final Field field : Dyes.class.getFields()) {
@@ -61,7 +60,7 @@ public class Dyes {
 		}
 	}
 
-	private final LinkedList<ItemStack> itemstacks = Lists.newLinkedList();
+	private final LinkedList<ItemStack> itemstacks = new LinkedList<>();
 
 	public Dyes(final int... dyes) {
 		for(int i = 0; i < dyes.length; ++i) {

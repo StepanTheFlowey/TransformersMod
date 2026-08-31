@@ -1,6 +1,5 @@
 package fiskfille.tf.common.recipe;
 
-import com.google.common.collect.Maps;
 import net.minecraft.block.Block;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.Item;
@@ -10,12 +9,10 @@ import net.minecraft.world.World;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 public class AssemblyTableCraftingManager {
 	private static final AssemblyTableCraftingManager instance = new AssemblyTableCraftingManager();
-	private final List recipes = new ArrayList();
+	private final ArrayList<AssemblyTableRecipe> recipes = new ArrayList<>();
 
 	public static AssemblyTableCraftingManager getInstance() {
 		return instance;
@@ -45,8 +42,8 @@ public class AssemblyTableCraftingManager {
 			}
 		}
 
-		final HashMap hashmap;
-		for(hashmap = new HashMap(); i < ingredients.length; i += 2) {
+		final HashMap<Character, ItemStack> hashmap;
+		for(hashmap = new HashMap<>(); i < ingredients.length; i += 2) {
 			final Character character = (Character) ingredients[i];
 			ItemStack itemstack1 = null;
 
@@ -71,7 +68,7 @@ public class AssemblyTableCraftingManager {
 			final char c = s.charAt(i1);
 
 			if(hashmap.containsKey(c)) {
-				itemstacks[i1] = ((ItemStack) hashmap.get(c)).copy();
+				itemstacks[i1] = hashmap.get(c).copy();
 			}
 			else {
 				itemstacks[i1] = null;
@@ -134,17 +131,15 @@ public class AssemblyTableCraftingManager {
 		}
 	}
 
-	public Map<Integer, Integer> getDecrMap(final ItemStack result) {
-		final Map<Integer, Integer> map = Maps.newHashMap();
+	public HashMap<Integer, Integer> getDecrMap(final ItemStack result) {
+		final HashMap<Integer, Integer> map = new HashMap<>();
 
-		for(final IRecipe recipe : (List<IRecipe>) getRecipeList()) {
+		for(final AssemblyTableRecipe recipe : getRecipeList()) {
 			final ItemStack itemstack = recipe.getRecipeOutput();
 
 			if(itemstack != null && result != null && itemstack.getItem() == result.getItem() && itemstack.getItemDamage() == result.getItemDamage()) {
-				final AssemblyTableRecipe recipe1 = (AssemblyTableRecipe) recipe;
-
-				for(int i = 0; i < recipe1.recipeItems.length; ++i) {
-					final ItemStack itemstack1 = recipe1.recipeItems[i];
+				for(int i = 0; i < recipe.recipeItems.length; ++i) {
+					final ItemStack itemstack1 = recipe.recipeItems[i];
 
 					if(itemstack1 != null) {
 						map.put(i, itemstack1.stackSize);
@@ -152,9 +147,8 @@ public class AssemblyTableCraftingManager {
 				}
 
 				final int[] aint = {0, 4, 20};
-
-				for(int i = 0; i < recipe1.recipeDyes.length; ++i) {
-					final ItemStack itemstack1 = recipe1.recipeDyes[i];
+				for(int i = 0; i < recipe.recipeDyes.length; ++i) {
+					final ItemStack itemstack1 = recipe.recipeDyes[i];
 
 					if(itemstack1 != null) {
 						map.put(aint[i], itemstack1.stackSize);
@@ -166,7 +160,7 @@ public class AssemblyTableCraftingManager {
 		return map;
 	}
 
-	public List getRecipeList() {
+	public ArrayList<AssemblyTableRecipe> getRecipeList() {
 		return recipes;
 	}
 }

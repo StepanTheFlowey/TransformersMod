@@ -25,9 +25,7 @@ import net.minecraft.util.Vec3;
 import org.lwjgl.opengl.GL11;
 
 import java.awt.*;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
+import java.util.*;
 import java.util.List;
 
 @SideOnly(Side.CLIENT)
@@ -285,7 +283,7 @@ public class GuiSelectReceivers extends GuiScreen {
 			final Tessellator tessellator = Tessellator.instance;
 			final float prevWidth = GL11.glGetFloat(GL11.GL_LINE_WIDTH);
 
-			final ArrayList<DimensionalCoords> coordList = Lists.newArrayList(coordArray);
+			final List<DimensionalCoords> coordList = Arrays.asList(coordArray);
 			final float f = 0.5F;
 			final float angle = 35;
 			final float length = 4;

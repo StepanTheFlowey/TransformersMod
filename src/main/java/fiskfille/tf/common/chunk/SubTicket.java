@@ -7,6 +7,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.ForgeChunkManager.Ticket;
 import net.minecraftforge.common.util.Constants.NBT;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class SubTicket {
@@ -28,8 +29,8 @@ public class SubTicket {
 		return subTicket;
 	}
 
-	public static List<SubTicket> getChildren(final Ticket ticket) {
-		final List<SubTicket> list = Lists.newArrayList();
+	public static ArrayList<SubTicket> getChildren(final Ticket ticket) {
+		final ArrayList<SubTicket> list = new ArrayList<>();
 		final NBTTagList nbttaglist = ticket.getModData().getTagList("SubTickets", NBT.TAG_COMPOUND);
 
 		for(int i = 0; i < nbttaglist.tagCount(); ++i) {
@@ -95,8 +96,8 @@ public class SubTicket {
 	}
 
 	public void remove() {
-		final List<SubTicket> list = SubTicket.getChildren(owner);
-		final List<SubTicket> list1 = Lists.newArrayList();
+		final ArrayList<SubTicket> list = SubTicket.getChildren(owner);
+		final ArrayList<SubTicket> list1 = new ArrayList<>();
 
 		for(final SubTicket subTicket : list) {
 			if(!matches(subTicket)) {

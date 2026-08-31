@@ -1,6 +1,5 @@
 package fiskfille.tf.client.gui;
 
-import com.google.common.collect.Lists;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import fiskfille.tf.TransformersMod;
@@ -38,6 +37,7 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 import org.lwjgl.opengl.GL14;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @SideOnly(Side.CLIENT)
@@ -47,8 +47,8 @@ public class GuiConfigSides extends GuiContainerTF {
 	private final GuiScreen parent;
 	private final RenderBlocks renderBlocks;
 	private final World world;
-	private final List<ChunkCoordinates> neighbors = Lists.newArrayList();
-	private final List<ChunkCoordinates> configurables = Lists.newArrayList();
+	private final ArrayList<ChunkCoordinates> neighbors = new ArrayList<>();
+	private final ArrayList<ChunkCoordinates> configurables = new ArrayList<>();
 	private final Vector3d camera;
 
 	public GuiConfigSides(final InventoryPlayer inventoryPlayer, final GuiScreen gui, final TileEntityMachine tile) {
