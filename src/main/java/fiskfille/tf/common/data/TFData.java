@@ -11,6 +11,7 @@ import fiskfille.tf.common.network.base.TFNetworkManager;
 import fiskfille.tf.common.transformer.base.Transformer;
 import fiskfille.tf.helper.TFFormatHelper;
 import fiskfille.tf.helper.TFHelper;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.*;
 import net.minecraftforge.common.MinecraftForge;
@@ -274,7 +275,7 @@ public class TFData<T> {
 		}
 	}
 
-	public T get(final EntityPlayer player) {
+	public T get(final EntityLivingBase player) {
 		T value = TFPlayerData.getData(player).getData(this);
 
 		if(this == ALT_MODE) {

@@ -1,0 +1,13 @@
+{
+  "package": "fiskfille.tf.mixin",
+  "refmap": "mixins.transformers.refmap.json",
+  "priority": 100000,
+  "client": [
+    "GuiContainer",
+    "ModelBiped",
+    "RenderPlayer"
+  ],
+  "mixins": [
+    "Entity"
+  ]
+}

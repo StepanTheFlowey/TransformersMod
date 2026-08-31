@@ -2,7 +2,7 @@ package fiskfille.tf.common.data;
 
 import com.google.common.collect.Maps;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IExtendedEntityProperties;
@@ -14,7 +14,7 @@ public class TFPlayerData implements IExtendedEntityProperties {
 
 	public Map<TFData, Object> data = createDataMap();
 
-	public static TFPlayerData getData(final EntityPlayer player) {
+	public static TFPlayerData getData(final EntityLivingBase player) {
 		return (TFPlayerData) player.getExtendedProperties(IDENTIFIER);
 	}
 

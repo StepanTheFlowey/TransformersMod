@@ -69,8 +69,8 @@ public class CommonTickHandler {
 			TFPlayerData.getData(player).onUpdate();
 
 			if(TFHelper.shouldOverrideScale(player)) {
-				float scale = TFHelper.getScale(player);
-				float width = TFHelper.getWidth(player) * scale;
+				float scale = TFHelper.getScale();
+				float width = TFHelper.getWidth() * scale;
 				float height = TFHelper.getHeight(player) * scale;
 
 				if(transformer == null && TFData.PREV_TRANSFORMER.get(player) != null) {

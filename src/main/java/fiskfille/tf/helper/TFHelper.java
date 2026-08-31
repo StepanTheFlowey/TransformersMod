@@ -96,7 +96,7 @@ public final class TFHelper {
 		return transformer != null && transformer.hasStealthForce() && altMode != -1 && getStealthModeTimer(player) > 0;
 	}
 
-	public static float getTransformationTimer(final EntityPlayer player) {
+	public static float getTransformationTimer(final EntityLivingBase player) {
 		return median(TFData.TRANSFORM_PROGRESS.get(player), TFData.PREV_TRANSFORM_PROGRESS.get(player), TransformersMod.proxy.getRenderTick());
 	}
 
@@ -127,24 +127,22 @@ public final class TFHelper {
 		return prev + (curr - prev) * partialTicks;
 	}
 
-	public static float getWidth(final EntityPlayer player) {
+	public static float getWidth() {
 		return 0.6F;
 	}
 
-	public static float getHeight(final EntityPlayer player) {
+	public static float getHeight(final EntityLivingBase player) {
 		return 1.8F + getCameraYOffset(player);
 	}
 
-	public static float getScale(final EntityPlayer player) {
+	public static float getScale() {
 		return 1;
 	}
 
-	public static float getCameraYOffset(final EntityPlayer player) {
+	public static float getCameraYOffset(final EntityLivingBase player) {
 		final Transformer transformer = TFHelper.getTransformer(player);
 
 		if(transformer != null) {
-			final int altMode = TFData.ALT_MODE.get(player);
-
 			return TFHelper.median(transformer.getVehicleHeightOffset(), transformer.getHeightOffset(), TFHelper.getTransformationTimer(player));
 		}
 
@@ -156,18 +154,18 @@ public final class TFHelper {
 			return true;
 		}
 
-		return !player.isEntityAlive() || (getTransformer(player) != null || TFData.PREV_TRANSFORMER.get(player) != null) && (getHeight(player) != player.height || getWidth(player) != player.width);
+		return !player.isEntityAlive() || (getTransformer(player) != null || TFData.PREV_TRANSFORMER.get(player) != null) && (getHeight(player) != player.height || getWidth() != player.width);
 	}
 
 	public static int blend(final int a, final int b, float ratio) {
-		if(ratio > 1F) {
-			ratio = 1F;
+		if(ratio > 1) {
+			ratio = 1;
 		}
-		else if(ratio < 0F) {
-			ratio = 0F;
+		else if(ratio < 0) {
+			ratio = 0;
 		}
 
-		final float iRatio = 1F - ratio;
+		final float iRatio = 1 - ratio;
 
 		final int aA = a >> 24 & 0xff;
 		final int aR = (a & 0xff0000) >> 16;

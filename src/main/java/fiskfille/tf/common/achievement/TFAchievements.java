@@ -1,6 +1,5 @@
 package fiskfille.tf.common.achievement;
 
-import fiskfille.tf.asm.TFTranslator;
 import fiskfille.tf.common.block.TFBlocks;
 import fiskfille.tf.common.item.TFItems;
 import fiskfille.tf.common.item.TFSubItems;
@@ -16,7 +15,7 @@ import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-public class TFAchievements {
+public final class TFAchievements {
 	public static final Achievement transformium = new TFAchievement("transformium", 2, -2, null).registerStat();
 	public static final Achievement transform = new TFAchievement("transform", 4, -2, transformium).registerStat();
 	public static final Achievement firstMissile = new TFAchievement("shoot_missile", 4, 0, transform).registerStat();
@@ -64,7 +63,7 @@ public class TFAchievements {
 		setItem(sharpshooter, TFItems.vurpsSniper);
 
 		try {
-			final Field itemField = Achievement.class.getField(TFTranslator.getMappedName("field_75990_d", "theItemStack"));
+			final Field itemField = Achievement.class.getField("field_75990_d");
 			final Field modifiersField = Field.class.getDeclaredField("modifiers");
 			modifiersField.setAccessible(true);
 			modifiersField.setInt(itemField, itemField.getModifiers() & ~Modifier.FINAL);

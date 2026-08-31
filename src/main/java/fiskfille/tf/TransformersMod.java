@@ -1,6 +1,5 @@
 package fiskfille.tf;
 
-import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.Mod.EventHandler;
@@ -9,8 +8,6 @@ import cpw.mods.fml.common.SidedProxy;
 import cpw.mods.fml.common.event.*;
 import cpw.mods.fml.common.event.FMLMissingMappingsEvent.MissingMapping;
 import cpw.mods.fml.common.registry.GameRegistry;
-import cpw.mods.fml.relauncher.FMLLaunchHandler;
-import fiskfille.tf.asm.TFLoadingPlugin;
 import fiskfille.tf.common.block.TFBlocks;
 import fiskfille.tf.common.chunk.TFLoadingCallback;
 import fiskfille.tf.common.item.TFItems;
@@ -49,11 +46,6 @@ public final class TransformersMod {
 
 	@EventHandler
 	public static void preInit(final FMLPreInitializationEvent event) {
-		if(FMLLaunchHandler.side().isClient() && !TFLoadingPlugin.loaded) {
-			System.out.println("TransformersMod coremod not added! -Dfml.coreMods.load=fiskfille.tf.asm.TFLoadingPlugin");
-			FMLCommonHandler.instance().exitJava(0, false);
-		}
-
 		TransformerManager.register();
 
 		final Configuration config = new Configuration(event.getSuggestedConfigurationFile());
