@@ -1,7 +1,5 @@
 package fiskfille.tf.common.registry;
 
-import net.minecraft.block.Block;
-import net.minecraft.item.ItemBlock;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -9,10 +7,14 @@ import fiskfille.tf.TransformersMod;
 import fiskfille.tf.common.block.BlockMachineBase;
 import fiskfille.tf.common.item.ItemBlockWithMetadata;
 import fiskfille.tf.common.item.ItemMachine;
+import fiskfille.tf.common.tileentity.TileEntityTF;
+import net.minecraft.block.Block;
+import net.minecraft.item.ItemBlock;
+import net.minecraft.tileentity.TileEntity;
 
 public final class TFBlockRegistry {
-	public static void registerBlock(Block block, String name) {
-		String unlocalizedName = name.toLowerCase().replaceAll(" ", "_").replaceAll("'", "");
+	public static void registerBlock(final Block block, final String name) {
+		final String unlocalizedName = name.toLowerCase().replace(" ", "_").replace("'", "");
 
 		block.setBlockName(unlocalizedName);
 		block.setBlockTextureName(getMod() + ":" + unlocalizedName);
@@ -23,8 +25,8 @@ public final class TFBlockRegistry {
 		}
 	}
 
-	public static void registerItemBlock(Block block, String name, Class clazz) {
-		String unlocalizedName = name.toLowerCase().replaceAll(" ", "_").replaceAll("'", "");
+	public static void registerItemBlock(final Block block, final String name, final Class<? extends ItemBlock> clazz) {
+		final String unlocalizedName = name.toLowerCase().replace(" ", "_").replace("'", "");
 
 		block.setBlockName(unlocalizedName);
 		block.setBlockTextureName(getMod() + ":" + unlocalizedName);
@@ -35,11 +37,11 @@ public final class TFBlockRegistry {
 		}
 	}
 
-	public static void registerItemBlock(Block block, String name) {
+	public static void registerItemBlock(final Block block, final String name) {
 		registerItemBlock(block, name, ItemBlockWithMetadata.class);
 	}
 
-	public static void registerItemBlockAsTileEntity(Block block, String name, Class clazz, Class clazz1) {
+	public static void registerItemBlockAsTileEntity(final Block block, final String name, final Class<? extends TileEntity> clazz, final Class<? extends ItemBlock> clazz1) {
 		registerItemBlock(block, name, clazz1);
 		GameRegistry.registerTileEntity(clazz, name);
 
@@ -48,11 +50,11 @@ public final class TFBlockRegistry {
 		}
 	}
 
-	public static void registerTileEntity(Block block, String name, Class clazz) {
+	public static void registerTileEntity(final Block block, final String name, final Class<? extends TileEntity> clazz) {
 		registerItemBlockAsTileEntity(block, name, clazz, ItemBlock.class);
 	}
 
-	public static void registerMachine(Block block, String name, Class clazz) {
+	public static void registerMachine(Block block, String name, Class<? extends TileEntityTF> clazz) {
 		registerItemBlockAsTileEntity(block, name, clazz, ItemMachine.class);
 	}
 
