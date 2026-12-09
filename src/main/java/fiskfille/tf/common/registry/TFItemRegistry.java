@@ -1,13 +1,13 @@
 package fiskfille.tf.common.registry;
 
-import net.minecraft.item.Item;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.GameRegistry;
 import fiskfille.tf.TransformersMod;
+import net.minecraft.item.Item;
 
 public final class TFItemRegistry {
-	public static void registerItem(Item item, String name) {
+	public static void registerItem(final Item item, final String name) {
 		if(FMLCommonHandler.instance().getSide().isClient() && item.getCreativeTab() == null) {
 			item.setCreativeTab(TransformersMod.tabTransformers);
 		}
@@ -15,8 +15,8 @@ public final class TFItemRegistry {
 		registerItemNoTab(item, name);
 	}
 
-	public static void registerItemNoTab(Item item, String name) {
-		String unlocalizedName = name.toLowerCase().replaceAll(" ", "_").replaceAll("'", "");
+	public static void registerItemNoTab(final Item item, final String name) {
+		final String unlocalizedName = name.toLowerCase().replace(" ", "_").replace("'", "");
 
 		item.setUnlocalizedName(unlocalizedName);
 		item.setTextureName(getMod() + ":" + unlocalizedName);
