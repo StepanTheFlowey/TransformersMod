@@ -4,13 +4,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Pattern;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.util.ChatComponentText;
-import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.EntityEvent;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
@@ -42,16 +39,11 @@ import fiskfille.tf.common.network.MessageSendFlying;
 import fiskfille.tf.common.network.base.TFNetworkManager;
 import fiskfille.tf.common.recipe.TFRecipes;
 import fiskfille.tf.common.transformer.base.Transformer;
-import fiskfille.tf.config.TFConfig;
 import fiskfille.tf.helper.TFHelper;
-import fiskfille.tf.web.update.Update;
 
 public class CommonEventHandler
 {
     private List<EntityPlayer> playersNotSunc = new ArrayList<EntityPlayer>();
-
-    private boolean displayedUpdates;
-
     private Map<EntityPlayer, Boolean> prevFlying = new HashMap<EntityPlayer, Boolean>();
 
     @SubscribeEvent
@@ -185,44 +177,6 @@ public class CommonEventHandler
 //                {
 //                    ClientEventHandler.prevViewBobbing = Minecraft.getMinecraft().gameSettings.viewBobbing;
 //                }
-
-                if (!displayedUpdates && TFConfig.checkForUpdates)
-                {
-                    Update update = TransformersMod.latestUpdate;
-
-                    if (update != null && update.isAvailable())
-                    {
-                        player.addChatMessage(new ChatComponentText(EnumChatFormatting.BLUE + "TransformersMod version " + update.getVersion() + " is now available!"));
-                        player.addChatMessage(new ChatComponentText(""));
-                        player.addChatMessage(new ChatComponentText(EnumChatFormatting.BLUE + "" + EnumChatFormatting.BOLD + "What's New: "));
-
-                        String[] updates = update.getUpdateLog().split(Pattern.quote("(newline)"));
-
-                        for (String updatePart : updates)
-                        {
-                            EnumChatFormatting colour = EnumChatFormatting.RED;
-
-                            if (updatePart.trim().startsWith("*"))
-                            {
-                                colour = EnumChatFormatting.GOLD;
-                            }
-                            else if (updatePart.trim().startsWith("+"))
-                            {
-                                colour = EnumChatFormatting.GREEN;
-                            }
-                            else if (updatePart.trim().startsWith("-"))
-                            {
-                                colour = EnumChatFormatting.RED;
-                            }
-
-                            player.addChatMessage(new ChatComponentText(colour + updatePart));
-                        }
-
-                        player.addChatMessage(new ChatComponentText(""));
-                    }
-
-                    displayedUpdates = true;
-                }
             }
         }
     }
