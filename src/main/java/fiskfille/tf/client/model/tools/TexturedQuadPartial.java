@@ -6,7 +6,7 @@ import net.minecraft.util.Vec3;
 
 public class TexturedQuadPartial {
 	public PositionTextureVertex[] vertexPositions;
-	public int nVertices;
+	public final int nVertices;
 	private boolean invertNormal;
 
 	public TexturedQuadPartial(PositionTextureVertex[] vertices) {

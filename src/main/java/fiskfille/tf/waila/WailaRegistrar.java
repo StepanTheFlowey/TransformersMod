@@ -11,7 +11,7 @@ import fiskfille.tf.common.tileentity.TileEntityRelayTorch;
 import fiskfille.tf.common.tileentity.TileEntityRelayTower;
 import fiskfille.tf.common.tileentity.TileEntityTransmitter;
 
-public class WailaRegistrar {
+public final class WailaRegistrar {
 	public static void wailaCallback(IWailaRegistrar registrar) {
 		registrar.addConfig("Transformers Mod", "tf.energon_processor");
 		registrar.addConfig("Transformers Mod", "tf.alloy_crucible");

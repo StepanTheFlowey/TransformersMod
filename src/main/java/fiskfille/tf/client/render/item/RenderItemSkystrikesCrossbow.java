@@ -10,7 +10,7 @@ import net.minecraftforge.client.IItemRenderer;
 import org.lwjgl.opengl.GL11;
 
 public class RenderItemSkystrikesCrossbow implements IItemRenderer {
-	private ModelSkystrikesCrossbow model = new ModelSkystrikesCrossbow();
+	private final ModelSkystrikesCrossbow model = new ModelSkystrikesCrossbow();
 
 	@Override
 	public boolean handleRenderType(ItemStack item, ItemRenderType type) {

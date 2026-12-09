@@ -13,7 +13,7 @@ import net.minecraftforge.client.IItemRenderer;
 import org.lwjgl.opengl.GL11;
 
 public class RenderItemVurpsSniper implements IItemRenderer {
-	private ModelVurpsSniper model = new ModelVurpsSniper();
+	private final ModelVurpsSniper model = new ModelVurpsSniper();
 
 	@Override
 	public boolean handleRenderType(ItemStack item, ItemRenderType type) {

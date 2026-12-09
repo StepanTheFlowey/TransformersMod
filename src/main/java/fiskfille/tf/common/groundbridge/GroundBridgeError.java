@@ -12,8 +12,8 @@ public enum GroundBridgeError {
 	INVALID_COORDS, NOT_ENOUGH_SPACE, NOT_ENOUGH_ENERGY, NO_PORTAL_LINKED, PORTAL_OBSTRUCTED, OUT_OF_BOUNDS;
 
 	public static class ErrorContainer {
-		private GroundBridgeError error;
-		private Integer[] arguments;
+		private final GroundBridgeError error;
+		private final Integer[] arguments;
 
 		public ErrorContainer(GroundBridgeError error, Integer... arguments) {
 			this.error = error;

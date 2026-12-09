@@ -32,7 +32,7 @@ import fiskfille.tf.helper.TFVectorHelper;
 /**
  * @author FiskFille
  */
-public class TFMotionManager {
+public final class TFMotionManager {
 	/**
 	 * Method used to apply realistic vehicle motion to the player.
 	 *

@@ -7,7 +7,7 @@ import net.minecraft.world.World;
 import fiskfille.tf.common.item.ItemCSD.DimensionalCoords;
 
 public class NetworkEntry {
-	private DimensionalCoords coords;
+	private final DimensionalCoords coords;
 	private TileEntity owner;
 
 	protected NetworkEntry(DimensionalCoords coordinates, TileEntity tile) {

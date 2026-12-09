@@ -29,12 +29,12 @@ import fiskfille.tf.helper.TFEnergyHelper;
 import fiskfille.tf.helper.TFTileHelper;
 
 public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmitter, IEnergyReceiver, IChunkLoaderTile, IMultiTile {
-	public ReceiverHandler receiverHandler = new ReceiverHandler(this);
+	public final ReceiverHandler receiverHandler = new ReceiverHandler(this);
 	public TileDataRelay data = new TileDataRelay();
 
-	public EnergyStorage storage = new EnergyStorageRelay(this);
+	public final EnergyStorage storage = new EnergyStorageRelay(this);
 
-	public Map<DimensionalCoords, Float> netEnergyTransfer = Maps.newHashMap();
+	public final Map<DimensionalCoords, Float> netEnergyTransfer = Maps.newHashMap();
 	public float energyTransfer;
 	public float energyReceived;
 	public float energyExtracted;

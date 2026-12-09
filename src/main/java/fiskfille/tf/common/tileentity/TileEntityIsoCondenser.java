@@ -21,9 +21,9 @@ import fiskfille.tf.helper.TFTileHelper;
 
 public class TileEntityIsoCondenser extends TileEntityMachine implements IEnergyContainer {
 	public TileDataEnergyContainer data = new TileDataEnergyContainer(8000);
-	public Map<ForgeDirection, Block> providers = Maps.newHashMap();
-	public Map<ForgeDirection, Float> animationTimer = Maps.newHashMap();
-	public Map<ForgeDirection, Float> prevAnimationTimer = Maps.newHashMap();
+	public final Map<ForgeDirection, Block> providers = Maps.newHashMap();
+	public final Map<ForgeDirection, Float> animationTimer = Maps.newHashMap();
+	public final Map<ForgeDirection, Float> prevAnimationTimer = Maps.newHashMap();
 
 	@Override
 	public void updateEntity() {

@@ -22,8 +22,8 @@ import net.minecraftforge.common.util.Constants.NBT;
  * Handles all receivers this transmitter is transmitting to
  */
 public class TransmissionHandler {
-	private Set<ReceiverEntry> receivers = new HashSet<ReceiverEntry>();
-	private Queue<ReceiverEntry> queuedReceivers = new ArrayDeque<ReceiverEntry>();
+	private final Set<ReceiverEntry> receivers = new HashSet<ReceiverEntry>();
+	private final Queue<ReceiverEntry> queuedReceivers = new ArrayDeque<ReceiverEntry>();
 
 	private NetworkEntry owner;
 	private boolean needsUpdate = false;

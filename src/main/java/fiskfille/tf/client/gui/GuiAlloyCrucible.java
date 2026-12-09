@@ -31,7 +31,7 @@ import fiskfille.tf.common.tileentity.TileEntityAlloyCrucible.EnumSmeltingMode;
 @SideOnly(Side.CLIENT)
 public class GuiAlloyCrucible extends GuiContainerTF implements IButtonRenderCallback {
 	private static final ResourceLocation guiTextures = new ResourceLocation(TransformersMod.modid, "textures/gui/container/alloy_crucible.png");
-	private TileEntityAlloyCrucible tileentity;
+	private final TileEntityAlloyCrucible tileentity;
 
 	private GuiHoverFieldEnergy fieldEnergy;
 

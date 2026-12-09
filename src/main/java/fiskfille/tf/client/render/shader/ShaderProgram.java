@@ -26,14 +26,14 @@ public abstract class ShaderProgram {
 
 	private static final List<ShaderProgram> PROGRAMS = new ArrayList<ShaderProgram>();
 
-	private Map<String, Integer> uniforms = new HashMap<String, Integer>();
+	private final Map<String, Integer> uniforms = new HashMap<String, Integer>();
 
-	private int programID;
-	private int vertexShaderID;
+	private final int programID;
+	private final int vertexShaderID;
 	private int geometryShaderID;
-	private int fragmentShaderID;
+	private final int fragmentShaderID;
 
-	private boolean hasGeometryShader;
+	private final boolean hasGeometryShader;
 
 	public ShaderProgram(String vertex, String fragment, String geometry) throws Exception {
 		this.hasGeometryShader = geometry != null;

@@ -12,7 +12,7 @@ import fiskfille.tf.common.entity.EntityTransformiumSeed;
 import fiskfille.tf.helper.TFRenderHelper;
 
 public class RenderTransformiumSeedEntity extends Render {
-	private ModelTransformiumSeed model;
+	private final ModelTransformiumSeed model;
 
 	public RenderTransformiumSeedEntity() {
 		model = new ModelTransformiumSeed();

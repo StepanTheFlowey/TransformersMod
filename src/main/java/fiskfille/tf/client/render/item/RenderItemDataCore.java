@@ -14,7 +14,7 @@ import fiskfille.tf.common.block.TFBlocks;
 import fiskfille.tf.helper.TFRenderHelper;
 
 public class RenderItemDataCore implements IItemRenderer {
-	public RenderBlocks renderBlocks = RenderBlocks.getInstance();
+	public final RenderBlocks renderBlocks = RenderBlocks.getInstance();
 
 	@Override
 	public boolean handleRenderType(ItemStack item, ItemRenderType type) {

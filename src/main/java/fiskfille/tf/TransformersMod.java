@@ -33,7 +33,7 @@ import fiskfille.tf.config.TFConfig;
 				version = TransformersMod.version,
 				guiFactory = "fiskfille.tf.client.gui.TFGuiFactory"
 )
-public class TransformersMod {
+public final class TransformersMod {
 	public static final String modid = "transformers";
 	public static final String version = "${version}";
 
@@ -44,7 +44,7 @@ public class TransformersMod {
 					serverSide = "fiskfille.tf.common.proxy.CommonProxy"
 	) public static CommonProxy proxy;
 
-	public static CreativeTabs tabTransformers = new CreativeTabTransformers();
+	public static final CreativeTabs tabTransformers = new CreativeTabTransformers();
 
 	@EventHandler
 	public void preInit(FMLPreInitializationEvent event) {

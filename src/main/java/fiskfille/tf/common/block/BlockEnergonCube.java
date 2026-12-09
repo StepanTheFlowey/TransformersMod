@@ -8,7 +8,7 @@ import fiskfille.tf.common.energon.IEnergon;
 import fiskfille.tf.helper.TFMathHelper;
 
 public class BlockEnergonCube extends BlockBasic implements IEnergon {
-	private Energon energonType;
+	private final Energon energonType;
 
 	public BlockEnergonCube(Energon type) {
 		super(TFMaterial.energon);

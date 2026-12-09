@@ -6,9 +6,9 @@ import net.minecraft.world.World;
 
 import java.lang.reflect.Constructor;
 
-public class TFParticles {
-	private static Minecraft mc = Minecraft.getMinecraft();
-	private static World theWorld = mc.theWorld;
+public final class TFParticles {
+	private static final Minecraft mc = Minecraft.getMinecraft();
+	private static final World theWorld = mc.theWorld;
 
 	public static EntityFX spawnParticle(TFParticleType particleType, double x, double y, double z, float motionX, float motionY, float motionZ) {
 		if(mc != null && mc.renderViewEntity != null && mc.effectRenderer != null) {

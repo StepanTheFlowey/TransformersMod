@@ -11,10 +11,10 @@ import fiskfille.tf.client.tutorial.TutorialHandler;
 import fiskfille.tf.client.tutorial.TutorialObjective;
 
 public class TutorialTickerTank extends TutorialTicker {
-	public TutorialObjective accelerate = new TutorialObjective();
-	public TutorialObjective nitro = new TutorialObjective();
-	public TutorialObjective aim = new TutorialObjective();
-	public TutorialObjective shoot = new TutorialObjective();
+	public final TutorialObjective accelerate = new TutorialObjective();
+	public final TutorialObjective nitro = new TutorialObjective();
+	public final TutorialObjective aim = new TutorialObjective();
+	public final TutorialObjective shoot = new TutorialObjective();
 
 	@Override
 	public void tick(EntityPlayer player) {

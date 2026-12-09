@@ -12,7 +12,7 @@ import fiskfille.tf.common.energon.power.ReceiverHandler;
 import fiskfille.tf.helper.TFTileHelper;
 
 public class TileEntityEnergyPort extends TileEntityTF implements IEnergyReceiver, IReceiverRender {
-	public ReceiverHandler receiverHandler = new ReceiverHandler(this);
+	public final ReceiverHandler receiverHandler = new ReceiverHandler(this);
 
 	public IEnergyContainer getReceiver() {
 		ForgeDirection dir = ForgeDirection.getOrientation(getBlockMetadata());

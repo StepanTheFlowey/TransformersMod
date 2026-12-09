@@ -20,10 +20,10 @@ public class TFWorldGenHandler {
 	private int xCoord;
 	private int zCoord;
 
-	public WorldGenerator transformiumGen;
-	public WorldGenerator energonGen;
-	public WorldGenerator energonCrystalGen;
-	public WorldGenerator redEnergonCrystalGen;
+	public final WorldGenerator transformiumGen;
+	public final WorldGenerator energonGen;
+	public final WorldGenerator energonCrystalGen;
+	public final WorldGenerator redEnergonCrystalGen;
 
 	public TFWorldGenHandler() {
 		transformiumGen = new WorldGenMinable(TFBlocks.transformiumOre, 8);

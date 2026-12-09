@@ -30,7 +30,7 @@ import fiskfille.tf.common.item.TFItems;
 
 public class PowerSourceRecipeHandler extends EnergonProcessorRecipeHandler {
 	public class CachedPowerSourceRecipe extends CachedRecipe {
-		public PowerSourcePair powerSource;
+		public final PowerSourcePair powerSource;
 
 		public CachedPowerSourceRecipe(PowerSourcePair powerSource) {
 			this.powerSource = powerSource;

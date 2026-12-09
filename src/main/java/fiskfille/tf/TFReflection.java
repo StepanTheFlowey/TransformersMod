@@ -9,7 +9,7 @@ import net.minecraft.entity.Entity;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-public class TFReflection {
+public final class TFReflection {
 	public static Method renderHandMethod;
 	public static Method drawSlotMethod;
 	public static Field thirdPersonDistanceField;

@@ -14,7 +14,7 @@ import fiskfille.tf.common.item.TFItems;
 
 public class BlockEnergonOre extends Block {
 	private IIcon[] icons;
-	private Random rand = new Random();
+	private final Random rand = new Random();
 
 	public static int renderPass;
 

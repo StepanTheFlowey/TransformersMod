@@ -8,7 +8,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import fiskfille.tf.common.block.TFBlocks;
 import fiskfille.tf.common.item.TFItems;
 
-public class TFOreDictRegistry {
+public final class TFOreDictRegistry {
 	public static void register() {
 		registerOre("dye", TFItems.dye);
 

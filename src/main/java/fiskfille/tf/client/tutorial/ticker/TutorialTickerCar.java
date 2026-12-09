@@ -11,12 +11,12 @@ import fiskfille.tf.client.tutorial.TutorialHandler;
 import fiskfille.tf.client.tutorial.TutorialObjective;
 
 public class TutorialTickerCar extends TutorialTicker {
-	public TutorialObjective accelerate = new TutorialObjective();
-	public TutorialObjective nitro = new TutorialObjective();
-	public TutorialObjective stealthMode = new TutorialObjective();
-	public TutorialObjective strafe = new TutorialObjective();
-	public TutorialObjective jump = new TutorialObjective();
-	public TutorialObjective shoot = new TutorialObjective();
+	public final TutorialObjective accelerate = new TutorialObjective();
+	public final TutorialObjective nitro = new TutorialObjective();
+	public final TutorialObjective stealthMode = new TutorialObjective();
+	public final TutorialObjective strafe = new TutorialObjective();
+	public final TutorialObjective jump = new TutorialObjective();
+	public final TutorialObjective shoot = new TutorialObjective();
 
 	@Override
 	public void tick(EntityPlayer player) {

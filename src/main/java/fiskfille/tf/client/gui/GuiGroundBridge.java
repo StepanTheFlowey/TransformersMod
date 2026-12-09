@@ -46,9 +46,9 @@ import fiskfille.tf.helper.TFTileHelper;
 )
 public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 	private static final ResourceLocation guiTextures = new ResourceLocation(TransformersMod.modid, "textures/gui/container/ground_bridge.png");
-	public InventoryGroundBridge inventory;
+	public final InventoryGroundBridge inventory;
 
-	public GuiTextField[] coordinateFields = new GuiTextField[3];
+	public final GuiTextField[] coordinateFields = new GuiTextField[3];
 	public GuiTextField dimensionField;
 
 	public GuiButton buttonDeactivate;
@@ -59,7 +59,7 @@ public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 
 	private GuiHoverFieldEnergy fieldEnergy;
 
-	public DimensionalCoords tileCoords;
+	public final DimensionalCoords tileCoords;
 	public TileDataControlPanel data;
 
 	public GuiGroundBridge(InventoryPlayer inventoryPlayer, InventoryGroundBridge inventoryGroundBridge, DimensionalCoords coords) {

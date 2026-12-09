@@ -23,7 +23,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 public class ItemMetaBasic extends Item {
 	public static Map<String, Integer> subItems = Maps.newHashMap();
-	public Map<String, IIcon> mappedIcons = Maps.newHashMap();
+	public final Map<String, IIcon> mappedIcons = Maps.newHashMap();
 
 	public static String[] iconNames;
 	public static String[] iconDomains;

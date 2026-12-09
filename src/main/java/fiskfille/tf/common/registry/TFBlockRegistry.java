@@ -10,7 +10,7 @@ import fiskfille.tf.common.block.BlockMachineBase;
 import fiskfille.tf.common.item.ItemBlockWithMetadata;
 import fiskfille.tf.common.item.ItemMachine;
 
-public class TFBlockRegistry {
+public final class TFBlockRegistry {
 	public static void registerBlock(Block block, String name) {
 		String unlocalizedName = name.toLowerCase().replaceAll(" ", "_").replaceAll("'", "");
 

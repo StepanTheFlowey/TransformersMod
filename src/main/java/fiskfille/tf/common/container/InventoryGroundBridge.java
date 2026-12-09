@@ -22,10 +22,10 @@ import fiskfille.tf.common.tileentity.TileEntityControlPanel;
 import fiskfille.tf.helper.TFTileHelper;
 
 public class InventoryGroundBridge implements IInventory {
-	public EntityPlayer player;
-	public ItemStack remoteItem;
+	public final EntityPlayer player;
+	public final ItemStack remoteItem;
 
-	public ItemStack[] inventory = new ItemStack[1];
+	public final ItemStack[] inventory = new ItemStack[1];
 
 	public InventoryGroundBridge(EntityPlayer player, ItemStack itemstack) {
 		this.player = player;

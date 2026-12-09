@@ -14,7 +14,7 @@ import fiskfille.tf.common.transformer.base.Transformer;
 /**
  * @author FiskFille, gegy1000
  */
-public class TFHelper {
+public final class TFHelper {
 	public static boolean isTransformer(EntityLivingBase entity) {
 		return isTransformer(new ItemStack[]{entity.getEquipmentInSlot(4), entity.getEquipmentInSlot(3), entity.getEquipmentInSlot(2), entity.getEquipmentInSlot(1)});
 	}

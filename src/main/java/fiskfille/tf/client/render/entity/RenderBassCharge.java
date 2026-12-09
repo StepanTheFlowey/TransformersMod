@@ -11,7 +11,7 @@ import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
 public class RenderBassCharge extends Render {
-	private ModelBassCharge model = new ModelBassCharge();
+	private final ModelBassCharge model = new ModelBassCharge();
 
 	@Override
 	public void doRender(Entity entity, double x, double y, double z, float f, float partialTicks) {

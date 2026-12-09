@@ -15,11 +15,11 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class ModelRendererBreakable extends ModelRendererTF {
 	private int textureOffsetX;
 	private int textureOffsetY;
-	private ModelBase baseModel;
+	private final ModelBase baseModel;
 
 	public boolean breaking = false;
 	public boolean renderBreaking = true;
-	protected int[] displayLists = new int[2];
+	protected final int[] displayLists = new int[2];
 
 	public ModelRendererBreakable(ModelBase modelBase, String name) {
 		super(modelBase, name);

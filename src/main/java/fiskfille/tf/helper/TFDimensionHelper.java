@@ -11,7 +11,7 @@ import net.minecraft.world.WorldServer;
 
 import com.google.common.collect.Maps;
 
-public class TFDimensionHelper {
+public final class TFDimensionHelper {
 	public static Map<Integer, String> dimensionNames = Maps.newHashMap();
 	public static Integer[] dimensionIDs = new Integer[0];
 

@@ -10,7 +10,7 @@ import org.lwjgl.opengl.GL11;
 
 public class RenderItemTileEntity implements IItemRenderer {
 	protected TileEntity tileentity;
-	protected Block block;
+	protected final Block block;
 
 	public RenderItemTileEntity(Block b) {
 		block = b;

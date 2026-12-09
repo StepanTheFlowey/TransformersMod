@@ -14,8 +14,8 @@ import fiskfille.tf.common.block.BlockDisplayPedestal.BlockIcon;
 import fiskfille.tf.helper.TFRenderHelper;
 
 public class RenderBlockDisplayPedestal implements ISimpleBlockRenderingHandler {
-	public static RenderBlockDisplayPedestal instance = new RenderBlockDisplayPedestal();
-	public static int renderId = RenderingRegistry.getNextAvailableRenderId();
+	public static final RenderBlockDisplayPedestal instance = new RenderBlockDisplayPedestal();
+	public static final int renderId = RenderingRegistry.getNextAvailableRenderId();
 
 	@Override
 	public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId, RenderBlocks renderer) {

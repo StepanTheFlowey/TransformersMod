@@ -13,8 +13,8 @@ import fiskfille.tf.common.block.BlockGroundBridgeFrame;
 import fiskfille.tf.helper.TFRenderHelper;
 
 public class RenderBlockGroundBridgeFrame implements ISimpleBlockRenderingHandler {
-	public static RenderBlockGroundBridgeFrame instance = new RenderBlockGroundBridgeFrame();
-	public static int renderId = RenderingRegistry.getNextAvailableRenderId();
+	public static final RenderBlockGroundBridgeFrame instance = new RenderBlockGroundBridgeFrame();
+	public static final int renderId = RenderingRegistry.getNextAvailableRenderId();
 
 	@Override
 	public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId, RenderBlocks renderer) {

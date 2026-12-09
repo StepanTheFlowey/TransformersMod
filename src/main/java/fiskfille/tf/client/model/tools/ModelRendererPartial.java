@@ -7,7 +7,7 @@ import net.minecraft.client.model.TextureOffset;
 public class ModelRendererPartial extends MowzieModelRenderer {
 	private int textureOffsetX;
 	private int textureOffsetY;
-	private ModelBase baseModel;
+	private final ModelBase baseModel;
 
 	public ModelRendererPartial(ModelBase modelBase, String name) {
 		super(modelBase, name);

@@ -15,9 +15,9 @@ import fiskfille.tf.client.model.transformer.vehicle.ModelSkystrikeVehicle;
 import fiskfille.tf.client.model.transformer.vehicle.ModelVehicleBase;
 
 public class TFModelSkystrike extends TransformerModel {
-	private ModelSkystrike model;
-	private ModelSkystrike modelItem;
-	private ModelSkystrikeVehicle vehicle;
+	private final ModelSkystrike model;
+	private final ModelSkystrike modelItem;
+	private final ModelSkystrikeVehicle vehicle;
 
 	public TFModelSkystrike() {
 		model = new ModelSkystrike();

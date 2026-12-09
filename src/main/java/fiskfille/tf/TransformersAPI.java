@@ -17,11 +17,11 @@ import fiskfille.tf.common.transformer.base.Transformer;
 /**
  * @author gegy1000, FiskFille
  */
-public class TransformersAPI {
-	private static List<Transformer> transformers = Lists.newArrayList();
-	private static List<Energon> energonTypes = Lists.newArrayList();
-	private static Map<Item, Displayable> displayables = Maps.newHashMap();
-	private static List<Item> displayablesServer = Lists.newArrayList();
+public final class TransformersAPI {
+	private static final List<Transformer> transformers = Lists.newArrayList();
+	private static final List<Energon> energonTypes = Lists.newArrayList();
+	private static final Map<Item, Displayable> displayables = Maps.newHashMap();
+	private static final List<Item> displayablesServer = Lists.newArrayList();
 
 	/**
 	 * Used to register the specified Transformer.

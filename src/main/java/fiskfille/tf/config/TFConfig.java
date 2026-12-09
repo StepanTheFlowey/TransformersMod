@@ -9,7 +9,7 @@ import com.google.common.collect.Maps;
 import fiskfille.tf.TransformersAPI;
 import fiskfille.tf.common.transformer.base.Transformer;
 
-public class TFConfig {
+public final class TFConfig {
 	private static final String CATEGORY_GENERAL = "Options";
 	private static final String CATEGORY_AESTHETIC = "Aesthetic";
 	private static final String CATEGORY_PROJECTILES = "Projectiles";

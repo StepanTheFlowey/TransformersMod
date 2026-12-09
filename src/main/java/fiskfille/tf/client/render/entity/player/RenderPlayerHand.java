@@ -21,7 +21,7 @@ import fiskfille.tf.helper.TFTextureHelper;
 
 @SideOnly(Side.CLIENT)
 public class RenderPlayerHand extends RenderPlayer {
-	private Minecraft mc = Minecraft.getMinecraft();
+	private final Minecraft mc = Minecraft.getMinecraft();
 	public Render parent;
 
 	@Override

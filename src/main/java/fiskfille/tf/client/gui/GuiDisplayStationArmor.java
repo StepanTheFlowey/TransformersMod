@@ -31,7 +31,7 @@ import fiskfille.tf.helper.TFRenderHelper;
 @SideOnly(Side.CLIENT)
 public class GuiDisplayStationArmor extends GuiContainer {
 	private static final ResourceLocation guiTextures = new ResourceLocation(TransformersMod.modid, "textures/gui/container/display_station_armor.png");
-	private TileEntityDisplayStation tileentity;
+	private final TileEntityDisplayStation tileentity;
 
 	public GuiDisplayStationArmor(InventoryPlayer inventoryPlayer, TileEntityDisplayStation tile) {
 		super(new ContainerDisplayStationArmor(inventoryPlayer, tile));

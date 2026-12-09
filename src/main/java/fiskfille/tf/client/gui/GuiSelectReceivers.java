@@ -34,16 +34,16 @@ import fiskfille.tf.helper.TFVectorHelper;
 
 @SideOnly(Side.CLIENT)
 public class GuiSelectReceivers extends GuiScreen {
-	public TileEntity owner;
-	public IEnergyTransmitter transmitter;
+	public final TileEntity owner;
+	public final IEnergyTransmitter transmitter;
 
 	public DimensionalCoords[] coordArray;
-	public List<Integer> layers = Lists.newArrayList();
+	public final List<Integer> layers = Lists.newArrayList();
 
 	public GuiVerticalHeightSlider heightSlider;
 
-	public int spacing = 1;
-	public int size = 3;
+	public final int spacing = 1;
+	public final int size = 3;
 
 	public GuiSelectReceivers(TileEntity tile) {
 		owner = tile;

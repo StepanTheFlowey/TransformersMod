@@ -19,8 +19,8 @@ import fiskfille.tf.common.tileentity.TileEntityMachine.EnumIO;
 
 @SideOnly(Side.CLIENT)
 public class GuiButtonIO extends GuiButtonFlat {
-	public TileEntityMachine machine;
-	public ForgeDirection side;
+	public final TileEntityMachine machine;
+	public final ForgeDirection side;
 
 	public GuiButtonIO(int id, int x, int y, TileEntityMachine tile, ForgeDirection dir) {
 		super(id, x, y, 13, "");

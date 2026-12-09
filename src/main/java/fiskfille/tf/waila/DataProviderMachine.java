@@ -18,8 +18,8 @@ import fiskfille.tf.helper.TFFormatHelper;
 import fiskfille.tf.helper.TFTileHelper;
 
 public class DataProviderMachine implements IWailaDataProvider {
-	public String key;
-	public Class targetClass;
+	public final String key;
+	public final Class targetClass;
 
 	public DataProviderMachine(String s, Class c) {
 		key = s;

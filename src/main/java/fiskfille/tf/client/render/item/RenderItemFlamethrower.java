@@ -11,7 +11,7 @@ import net.minecraftforge.client.IItemRenderer;
 import org.lwjgl.opengl.GL11;
 
 public class RenderItemFlamethrower implements IItemRenderer {
-	private ModelFlamethrower model = new ModelFlamethrower();
+	private final ModelFlamethrower model = new ModelFlamethrower();
 
 	@Override
 	public boolean handleRenderType(ItemStack item, ItemRenderType type) {

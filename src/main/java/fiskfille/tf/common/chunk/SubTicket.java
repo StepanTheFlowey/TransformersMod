@@ -14,9 +14,9 @@ public class SubTicket {
 	public Ticket owner;
 	private NBTTagCompound nbtTag;
 
-	public int xCoord;
-	public int yCoord;
-	public int zCoord;
+	public final int xCoord;
+	public final int yCoord;
+	public final int zCoord;
 
 	public SubTicket(int x, int y, int z) {
 		xCoord = x;

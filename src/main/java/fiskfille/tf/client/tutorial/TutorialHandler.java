@@ -13,8 +13,8 @@ import com.google.common.collect.Maps;
 import fiskfille.tf.common.data.TFData;
 import fiskfille.tf.common.transformer.base.Transformer;
 
-public class TutorialHandler {
-	public static Map<EnumTutorialType, Boolean> tutorialsCompleted = Maps.newHashMap();
+public final class TutorialHandler {
+	public static final Map<EnumTutorialType, Boolean> tutorialsCompleted = Maps.newHashMap();
 	private static final File directory = new File("tf-tutorials.txt");
 
 	public static EnumTutorialType currentTutorial = null;

@@ -15,9 +15,9 @@ import fiskfille.tf.client.model.transformer.vehicle.ModelPurgeVehicle;
 import fiskfille.tf.client.model.transformer.vehicle.ModelVehicleBase;
 
 public class TFModelPurge extends TransformerModel {
-	private ModelPurge model;
-	private ModelPurge modelItem;
-	private ModelPurgeVehicle vehicle;
+	private final ModelPurge model;
+	private final ModelPurge modelItem;
+	private final ModelPurgeVehicle vehicle;
 
 	public TFModelPurge() {
 		model = new ModelPurge();

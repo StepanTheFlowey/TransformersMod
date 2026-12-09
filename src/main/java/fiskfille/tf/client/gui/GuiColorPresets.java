@@ -26,15 +26,15 @@ import fiskfille.tf.helper.TFRenderHelper;
 
 @SideOnly(Side.CLIENT)
 public class GuiColorPresets extends GuiScreen {
-	private TileEntityDisplayStation tileentity;
-	private GuiColor parent;
+	private final TileEntityDisplayStation tileentity;
+	private final GuiColor parent;
 
 	public static int ticks;
-	public static float[][] tempLayerColors = {{1, 1, 1}, {1, 1, 1}};
+	public static final float[][] tempLayerColors = {{1, 1, 1}, {1, 1, 1}};
 
 	public ColorPreset[] presets = {};
-	public int columnsPerPage = 5;
-	public int rowsPerPage = 2;
+	public final int columnsPerPage = 5;
+	public final int rowsPerPage = 2;
 
 	public int maxPages = 0;
 	public int page = 0;
@@ -304,9 +304,9 @@ public class GuiColorPresets extends GuiScreen {
 		public int posX;
 		public int posY;
 
-		public int primaryColor;
-		public int secondaryColor;
-		public String name;
+		public final int primaryColor;
+		public final int secondaryColor;
+		public final String name;
 
 		public ColorPreset(int primaryColor, int secondaryColor, String name) {
 			this.primaryColor = primaryColor;

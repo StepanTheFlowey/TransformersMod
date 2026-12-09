@@ -11,7 +11,7 @@ import fiskfille.tf.client.model.item.ModelVurpsSniper;
 import fiskfille.tf.common.tick.ClientTickHandler;
 
 public class DisplayableVurpsSniper extends Displayable {
-	private ModelVurpsSniper model = new ModelVurpsSniper();
+	private final ModelVurpsSniper model = new ModelVurpsSniper();
 
 	@Override
 	public void render(ItemStack itemstack) {

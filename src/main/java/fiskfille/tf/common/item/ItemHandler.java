@@ -15,8 +15,8 @@ import fiskfille.tf.common.data.TFWorldData;
 import fiskfille.tf.common.event.ItemHandlerEvent;
 import fiskfille.tf.common.event.ItemStitchEvent;
 
-public class ItemHandler {
-	private static Map<Class, String> itemHandlers = Maps.newHashMap();
+public final class ItemHandler {
+	private static final Map<Class, String> itemHandlers = Maps.newHashMap();
 	public static boolean hasInit = false;
 
 	public static void init() {

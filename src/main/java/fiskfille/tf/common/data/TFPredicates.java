@@ -7,7 +7,7 @@ import com.google.common.base.Predicate;
 import fiskfille.tf.common.transformer.base.Transformer;
 import fiskfille.tf.helper.TFHelper;
 
-public class TFPredicates {
+public final class TFPredicates {
 	public static Predicate<EntityPlayer> and(final Predicate... predicates) {
 		return new Predicate<EntityPlayer>() {
 			@Override

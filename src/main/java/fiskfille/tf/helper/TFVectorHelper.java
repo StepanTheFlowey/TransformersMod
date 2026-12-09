@@ -7,7 +7,7 @@ import net.minecraft.util.Vec3;
 /**
  * @author FiskFille
  */
-public class TFVectorHelper {
+public final class TFVectorHelper {
 	public static Vec3 getBackSideCoords(EntityPlayer player, double amount, boolean side, double backAmount, boolean pitch) {
 		Vec3 front = getFrontCoords(player, backAmount, pitch).addVector(-player.posX, -player.boundingBox.minY, -player.posZ);
 		return getSideCoords(player, amount, side).addVector(front.xCoord, front.yCoord, front.zCoord);

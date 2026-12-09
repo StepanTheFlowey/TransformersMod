@@ -18,7 +18,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 @SideOnly(Side.CLIENT)
 public class MowzieModelBase extends ModelBiped {
-	public float PI = (float) Math.PI;
+	public final float PI = (float) Math.PI;
 
 	/**
 	 * Store every MowzieModelRenderer in this array

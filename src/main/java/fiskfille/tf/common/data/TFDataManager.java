@@ -11,8 +11,8 @@ import fiskfille.tf.common.network.base.TFNetworkManager;
 /**
  * @author FiskFille, gegy1000
  */
-public class TFDataManager {
-	private static Map<EntityPlayer, Integer> zoomTimerClient = new HashMap<EntityPlayer, Integer>();
+public final class TFDataManager {
+	private static final Map<EntityPlayer, Integer> zoomTimerClient = new HashMap<EntityPlayer, Integer>();
 
 	public static int getAltForTransformAnimation(EntityPlayer player) {
 		int alt = TFData.ALT_MODE.get(player);

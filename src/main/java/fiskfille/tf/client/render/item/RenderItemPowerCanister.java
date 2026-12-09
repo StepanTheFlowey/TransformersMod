@@ -18,10 +18,10 @@ import fiskfille.tf.common.item.TFItems;
 import fiskfille.tf.helper.TFRenderHelper;
 
 public class RenderItemPowerCanister implements IItemRenderer {
-	private static ModelPowerCanister modelCanister = new ModelPowerCanister();
+	private static final ModelPowerCanister modelCanister = new ModelPowerCanister();
 
-	private static Minecraft mc = Minecraft.getMinecraft();
-	private static RenderItem renderItem = new RenderItem();
+	private static final Minecraft mc = Minecraft.getMinecraft();
+	private static final RenderItem renderItem = new RenderItem();
 
 	@Override
 	public boolean handleRenderType(ItemStack item, ItemRenderType type) {

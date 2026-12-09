@@ -11,11 +11,11 @@ import net.minecraft.world.World;
 import java.util.List;
 
 public class EntityAITransform extends EntityAIBase {
-	private EntityTransformer transformer;
-	private Class<? extends Entity> enemy;
-	private World world;
+	private final EntityTransformer transformer;
+	private final Class<? extends Entity> enemy;
+	private final World world;
 
-	private int distance;
+	private final int distance;
 
 	public EntityAITransform(EntityTransformer transformer, Class<? extends EntityLivingBase> enemy, int distance) {
 		this.transformer = transformer;

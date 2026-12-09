@@ -13,9 +13,9 @@ import fiskfille.tf.common.tileentity.TileEntityDisplayStation;
 import fiskfille.tf.helper.TFArmorHelper;
 
 public class SlotDisplayStationArmor extends Slot {
-	private ContainerDisplayStationArmor parent;
-	private TileEntityDisplayStation tile;
-	private boolean type;
+	private final ContainerDisplayStationArmor parent;
+	private final TileEntityDisplayStation tile;
+	private final boolean type;
 
 	public SlotDisplayStationArmor(ContainerDisplayStationArmor parent, IInventory inventory, TileEntityDisplayStation tile, int id, int x, int y) {
 		super(inventory, id, x, y);

@@ -82,9 +82,9 @@ import fiskfille.tf.common.tileentity.TileEntityTransformiumSeed;
 import fiskfille.tf.common.tileentity.TileEntityTransmitter;
 
 public class ClientProxy extends CommonProxy {
-	private Minecraft mc = Minecraft.getMinecraft();
+	private final Minecraft mc = Minecraft.getMinecraft();
 
-	public static GuiOverlay guiOverlay = new GuiOverlay();
+	public static final GuiOverlay guiOverlay = new GuiOverlay();
 	public static EntityClientPlayerMP fakePlayer;
 
 	@Override

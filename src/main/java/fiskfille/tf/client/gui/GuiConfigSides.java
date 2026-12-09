@@ -47,17 +47,17 @@ import fiskfille.tf.helper.TFTileHelper;
 @SideOnly(Side.CLIENT)
 public class GuiConfigSides extends GuiContainerTF {
 	private static final ResourceLocation guiTextures = new ResourceLocation(TransformersMod.modid, "textures/gui/container/configure.png");
-	private TileEntityMachine machine;
-	private GuiScreen parent;
+	private final TileEntityMachine machine;
+	private final GuiScreen parent;
 	private GuiButton buttonDistribution;
 
-	private RenderBlocks renderBlocks;
-	private World world;
+	private final RenderBlocks renderBlocks;
+	private final World world;
 
-	private List<ChunkCoordinates> neighbors = Lists.newArrayList();
-	private List<ChunkCoordinates> configurables = Lists.newArrayList();
-	private Vector3d camera;
-	private boolean renderNeighbours = true;
+	private final List<ChunkCoordinates> neighbors = Lists.newArrayList();
+	private final List<ChunkCoordinates> configurables = Lists.newArrayList();
+	private final Vector3d camera;
+	private final boolean renderNeighbours = true;
 
 	public GuiConfigSides(InventoryPlayer inventoryPlayer, GuiScreen gui, TileEntityMachine tile) {
 		super(new ContainerEmpty(inventoryPlayer, 16));

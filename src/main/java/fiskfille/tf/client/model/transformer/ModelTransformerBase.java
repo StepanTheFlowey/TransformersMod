@@ -25,7 +25,7 @@ import fiskfille.tf.helper.TFRenderHelper;
 public abstract class ModelTransformerBase extends MowzieModelBase {
 	private final float baseSpeed;
 	private final float baseDegree;
-	private AnimationModifier[] animModifiers;
+	private final AnimationModifier[] animModifiers;
 
 	public int layerToRender;
 

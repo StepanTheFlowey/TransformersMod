@@ -16,7 +16,7 @@ import com.google.common.collect.Maps;
 
 public class AssemblyTableCraftingManager {
 	private static final AssemblyTableCraftingManager instance = new AssemblyTableCraftingManager();
-	private List recipes = new ArrayList();
+	private final List recipes = new ArrayList();
 
 	public static AssemblyTableCraftingManager getInstance() {
 		return instance;

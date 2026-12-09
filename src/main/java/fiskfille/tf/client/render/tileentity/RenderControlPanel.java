@@ -22,9 +22,9 @@ import fiskfille.tf.helper.TFDimensionHelper;
 import fiskfille.tf.helper.TFRenderHelper;
 
 public class RenderControlPanel extends TileEntitySpecialRenderer {
-	private Minecraft mc = Minecraft.getMinecraft();
-	private ItemRenderer itemRenderer = new ItemRenderer(mc);
-	private ModelControlPanel model = new ModelControlPanel();
+	private final Minecraft mc = Minecraft.getMinecraft();
+	private final ItemRenderer itemRenderer = new ItemRenderer(mc);
+	private final ModelControlPanel model = new ModelControlPanel();
 
 	public void render(TileEntityControlPanel tile, double x, double y, double z, float partialTicks) {
 		int metadata = 0;

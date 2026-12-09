@@ -46,12 +46,12 @@ import fiskfille.tf.common.item.TFItems;
 import fiskfille.tf.common.item.TFSubItems;
 import fiskfille.tf.common.transformer.base.Transformer;
 
-public class TFRecipes {
+public final class TFRecipes {
 	public static List<IRecipe> prevRecipes = Lists.newArrayList();
 	public static List<ItemStack> prevFurnaceRecipes = Lists.newArrayList();
 
-	public static List<IRecipe> tempRecipes = Lists.newArrayList();
-	public static List<ItemStack> tempFurnaceRecipes = Lists.newArrayList();
+	public static final List<IRecipe> tempRecipes = Lists.newArrayList();
+	public static final List<ItemStack> tempFurnaceRecipes = Lists.newArrayList();
 
 	public static void register() {
 		AssemblyTableCraftingManager.getInstance().getRecipeList().clear();

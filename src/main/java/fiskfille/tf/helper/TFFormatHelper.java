@@ -7,7 +7,7 @@ import net.minecraft.util.IChatComponent;
 
 import com.google.common.collect.Lists;
 
-public class TFFormatHelper {
+public final class TFFormatHelper {
 	public static String formatNumber(float f) {
 		String s = (long) f + "";
 

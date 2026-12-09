@@ -17,10 +17,10 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class GuiTextFieldFlat extends GuiTextField {
 	private final FontRenderer fontRendererObj;
-	public int xPosition;
-	public int yPosition;
-	public int width;
-	public int height;
+	public final int xPosition;
+	public final int yPosition;
+	public final int width;
+	public final int height;
 
 	private String text = "";
 	private int maxStringLength = 32;

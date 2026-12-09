@@ -12,8 +12,8 @@ import fiskfille.tf.common.block.BlockAlloyCrucible;
 import fiskfille.tf.helper.TFRenderHelper;
 
 public class RenderBlockAlloyCrucible implements ISimpleBlockRenderingHandler {
-	public static RenderBlockAlloyCrucible instance = new RenderBlockAlloyCrucible();
-	public static int renderId = RenderingRegistry.getNextAvailableRenderId();
+	public static final RenderBlockAlloyCrucible instance = new RenderBlockAlloyCrucible();
+	public static final int renderId = RenderingRegistry.getNextAvailableRenderId();
 
 	@Override
 	public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId, RenderBlocks renderer) {

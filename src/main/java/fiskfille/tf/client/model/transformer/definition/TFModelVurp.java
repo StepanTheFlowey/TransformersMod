@@ -16,10 +16,10 @@ import fiskfille.tf.client.model.transformer.vehicle.ModelVehicleBase;
 import fiskfille.tf.client.model.transformer.vehicle.ModelVurpVehicle;
 
 public class TFModelVurp extends TransformerModel {
-	private ModelVurp model;
-	private ModelVurp modelItem;
-	private ModelVurpVehicle vehicle;
-	private ModelVurpStealth stealth;
+	private final ModelVurp model;
+	private final ModelVurp modelItem;
+	private final ModelVurpVehicle vehicle;
+	private final ModelVurpStealth stealth;
 
 	public TFModelVurp() {
 		model = new ModelVurp();

@@ -30,13 +30,13 @@ import fiskfille.tf.helper.TFRenderHelper;
 @SideOnly(Side.CLIENT)
 public class GuiColor extends GuiScreen {
 	private static final ResourceLocation guiTextures = new ResourceLocation(TransformersMod.modid, "textures/gui/container/display_station.png");
-	private TileEntityDisplayStation tileentity;
+	private final TileEntityDisplayStation tileentity;
 
 	public static int ticks;
 	public static boolean fromPresetMenu = false;
 
 	public static int layerSelected;
-	public static float[][] layerColors = {{1, 1, 1}, {1, 1, 1}};
+	public static final float[][] layerColors = {{1, 1, 1}, {1, 1, 1}};
 
 	public static GuiColorSlider sliderRed;
 	public static GuiColorSlider sliderGreen;

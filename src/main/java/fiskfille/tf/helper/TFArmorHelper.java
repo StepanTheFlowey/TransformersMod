@@ -6,7 +6,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.ISpecialArmor;
 
-public class TFArmorHelper {
+public final class TFArmorHelper {
 	public static ItemStack getArmorShell(ItemStack itemstack) {
 		if(itemstack != null) {
 			if(!itemstack.hasTagCompound()) {

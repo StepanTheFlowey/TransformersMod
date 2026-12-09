@@ -13,8 +13,8 @@ import fiskfille.tf.common.tileentity.TileEntityEnergonProcessor;
 import fiskfille.tf.helper.TFRenderHelper;
 
 public class RenderEnergonProcessor extends TileEntitySpecialRenderer {
-	private ResourceLocation texture = new ResourceLocation(TransformersMod.modid, "textures/models/tiles/energon_processor.png");
-	private ModelEnergonProcessor model = new ModelEnergonProcessor();
+	private final ResourceLocation texture = new ResourceLocation(TransformersMod.modid, "textures/models/tiles/energon_processor.png");
+	private final ModelEnergonProcessor model = new ModelEnergonProcessor();
 
 	public void render(TileEntityEnergonProcessor tileentity, double x, double y, double z, float partialTicks) {
 		int metadata = 0;

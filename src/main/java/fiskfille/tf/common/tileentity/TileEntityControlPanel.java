@@ -51,7 +51,7 @@ import fiskfille.tf.helper.TFTileHelper;
 public class TileEntityControlPanel extends TileEntityMachineContainer implements IEnergyReceiver, ITileDataCallback, IChunkLoaderTile, IMultiTile {
 	public static final int[][] directions = new int[][]{{-1, 0}, {0, -1}, {1, 0}, {0, 1}};
 
-	public ReceiverHandler receiverHandler = new ReceiverHandler(this);
+	public final ReceiverHandler receiverHandler = new ReceiverHandler(this);
 	public Integer[][] switches = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
 
 	public TileDataControlPanel data = new TileDataControlPanel();
@@ -69,8 +69,8 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 	public int destDimIndex = 1;
 	public int prevYCoord;
 
-	public LinkedList<Ticket> chunkTickets = Lists.newLinkedList(Arrays.asList((Ticket) null, (Ticket) null));
-	public LinkedList<ForcedChunk> forcedChunks = Lists.newLinkedList(Arrays.asList((ForcedChunk) null, (ForcedChunk) null));
+	public final LinkedList<Ticket> chunkTickets = Lists.newLinkedList(Arrays.asList((Ticket) null, (Ticket) null));
+	public final LinkedList<ForcedChunk> forcedChunks = Lists.newLinkedList(Arrays.asList((ForcedChunk) null, (ForcedChunk) null));
 
 	@Override
 	public void updateEntity() {

@@ -9,7 +9,7 @@ import fiskfille.tf.client.tutorial.ticker.TutorialTickerTruck;
 public enum EnumTutorialType {
 	JET(new TutorialTickerJet()), TANK(new TutorialTickerTank()), CAR(new TutorialTickerCar()), TRUCK(new TutorialTickerTruck());
 
-	public TutorialTicker ticker;
+	public final TutorialTicker ticker;
 
 	EnumTutorialType(TutorialTicker ticker) {
 		this.ticker = ticker;

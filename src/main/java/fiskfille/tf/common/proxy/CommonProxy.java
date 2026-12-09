@@ -26,7 +26,7 @@ import fiskfille.tf.common.tick.CommonTickHandler;
 import fiskfille.tf.helper.TFShootManager;
 
 public class CommonProxy {
-	protected Queue<Runnable> tasks = new LinkedBlockingDeque<Runnable>();
+	protected final Queue<Runnable> tasks = new LinkedBlockingDeque<Runnable>();
 
 	public void preInit() {
 		TFReflection.common();

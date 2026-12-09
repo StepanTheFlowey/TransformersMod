@@ -12,8 +12,8 @@ import fiskfille.tf.common.energon.power.ReceiverHandler;
 import fiskfille.tf.common.item.TFItems;
 
 public class TileEntityColumn extends TileEntityMachineContainer implements IEnergyReceiver, IMultiTile {
-	public ReceiverHandler receiverHandler = new ReceiverHandler(this);
-	public EnergyStorage storage = new EnergyStorageInventory(this, this);
+	public final ReceiverHandler receiverHandler = new ReceiverHandler(this);
+	public final EnergyStorage storage = new EnergyStorageInventory(this, this);
 
 	@Override
 	public void updateEntity() {

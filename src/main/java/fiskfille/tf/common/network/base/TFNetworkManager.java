@@ -23,7 +23,7 @@ import fiskfille.tf.common.network.MessageTileTrigger;
 import fiskfille.tf.common.network.MessageUpdateArmor;
 import fiskfille.tf.common.network.MessageVehicleShoot;
 
-public class TFNetworkManager {
+public final class TFNetworkManager {
 	public static SimpleNetworkWrapper networkWrapper;
 	private static int packetId = 0;
 

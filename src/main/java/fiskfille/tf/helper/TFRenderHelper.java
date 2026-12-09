@@ -48,9 +48,9 @@ import fiskfille.tf.common.tileentity.TileEntityMachine;
 import fiskfille.tf.common.tileentity.TileEntityRelayTower;
 import fiskfille.tf.common.transformer.base.Transformer;
 
-public class TFRenderHelper {
-	private static Minecraft mc = Minecraft.getMinecraft();
-	private static RenderItem itemRender = new RenderItem();
+public final class TFRenderHelper {
+	private static final Minecraft mc = Minecraft.getMinecraft();
+	private static final RenderItem itemRender = new RenderItem();
 
 	private static float lastBrightnessX;
 	private static float lastBrightnessY;

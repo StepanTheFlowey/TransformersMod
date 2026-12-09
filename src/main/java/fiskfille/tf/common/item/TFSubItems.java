@@ -2,7 +2,7 @@ package fiskfille.tf.common.item;
 
 import net.minecraft.item.ItemStack;
 
-public class TFSubItems {
+public final class TFSubItems {
 	public static ItemStack[] iron_pole;
 	public static ItemStack[] iron_support;
 	public static ItemStack[] canister_lid;

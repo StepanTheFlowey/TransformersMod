@@ -35,8 +35,8 @@ import fiskfille.tf.helper.TFHelper;
 import fiskfille.tf.helper.TFShootManager;
 
 public class GuiOverlay extends Gui {
-	private Minecraft mc = Minecraft.getMinecraft();
-	private RenderItem itemRenderer = new RenderItem();
+	private final Minecraft mc = Minecraft.getMinecraft();
+	private final RenderItem itemRenderer = new RenderItem();
 
 	public static final ResourceLocation texture = new ResourceLocation(TransformersMod.modid, "textures/gui/mod_icons.png");
 

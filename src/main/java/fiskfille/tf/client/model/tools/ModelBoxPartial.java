@@ -21,11 +21,11 @@ public class ModelBoxPartial extends ModelBox {
 	protected float width;
 	protected float height;
 	protected float depth;
-	protected float scale;
-	protected float textureX;
-	protected float textureY;
+	protected final float scale;
+	protected final float textureX;
+	protected final float textureY;
 
-	public ModelRendererPartial model;
+	public final ModelRendererPartial model;
 
 	public ModelBoxPartial(ModelRendererPartial modelRenderer, int texX, int texY, float x, float y, float z, int w, int h, int d, float mcScale) {
 		super(modelRenderer, texX, texY, x, y, z, w, h, d, mcScale);

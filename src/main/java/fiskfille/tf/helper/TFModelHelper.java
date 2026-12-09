@@ -13,7 +13,7 @@ import java.util.HashMap;
  */
 @SideOnly(Side.CLIENT)
 public final class TFModelHelper {
-	public static ModelBipedPartial modelBipedPartial = new ModelBipedPartial();
+	public static final ModelBipedPartial modelBipedPartial = new ModelBipedPartial();
 
 	private static final HashMap<Entity, ModelOffset> offsets = new HashMap<>();
 

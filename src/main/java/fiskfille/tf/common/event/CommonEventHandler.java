@@ -42,8 +42,8 @@ import fiskfille.tf.common.transformer.base.Transformer;
 import fiskfille.tf.helper.TFHelper;
 
 public class CommonEventHandler {
-	private List<EntityPlayer> playersNotSunc = new ArrayList<EntityPlayer>();
-	private Map<EntityPlayer, Boolean> prevFlying = new HashMap<EntityPlayer, Boolean>();
+	private final List<EntityPlayer> playersNotSunc = new ArrayList<EntityPlayer>();
+	private final Map<EntityPlayer, Boolean> prevFlying = new HashMap<EntityPlayer, Boolean>();
 
 	@SubscribeEvent
 	public void onHit(LivingAttackEvent event) {

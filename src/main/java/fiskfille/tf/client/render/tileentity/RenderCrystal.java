@@ -15,7 +15,7 @@ import fiskfille.tf.common.tileentity.TileEntityCrystal;
 import fiskfille.tf.helper.TFRenderHelper;
 
 public class RenderCrystal extends TileEntitySpecialRenderer {
-	private ModelCrystal model = new ModelCrystal();
+	private final ModelCrystal model = new ModelCrystal();
 
 	public void render(TileEntityCrystal tile, double x, double y, double z, float partialTicks) {
 		BlockEnergonCrystal block = (BlockEnergonCrystal) tile.getBlockType();

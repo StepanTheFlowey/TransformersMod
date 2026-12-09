@@ -15,8 +15,8 @@ import fiskfille.tf.common.tileentity.TileEntityTransformiumSeed;
 import fiskfille.tf.helper.TFRenderHelper;
 
 public class RenderTransformiumSeed extends TileEntitySpecialRenderer {
-	private ResourceLocation texture = new ResourceLocation(TransformersMod.modid + ":textures/models/tiles/transformium_seed.png");
-	private ModelTransformiumSeed model;
+	private final ResourceLocation texture = new ResourceLocation(TransformersMod.modid + ":textures/models/tiles/transformium_seed.png");
+	private final ModelTransformiumSeed model;
 
 	public RenderTransformiumSeed() {
 		model = new ModelTransformiumSeed();

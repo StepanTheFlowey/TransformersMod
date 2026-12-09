@@ -31,7 +31,7 @@ import fiskfille.tf.helper.TFRenderHelper;
 import fiskfille.tf.helper.TFTileHelper;
 
 public class ClientTickHandler {
-	private Minecraft mc = Minecraft.getMinecraft();
+	private final Minecraft mc = Minecraft.getMinecraft();
 
 	private EntityRenderer renderer, prevRenderer;
 	public static float renderTick;

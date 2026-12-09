@@ -4,7 +4,7 @@ import cpw.mods.fml.common.registry.EntityRegistry;
 import fiskfille.tf.TransformersMod;
 import net.minecraft.entity.Entity;
 
-public class TFEntities {
+public final class TFEntities {
 	public static void register() {
 		registerEntity(EntityTankShell.class, "tank_shell", 20, 10, true);
 		registerEntity(EntityMissile.class, "missile", 20, 10, true);

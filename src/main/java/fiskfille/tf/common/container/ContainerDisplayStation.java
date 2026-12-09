@@ -13,7 +13,7 @@ import fiskfille.tf.common.item.armor.ItemTransformerArmor;
 import fiskfille.tf.common.tileentity.TileEntityDisplayStation;
 
 public class ContainerDisplayStation extends ContainerBasic {
-	private EntityPlayer player;
+	private final EntityPlayer player;
 
 	public ContainerDisplayStation(InventoryPlayer inventoryPlayer, final TileEntityDisplayStation tile) {
 		super(tile);

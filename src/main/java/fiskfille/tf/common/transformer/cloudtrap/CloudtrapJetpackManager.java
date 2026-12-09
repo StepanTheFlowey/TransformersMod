@@ -17,8 +17,8 @@ import fiskfille.tf.helper.TFVectorHelper;
 /**
  * @author gegy1000
  */
-public class CloudtrapJetpackManager {
-	public static Map<EntityPlayer, Boolean> cloudtrapJetpacking = new HashMap<EntityPlayer, Boolean>();
+public final class CloudtrapJetpackManager {
+	public static final Map<EntityPlayer, Boolean> cloudtrapJetpacking = new HashMap<EntityPlayer, Boolean>();
 
 	private static boolean prevJetpacking;
 

@@ -13,7 +13,7 @@ import fiskfille.tf.common.tileentity.TileEntityMachine;
 
 @SideOnly(Side.CLIENT)
 public class GuiButtonDistribution extends GuiButtonFlat {
-	public TileEntityMachine machine;
+	public final TileEntityMachine machine;
 
 	public GuiButtonDistribution(int id, int x, int y, TileEntityMachine tile) {
 		super(id, x, y, 13, "");

@@ -20,7 +20,7 @@ import fiskfille.tf.common.block.TFBlocks;
 import fiskfille.tf.common.item.TFItems;
 import fiskfille.tf.common.item.TFSubItems;
 
-public class TFAchievements {
+public final class TFAchievements {
 	public static final Achievement transformersMod = new TFAchievement("transformers_mod", 0, 0, null).initIndependentStat().registerStat();
 	public static final Achievement transformium = new TFAchievement("transformium", 2, -2, transformersMod).registerStat();
 	public static final Achievement transform = new TFAchievement("transform", 4, -2, transformium).registerStat();

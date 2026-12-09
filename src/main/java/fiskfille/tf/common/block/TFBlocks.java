@@ -26,7 +26,7 @@ import fiskfille.tf.common.tileentity.TileEntityRelayTower;
 import fiskfille.tf.common.tileentity.TileEntityTransformiumSeed;
 import fiskfille.tf.common.tileentity.TileEntityTransmitter;
 
-public class TFBlocks {
+public final class TFBlocks {
 	// Misc
 	public static Block transformiumOre;
 	public static Block transformiumStone;

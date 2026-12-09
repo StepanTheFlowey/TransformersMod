@@ -10,8 +10,8 @@ import fiskfille.tf.common.item.ItemCSD.DimensionalCoords;
  * Handles all transmitters transmitting energy to this tile
  */
 public class ReceiverHandler {
-	private Set<NetworkEntry> transmitters = new HashSet<NetworkEntry>();
-	private NetworkEntry owner;
+	private final Set<NetworkEntry> transmitters = new HashSet<NetworkEntry>();
+	private final NetworkEntry owner;
 
 	public ReceiverHandler(TileEntity tile) {
 		owner = new NetworkEntry(tile);

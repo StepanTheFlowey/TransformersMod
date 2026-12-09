@@ -7,7 +7,7 @@ import net.minecraftforge.oredict.OreDictionary;
 
 import com.google.common.collect.Lists;
 
-public class TFOreDictHelper {
+public final class TFOreDictHelper {
 	public static List<String> getAliases(ItemStack itemstack) {
 		List<String> list = Lists.newArrayList();
 		int[] ids = OreDictionary.getOreIDs(itemstack);

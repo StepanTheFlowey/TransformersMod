@@ -20,7 +20,7 @@ import fiskfille.tf.common.recipe.AssemblyTableCraftingManager;
 
 public class SlotAssembly extends Slot {
 	private final InventoryAssembly craftMatrix;
-	private EntityPlayer thePlayer;
+	private final EntityPlayer thePlayer;
 	private int amountCrafted;
 
 	public SlotAssembly(EntityPlayer player, InventoryAssembly inventory1, IInventory inventory2, int id, int x, int y) {

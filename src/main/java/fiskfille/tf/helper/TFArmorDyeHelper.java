@@ -4,7 +4,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.Constants.NBT;
 
-public class TFArmorDyeHelper {
+public final class TFArmorDyeHelper {
 	public static boolean isDyed(ItemStack itemstack) {
 		return itemstack.hasTagCompound() && itemstack.getTagCompound().hasKey("CustomColor");
 	}

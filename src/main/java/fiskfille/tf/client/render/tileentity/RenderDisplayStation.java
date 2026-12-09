@@ -15,7 +15,7 @@ import fiskfille.tf.common.tileentity.TileEntityDisplayStation;
 import fiskfille.tf.helper.TFRenderHelper;
 
 public class RenderDisplayStation extends TileEntitySpecialRenderer {
-	private ModelDisplayStation model = new ModelDisplayStation();
+	private final ModelDisplayStation model = new ModelDisplayStation();
 
 	public void render(TileEntityDisplayStation tile, double x, double y, double z, float partialTicks) {
 		int metadata = 0;

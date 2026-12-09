@@ -17,8 +17,8 @@ import fiskfille.tf.common.tileentity.TileEntityRelayTower;
 import fiskfille.tf.helper.TFRenderHelper;
 
 public class RenderRelayTower extends TileEntitySpecialRenderer {
-	private ModelRelayTower modelTower = new ModelRelayTower();
-	private ModelRelayTower modelTorch = new ModelRelayTorch();
+	private final ModelRelayTower modelTower = new ModelRelayTower();
+	private final ModelRelayTower modelTorch = new ModelRelayTorch();
 
 	public void render(TileEntityRelayTower tower, double x, double y, double z, float partialTicks) {
 		World world = tower.getWorldObj();

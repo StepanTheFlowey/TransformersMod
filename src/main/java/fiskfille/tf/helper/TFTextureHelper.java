@@ -14,9 +14,9 @@ import org.lwjgl.opengl.GL11;
 import fiskfille.tf.TransformersMod;
 import fiskfille.tf.common.tileentity.TileEntityMachine.EnumIO;
 
-public class TFTextureHelper {
+public final class TFTextureHelper {
 	public static final ResourceLocation RES_ITEM_GLINT = new ResourceLocation("textures/misc/enchanted_item_glint.png");
-	private static Minecraft mc = Minecraft.getMinecraft();
+	private static final Minecraft mc = Minecraft.getMinecraft();
 
 	public static IIcon energonFlowingIcon;
 	public static IIcon energonStillIcon;

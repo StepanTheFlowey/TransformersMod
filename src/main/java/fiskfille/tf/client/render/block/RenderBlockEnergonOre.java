@@ -12,8 +12,8 @@ import fiskfille.tf.common.block.BlockEnergonOre;
 import fiskfille.tf.helper.TFRenderHelper;
 
 public class RenderBlockEnergonOre implements ISimpleBlockRenderingHandler {
-	public static RenderBlockEnergonOre instance = new RenderBlockEnergonOre();
-	public static int renderId = RenderingRegistry.getNextAvailableRenderId();
+	public static final RenderBlockEnergonOre instance = new RenderBlockEnergonOre();
+	public static final int renderId = RenderingRegistry.getNextAvailableRenderId();
 
 	@Override
 	public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId, RenderBlocks renderer) {

@@ -14,7 +14,7 @@ import fiskfille.tf.common.tileentity.TileEntityTransmitter;
 import fiskfille.tf.helper.TFRenderHelper;
 
 public class RenderTransmitter extends TileEntitySpecialRenderer {
-	private ModelTransmitter model = new ModelTransmitter();
+	private final ModelTransmitter model = new ModelTransmitter();
 
 	public void render(TileEntityTransmitter transmitter, double x, double y, double z, float partialTicks) {
 		World world = transmitter.getWorldObj();

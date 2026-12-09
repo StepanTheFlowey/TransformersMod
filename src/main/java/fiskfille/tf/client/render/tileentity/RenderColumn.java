@@ -18,7 +18,7 @@ import fiskfille.tf.common.tileentity.TileEntityColumn;
 import fiskfille.tf.helper.TFRenderHelper;
 
 public class RenderColumn extends TileEntitySpecialRenderer {
-	private ModelEnergyColumn model = new ModelEnergyColumn();
+	private final ModelEnergyColumn model = new ModelEnergyColumn();
 
 	public void render(TileEntityColumn tile, double x, double y, double z, float partialTicks) {
 		World world = tile.getWorldObj();

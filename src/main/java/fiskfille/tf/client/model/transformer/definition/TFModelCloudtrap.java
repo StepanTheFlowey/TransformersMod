@@ -15,9 +15,9 @@ import fiskfille.tf.client.model.transformer.vehicle.ModelCloudtrapVehicle;
 import fiskfille.tf.client.model.transformer.vehicle.ModelVehicleBase;
 
 public class TFModelCloudtrap extends TransformerModel {
-	private ModelCloudtrap model;
-	private ModelCloudtrap modelItem;
-	private ModelCloudtrapVehicle vehicle;
+	private final ModelCloudtrap model;
+	private final ModelCloudtrap modelItem;
+	private final ModelCloudtrapVehicle vehicle;
 
 	public TFModelCloudtrap() {
 		model = new ModelCloudtrap();

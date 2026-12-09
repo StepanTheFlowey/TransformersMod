@@ -18,10 +18,10 @@ import fiskfille.tf.helper.TFRenderHelper;
 import fiskfille.tf.helper.TFTextureHelper;
 
 public class RenderItemArmor implements IItemRenderer {
-	private Minecraft mc = Minecraft.getMinecraft();
+	private final Minecraft mc = Minecraft.getMinecraft();
 
-	private Transformer transformer;
-	private int armorPiece;
+	private final Transformer transformer;
+	private final int armorPiece;
 
 	public RenderItemArmor(Transformer transformer, int armorPiece) {
 		this.armorPiece = armorPiece;

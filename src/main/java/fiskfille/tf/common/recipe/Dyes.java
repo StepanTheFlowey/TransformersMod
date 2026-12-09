@@ -45,10 +45,10 @@ public class Dyes {
 	public static final int PALE_GREEN = 19;
 	public static final int PALE_BROWN = 20;
 
-	private LinkedList<ItemStack> itemstacks = Lists.newLinkedList();
-	private static Map<Integer, String> names = Maps.newHashMap();
+	private final LinkedList<ItemStack> itemstacks = Lists.newLinkedList();
+	private static final Map<Integer, String> names = Maps.newHashMap();
 
-	public static LinkedList<Integer> dyes = Lists.newLinkedList();
+	public static final LinkedList<Integer> dyes = Lists.newLinkedList();
 
 	public Dyes(int... dyes) {
 		for(int i = 0; i < dyes.length; ++i) {

@@ -14,7 +14,7 @@ import fiskfille.tf.helper.TFHelper;
  * @author gegy1000, FiskFille
  */
 public abstract class Transformer {
-	private String name;
+	private final String name;
 
 	public abstract Item getHelmet();
 

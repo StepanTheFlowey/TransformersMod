@@ -10,8 +10,8 @@ import net.minecraft.world.gen.feature.WorldGenerator;
 import net.minecraftforge.common.util.ForgeDirection;
 
 public class WorldGenCrystal extends WorldGenerator {
-	private Block target;
-	private Material growthMaterial;
+	private final Block target;
+	private final Material growthMaterial;
 
 	public WorldGenCrystal(Block block, Material material) {
 		target = block;

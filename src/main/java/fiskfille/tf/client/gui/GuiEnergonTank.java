@@ -24,7 +24,7 @@ import fiskfille.tf.helper.TFTileHelper;
 @SideOnly(Side.CLIENT)
 public class GuiEnergonTank extends GuiContainerTF {
 	private static final ResourceLocation guiTextures = new ResourceLocation(TransformersMod.modid, "textures/gui/container/energon_fluid_tank.png");
-	private TileEntityEnergonTank tileentity;
+	private final TileEntityEnergonTank tileentity;
 
 	public FluidTankTF fluidTank;
 

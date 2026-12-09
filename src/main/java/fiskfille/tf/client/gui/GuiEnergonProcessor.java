@@ -20,7 +20,7 @@ import fiskfille.tf.helper.TFFluidRenderHelper;
 @SideOnly(Side.CLIENT)
 public class GuiEnergonProcessor extends GuiContainerTF {
 	private static final ResourceLocation guiTextures = new ResourceLocation(TransformersMod.modid, "textures/gui/container/energon_processor.png");
-	private TileEntityEnergonProcessor tileentity;
+	private final TileEntityEnergonProcessor tileentity;
 
 	private GuiHoverFieldFluid fieldFluid;
 

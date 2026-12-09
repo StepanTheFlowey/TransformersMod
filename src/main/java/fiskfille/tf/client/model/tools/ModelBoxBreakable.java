@@ -8,10 +8,10 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 public class ModelBoxBreakable extends ModelBox {
-	private PositionTextureVertex[] vertexPositions;
-	private TexturedQuad[] quadList;
+	private final PositionTextureVertex[] vertexPositions;
+	private final TexturedQuad[] quadList;
 
-	public ModelRendererBreakable model;
+	public final ModelRendererBreakable model;
 
 	public ModelBoxBreakable(ModelRendererBreakable modelRenderer, int textureX, int textureY, float x, float y, float z, int width, int height, int depth, float mcScale) {
 		super(modelRenderer, textureX, textureY, x, y, z, width, height, depth, mcScale);

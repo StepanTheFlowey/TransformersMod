@@ -9,7 +9,7 @@ import net.minecraftforge.client.IItemRenderer;
 import org.lwjgl.opengl.GL11;
 
 public class RenderItemBassBlaster implements IItemRenderer {
-	private ModelBassBlaster model = new ModelBassBlaster();
+	private final ModelBassBlaster model = new ModelBassBlaster();
 
 	@Override
 	public boolean handleRenderType(ItemStack item, ItemRenderType type) {

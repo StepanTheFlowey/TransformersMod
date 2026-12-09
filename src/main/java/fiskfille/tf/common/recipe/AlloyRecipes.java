@@ -27,9 +27,9 @@ import fiskfille.tf.common.item.TFSubItems;
 public class AlloyRecipes {
 	private static final AlloyRecipes instance = new AlloyRecipes();
 
-	private Map<AlloyIngredients, ItemStack> smeltingMap = Maps.newHashMap();
-	private Map<ItemStack, Integer> durationMap = Maps.newHashMap();
-	private Map<ItemStack, Float> experienceMap = Maps.newHashMap();
+	private final Map<AlloyIngredients, ItemStack> smeltingMap = Maps.newHashMap();
+	private final Map<ItemStack, Integer> durationMap = Maps.newHashMap();
+	private final Map<ItemStack, Float> experienceMap = Maps.newHashMap();
 
 	public static AlloyRecipes getInstance() {
 		return instance;

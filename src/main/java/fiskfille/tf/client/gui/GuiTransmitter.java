@@ -20,7 +20,7 @@ import fiskfille.tf.helper.TFFluidRenderHelper;
 @SideOnly(Side.CLIENT)
 public class GuiTransmitter extends GuiContainerTF {
 	private static final ResourceLocation guiTextures = new ResourceLocation(TransformersMod.modid, "textures/gui/container/transmitter.png");
-	private TileEntityTransmitter tileentity;
+	private final TileEntityTransmitter tileentity;
 
 	private GuiHoverFieldEnergy fieldEnergy;
 	private GuiHoverFieldFluid fieldFluid;

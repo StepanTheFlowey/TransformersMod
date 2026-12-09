@@ -17,7 +17,7 @@ import fiskfille.tf.common.tileentity.TileEntityMachine;
 
 @SideOnly(Side.CLIENT)
 public class GuiButtonConfigRedstone extends GuiButtonFlat {
-	public TileEntityMachine machine;
+	public final TileEntityMachine machine;
 
 	public GuiButtonConfigRedstone(int id, int x, int y, TileEntityMachine tile) {
 		super(id, x, y, 13, "");

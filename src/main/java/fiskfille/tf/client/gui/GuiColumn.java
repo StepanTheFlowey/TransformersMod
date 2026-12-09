@@ -21,7 +21,7 @@ import fiskfille.tf.common.tileentity.TileEntityColumn;
 @SideOnly(Side.CLIENT)
 public class GuiColumn extends GuiContainerTF {
 	private static final ResourceLocation guiTextures = new ResourceLocation(TransformersMod.modid, "textures/gui/container/energy_column.png");
-	private TileEntityColumn tileentity;
+	private final TileEntityColumn tileentity;
 
 	private GuiHoverFieldEnergy[] fieldEnergy;
 

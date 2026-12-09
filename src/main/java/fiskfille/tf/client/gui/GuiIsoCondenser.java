@@ -31,7 +31,7 @@ import fiskfille.tf.helper.TFRenderHelper;
 @SideOnly(Side.CLIENT)
 public class GuiIsoCondenser extends GuiContainerTF {
 	private static final ResourceLocation guiTextures = new ResourceLocation(TransformersMod.modid, "textures/gui/container/isotopic_condenser.png");
-	private TileEntityIsoCondenser tileentity;
+	private final TileEntityIsoCondenser tileentity;
 
 	private GuiHoverFieldEnergy fieldEnergy;
 

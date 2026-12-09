@@ -11,7 +11,7 @@ import org.lwjgl.opengl.GL11;
 import java.awt.Color;
 
 public abstract class TutorialTicker extends Gui {
-	protected Minecraft mc = Minecraft.getMinecraft();
+	protected final Minecraft mc = Minecraft.getMinecraft();
 	protected ItemRenderer itemRenderer = new ItemRenderer(mc);
 
 	protected void drawScaledString(String text, int x, int y, int color, float scale) {

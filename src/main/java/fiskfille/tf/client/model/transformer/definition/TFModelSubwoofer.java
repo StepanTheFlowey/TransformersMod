@@ -16,10 +16,10 @@ import fiskfille.tf.client.model.transformer.vehicle.ModelSubwooferVehicle;
 import fiskfille.tf.client.model.transformer.vehicle.ModelVehicleBase;
 
 public class TFModelSubwoofer extends TransformerModel {
-	private ModelSubwoofer model;
-	private ModelSubwoofer modelItem;
-	private ModelSubwooferVehicle vehicle;
-	private ModelSubwooferStealth stealth;
+	private final ModelSubwoofer model;
+	private final ModelSubwoofer modelItem;
+	private final ModelSubwooferVehicle vehicle;
+	private final ModelSubwooferStealth stealth;
 
 	public TFModelSubwoofer() {
 		model = new ModelSubwoofer();

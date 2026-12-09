@@ -13,8 +13,8 @@ import fiskfille.tf.common.recipe.AlloyRecipes;
 import fiskfille.tf.common.tileentity.TileEntityAlloyCrucible;
 
 public class SlotAlloyCrucible extends Slot {
-	private EntityPlayer thePlayer;
-	private TileEntityAlloyCrucible tileentity;
+	private final EntityPlayer thePlayer;
+	private final TileEntityAlloyCrucible tileentity;
 	private int amountTaken;
 
 	public SlotAlloyCrucible(EntityPlayer player, TileEntityAlloyCrucible tile, int id, int x, int y) {

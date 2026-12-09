@@ -25,7 +25,7 @@ import fiskfille.tf.common.energon.power.TransmissionHandler;
 import fiskfille.tf.common.item.ItemCSD.DimensionalCoords;
 import fiskfille.tf.common.tileentity.TileEntityMachine;
 
-public class TFEnergyHelper {
+public final class TFEnergyHelper {
 	public static boolean isInRange(TileEntity transmitterTile, TileEntity receiverTile) {
 		IEnergyTransmitter transmitter = (IEnergyTransmitter) transmitterTile;
 		IEnergyReceiver receiver = (IEnergyReceiver) receiverTile;

@@ -10,8 +10,8 @@ import fiskfille.tf.common.data.tile.TileData;
 import fiskfille.tf.common.item.ItemCSD.DimensionalCoords;
 import fiskfille.tf.common.tileentity.IMultiTile;
 
-public class TFTileHelper {
-	private static Map<DimensionalCoords, TileData> tileData = Maps.newHashMap();
+public final class TFTileHelper {
+	private static final Map<DimensionalCoords, TileData> tileData = Maps.newHashMap();
 
 	public static TileData getTileData(DimensionalCoords coords) {
 		return tileData.get(coords);

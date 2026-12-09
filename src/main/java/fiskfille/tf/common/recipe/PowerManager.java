@@ -9,8 +9,8 @@ import net.minecraft.item.ItemStack;
 
 import java.util.Map;
 
-public class PowerManager {
-	public static Map<ItemStack, Integer> powerSources = Maps.newHashMap();
+public final class PowerManager {
+	public static final Map<ItemStack, Integer> powerSources = Maps.newHashMap();
 
 	public static void register() {
 		powerSources.clear();

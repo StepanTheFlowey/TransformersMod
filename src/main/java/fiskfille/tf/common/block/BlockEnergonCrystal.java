@@ -21,8 +21,8 @@ import fiskfille.tf.common.energon.IEnergon;
 import fiskfille.tf.common.tileentity.TileEntityCrystal;
 
 public class BlockEnergonCrystal extends BlockBasic implements ITileEntityProvider, IEnergon {
-	private Random rand = new Random();
-	private Energon energonType;
+	private final Random rand = new Random();
+	private final Energon energonType;
 
 	public BlockEnergonCrystal(Energon type) {
 		super(TFMaterial.energon);

@@ -6,7 +6,7 @@ import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.GameRegistry;
 import fiskfille.tf.TransformersMod;
 
-public class TFItemRegistry {
+public final class TFItemRegistry {
 	public static void registerItem(Item item, String name) {
 		if(FMLCommonHandler.instance().getSide().isClient() && item.getCreativeTab() == null) {
 			item.setCreativeTab(TransformersMod.tabTransformers);

@@ -9,7 +9,7 @@ import java.awt.Color;
 import java.util.List;
 import java.util.Map;
 
-public class TFMathHelper {
+public final class TFMathHelper {
 	public static int[] split(int number, int digits, int m) {
 		int[] increments = new int[digits];
 		int[] aint = new int[digits];

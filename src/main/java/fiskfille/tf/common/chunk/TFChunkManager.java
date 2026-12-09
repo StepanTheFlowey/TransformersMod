@@ -16,9 +16,9 @@ import com.google.common.collect.Maps;
 import fiskfille.tf.TFLog;
 import fiskfille.tf.TransformersMod;
 
-public class TFChunkManager {
-	private static Map<World, LinkedList<Ticket>> ticketsForWorld = Maps.newHashMap();
-	private static Map<ForcedChunk, Integer> chunkForcers = Maps.newHashMap();
+public final class TFChunkManager {
+	private static final Map<World, LinkedList<Ticket>> ticketsForWorld = Maps.newHashMap();
+	private static final Map<ForcedChunk, Integer> chunkForcers = Maps.newHashMap();
 
 	public static void forceChunk(Ticket ticket, ForcedChunk chunk) {
 		int i = chunkForcers.get(chunk) == null ? 0 : chunkForcers.get(chunk);

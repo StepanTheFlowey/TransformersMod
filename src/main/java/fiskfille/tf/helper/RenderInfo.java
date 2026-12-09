@@ -21,8 +21,8 @@ public class RenderInfo {
 	public Block baseBlock = Blocks.sand;
 	public IIcon texture = null;
 	public IIcon[] textureArray = null;
-	public boolean[] renderSide = new boolean[]{true, true, true, true, true, true};
-	public int light = -1;
+	public final boolean[] renderSide = new boolean[]{true, true, true, true, true, true};
+	public final int light = -1;
 	public int brightness = -1;
 
 	public RenderInfo() {

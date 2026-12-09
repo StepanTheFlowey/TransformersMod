@@ -9,7 +9,7 @@ import fiskfille.tf.common.component.IComponent;
 
 public class ItemComponent extends Item implements IComponent {
 	public static IIcon outline;
-	private Component component;
+	private final Component component;
 
 	public ItemComponent(Component c) {
 		component = c;

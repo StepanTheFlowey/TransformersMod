@@ -5,7 +5,7 @@ import fiskfille.tf.common.energon.Energon;
 import fiskfille.tf.common.energon.IEnergon;
 
 public class ItemEnergon extends Item implements IEnergon {
-	private Energon energonType;
+	private final Energon energonType;
 
 	public ItemEnergon(Energon type) {
 		energonType = type;
