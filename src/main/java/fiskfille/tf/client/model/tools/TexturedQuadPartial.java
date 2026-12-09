@@ -5,23 +5,18 @@ import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.util.Vec3;
 
 public class TexturedQuadPartial {
-	public PositionTextureVertex[] vertexPositions;
-	public final int nVertices;
-	private boolean invertNormal;
+	private PositionTextureVertex[] vertexPositions;
 
-	public TexturedQuadPartial(PositionTextureVertex[] vertices) {
+	public TexturedQuadPartial(final PositionTextureVertex[] vertices) {
 		vertexPositions = vertices;
-		nVertices = vertices.length;
 	}
 
-	public TexturedQuadPartial(PositionTextureVertex[] vertices, double f, double f1, double f2, double f3, double width, double height) {
+	public TexturedQuadPartial(final PositionTextureVertex[] vertices, final double f, final double f1, final double f2, final double f3, final double width, final double height) {
 		this(vertices);
-		double f4 = 0.0F / width;
-		double f5 = 0.0F / height;
-		vertices[0] = vertices[0].setTexturePosition((float) ((float) f2 / width - f4), (float) ((float) f1 / height + f5));
-		vertices[1] = vertices[1].setTexturePosition((float) ((float) f / width + f4), (float) ((float) f1 / height + f5));
-		vertices[2] = vertices[2].setTexturePosition((float) ((float) f / width + f4), (float) ((float) f3 / height - f5));
-		vertices[3] = vertices[3].setTexturePosition((float) ((float) f2 / width - f4), (float) ((float) f3 / height - f5));
+		vertices[0] = vertices[0].setTexturePosition((float) (f2 / width), (float) (f1 / height));
+		vertices[1] = vertices[1].setTexturePosition((float) (f / width), (float) (f1 / height));
+		vertices[2] = vertices[2].setTexturePosition((float) (f / width), (float) (f3 / height));
+		vertices[3] = vertices[3].setTexturePosition((float) (f2 / width), (float) (f3 / height));
 	}
 
 	public void flipFace() {
@@ -34,21 +29,16 @@ public class TexturedQuadPartial {
 		vertexPositions = vertex;
 	}
 
-	public void draw(Tessellator tessellator, double f) {
-		Vec3 vec3 = vertexPositions[1].vector3D.subtract(vertexPositions[0].vector3D);
-		Vec3 vec31 = vertexPositions[1].vector3D.subtract(vertexPositions[2].vector3D);
-		Vec3 vec32 = vec31.crossProduct(vec3).normalize();
-		tessellator.startDrawingQuads();
+	public void draw(final Tessellator tessellator, final double f) {
+		final Vec3 vec3 = vertexPositions[1].vector3D.subtract(vertexPositions[0].vector3D);
+		final Vec3 vec31 = vertexPositions[1].vector3D.subtract(vertexPositions[2].vector3D);
+		final Vec3 vec32 = vec31.crossProduct(vec3).normalize();
 
-		if(invertNormal) {
-			tessellator.setNormal(-(float) vec32.xCoord, -(float) vec32.yCoord, -(float) vec32.zCoord);
-		}
-		else {
-			tessellator.setNormal((float) vec32.xCoord, (float) vec32.yCoord, (float) vec32.zCoord);
-		}
+		tessellator.startDrawingQuads();
+		tessellator.setNormal((float) vec32.xCoord, (float) vec32.yCoord, (float) vec32.zCoord);
 
 		for(int i = 0; i < 4; ++i) {
-			PositionTextureVertex vertex = vertexPositions[i];
+			final PositionTextureVertex vertex = vertexPositions[i];
 			tessellator.addVertexWithUV(vertex.vector3D.xCoord * f, vertex.vector3D.yCoord * f, vertex.vector3D.zCoord * f, vertex.texturePositionX, vertex.texturePositionY);
 		}
 
