@@ -5,7 +5,7 @@ import org.objectweb.asm.Type;
 import org.objectweb.asm.tree.MethodInsnNode;
 import org.objectweb.asm.tree.TypeInsnNode;
 
-public class ASMHelper {
+public final class ASMHelper {
 	public static MethodInsnNode divide(String type) {
 		return new MethodInsnNode(Opcodes.INVOKESTATIC, Type.getInternalName(ASMHelper.class), "divide", "(" + type.toUpperCase() + type.toUpperCase() + ")" + type.toUpperCase(), false);
 	}

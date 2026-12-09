@@ -1,14 +1,9 @@
 package fiskfille.tf.asm.transformers;
 
-import org.objectweb.asm.Type;
-import org.objectweb.asm.tree.AbstractInsnNode;
-import org.objectweb.asm.tree.InsnList;
-import org.objectweb.asm.tree.MethodInsnNode;
-import org.objectweb.asm.tree.MethodNode;
-import org.objectweb.asm.tree.VarInsnNode;
-
 import fiskfille.tf.asm.ASMHooksClient;
 import fiskfille.tf.asm.TFTranslator;
+import org.objectweb.asm.Type;
+import org.objectweb.asm.tree.*;
 
 public class ClassTransformerGuiContainer extends ClassTransformerMethodProcess {
 	public ClassTransformerGuiContainer() {
@@ -21,7 +16,6 @@ public class ClassTransformerGuiContainer extends ClassTransformerMethodProcess 
 
 		for(int i = 0; i < method.instructions.size(); ++i) {
 			AbstractInsnNode node = method.instructions.get(i);
-//            System.out.println(node.getClass() + ", " + node.getOpcode());
 
 			if(i == 0) {
 				list.add(new VarInsnNode(ALOAD, 0));

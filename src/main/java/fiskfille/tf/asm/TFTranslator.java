@@ -1,6 +1,6 @@
 package fiskfille.tf.asm;
 
-public class TFTranslator {
+public final class TFTranslator {
 	public static boolean obfuscatedEnv;
 
 	public static String getMappedClassName(String className) {
