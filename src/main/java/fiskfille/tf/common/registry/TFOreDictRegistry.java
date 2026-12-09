@@ -1,12 +1,12 @@
 package fiskfille.tf.common.registry;
 
+import fiskfille.tf.common.block.TFBlocks;
+import fiskfille.tf.common.item.TFItems;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
-import fiskfille.tf.common.block.TFBlocks;
-import fiskfille.tf.common.item.TFItems;
 
 public final class TFOreDictRegistry {
 	public static void register() {
@@ -43,8 +43,8 @@ public final class TFOreDictRegistry {
 		registerOre("slabStone", new ItemStack(Blocks.stone_slab, 1, 0));
 	}
 
-	private static void registerOre(String name, Object... args) {
-		for(Object obj : args) {
+	private static void registerOre(final String name, final Object... args) {
+		for(final Object obj : args) {
 			if(obj instanceof Item) {
 				OreDictionary.registerOre(name, new ItemStack((Item) obj, 1, OreDictionary.WILDCARD_VALUE));
 			}
