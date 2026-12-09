@@ -1,16 +1,5 @@
 package fiskfille.tf.common.tick;
 
-import java.util.List;
-import java.util.Map;
-
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.entity.EntityClientPlayerMP;
-import net.minecraft.client.renderer.EntityRenderer;
-import net.minecraft.client.settings.GameSettings;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.stats.StatFileWriter;
-import net.minecraft.util.MovementInputFromOptions;
-import net.minecraft.world.World;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.gameevent.TickEvent.ClientTickEvent;
@@ -28,21 +17,28 @@ import fiskfille.tf.config.TFConfig;
 import fiskfille.tf.helper.TFHelper;
 import fiskfille.tf.helper.TFRenderHelper;
 import fiskfille.tf.helper.TFTileHelper;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.EntityRenderer;
+import net.minecraft.client.settings.GameSettings;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.stats.StatFileWriter;
+import net.minecraft.util.MovementInputFromOptions;
 
-public class ClientTickHandler {
+import java.util.List;
+import java.util.Map;
+
+public final class ClientTickHandler {
 	private final Minecraft mc = Minecraft.getMinecraft();
 
 	private EntityRenderer renderer, prevRenderer;
 	public static float renderTick;
 
 	@SubscribeEvent
-	public void onPlayerTick(PlayerTickEvent event) {
-		EntityPlayer player = event.player;
-		Transformer transformer = TFHelper.getTransformer(player);
-
-		int altMode = TFData.ALT_MODE.get(player);
-		float transformationTimer = TFHelper.getTransformationTimer(player);
-		TFHelper.getStealthModeTimer(player);
+	public void onPlayerTick(final PlayerTickEvent event) {
+		final EntityPlayer player = event.player;
+		final Transformer transformer = TFHelper.getTransformer(player);
+		final float transformationTimer = TFHelper.getTransformationTimer(player);
+		final int altMode = TFData.ALT_MODE.get(player);
 
 		if(event.phase == TickEvent.Phase.END) {
 			if(transformer != null) {
@@ -58,7 +54,7 @@ public class ClientTickHandler {
 
 				if(player == mc.thePlayer) {
 					if(transformer.overrideFirstPerson(player, altMode)) {
-						GameSettings gameSettings = mc.gameSettings;
+						final GameSettings gameSettings = mc.gameSettings;
 
 						if(transformationTimer >= 0.5F) {
 							if(TFKeyBinds.keyBindingViewFront.getIsKeyPressed() && mc.currentScreen == null) {
@@ -73,7 +69,6 @@ public class ClientTickHandler {
 						}
 
 						boolean useNitro = false;
-
 						if(transformationTimer >= 0.5F && transformer.canUseNitro(player, altMode)) {
 							useNitro = gameSettings.keyBindForward.getIsKeyPressed() && (gameSettings.keyBindSprint.getIsKeyPressed());
 						}
@@ -92,7 +87,7 @@ public class ClientTickHandler {
 	}
 
 	@SubscribeEvent
-	public void onClientTick(ClientTickEvent event) {
+	public void onClientTick(final ClientTickEvent event) {
 		if(event.phase == TickEvent.Phase.START) {
 			if(mc.theWorld != null) {
 				for(EntityPlayer player : (List<EntityPlayer>) mc.theWorld.playerEntities) {
@@ -120,14 +115,11 @@ public class ClientTickHandler {
 
 	@SubscribeEvent
 	public void onRenderTick(RenderTickEvent event) {
-		World world = mc.theWorld;
 		renderTick = event.renderTickTime;
 
-		if(world != null) {
+		if(mc.theWorld != null) {
 			if(event.phase == TickEvent.Phase.START) {
-				EntityClientPlayerMP player = mc.thePlayer;
-
-				if(TFRenderHelper.shouldOverrideView(player)) {
+				if(TFRenderHelper.shouldOverrideView(mc.thePlayer)) {
 					if(renderer == null) {
 						renderer = new EntityRendererTF(mc);
 					}
@@ -143,18 +135,18 @@ public class ClientTickHandler {
 			}
 
 			if(mc.thePlayer != null) {
-				EntityPlayer player = mc.thePlayer;
-				Transformer transformer = TFHelper.getTransformer(player);
+				final EntityPlayer player = mc.thePlayer;
+				final Transformer transformer = TFHelper.getTransformer(player);
 
 				if(TFRenderHelper.shouldOverrideThirdPersonDistance(player)) {
 					if(transformer != null) {
-						float thirdPersonDistance = 4 - TFHelper.getTransformationTimer(player) * 2;
-						int altMode = TFData.ALT_MODE.get(player);
+						final float thirdPersonDistance;
 
-						if(transformer != null && transformer.canZoom(player) && TFHelper.isFullyTransformed(player) && TFKeyBinds.keyBindingZoom.getIsKeyPressed() && !TFKeyBinds.keyBindingViewFront.getIsKeyPressed()) {
+						final int altMode = TFData.ALT_MODE.get(player);
+						if(transformer.canZoom(player) && TFHelper.isFullyTransformed(player) && TFKeyBinds.keyBindingZoom.getIsKeyPressed() && !TFKeyBinds.keyBindingViewFront.getIsKeyPressed()) {
 							thirdPersonDistance = transformer.getZoomAmount(player, altMode);
 						}
-						else if(transformer != null) {
+						else {
 							thirdPersonDistance = transformer.getThirdPersonDistance(player, altMode);
 						}
 
