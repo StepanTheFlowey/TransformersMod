@@ -1,32 +1,28 @@
 package fiskfille.tf.common.item;
 
-import java.lang.reflect.Field;
-import java.util.List;
-import java.util.Map;
-
+import fiskfille.tf.common.data.TFWorldData;
+import fiskfille.tf.common.event.ItemHandlerEvent;
+import fiskfille.tf.common.event.ItemStitchEvent;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
-import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
-
-import fiskfille.tf.common.data.TFWorldData;
-import fiskfille.tf.common.event.ItemHandlerEvent;
-import fiskfille.tf.common.event.ItemStitchEvent;
+import java.lang.reflect.Field;
+import java.util.HashMap;
+import java.util.LinkedList;
 
 public final class ItemHandler {
-	private static final Map<Class, String> itemHandlers = Maps.newHashMap();
+	private static final HashMap<Class, String> itemHandlers = new HashMap<>();
 	public static boolean hasInit = false;
 
 	public static void init() {
-		List<String> names = Lists.newLinkedList();
-		List<String> domains = Lists.newLinkedList();
+		LinkedList<String> names = new LinkedList<>();
+		LinkedList<String> domains = new LinkedList<>();
 
 		MinecraftForge.EVENT_BUS.post(new ItemHandlerEvent.Init(itemHandlers));
 		hasInit = true;
 
-		for(Map.Entry<Class, String> e : itemHandlers.entrySet()) {
+		for(HashMap.Entry<Class, String> e : itemHandlers.entrySet()) {
 			for(Field field : e.getKey().getFields()) {
 				String s = field.getType().getName();
 
@@ -45,7 +41,7 @@ public final class ItemHandler {
 		TFWorldData data = TFWorldData.get(world);
 		MinecraftForge.EVENT_BUS.post(new ItemStitchEvent.Pre(world));
 
-		for(Map.Entry<Class, String> e : itemHandlers.entrySet()) {
+		for(HashMap.Entry<Class, String> e : itemHandlers.entrySet()) {
 			for(Field field : e.getKey().getFields()) {
 				String s = field.getType().getName();
 
@@ -80,10 +76,6 @@ public final class ItemHandler {
 	}
 
 	public static boolean matches(ItemStack itemstack, ItemStack[] item) {
-		if(itemstack != null && item[1].getItem() == itemstack.getItem() && item[1].getItemDamage() == itemstack.getItemDamage()) {
-			return true;
-		}
-
-		return false;
+		return itemstack != null && item[1].getItem() == itemstack.getItem() && item[1].getItemDamage() == itemstack.getItemDamage();
 	}
 }
