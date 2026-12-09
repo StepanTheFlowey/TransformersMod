@@ -28,14 +28,14 @@ public abstract class Transformer {
 	 * Override to specify whether this Transformer can use nitro.
 	 *
 	 * @param player The player trying to use nitro.
-	 * @returns whether the player can use nitro.
+	 * @return whether the player can use nitro.
 	 */
 	public boolean canUseNitro(EntityPlayer player, int altMode) {
 		return true;
 	}
 
 	/**
-	 * @returns the model to use for this Transformer.
+	 * @return the model to use for this Transformer.
 	 */
 	public TransformerModel getModel() {
 		return TFModelRegistry.getModel(this);
@@ -46,7 +46,7 @@ public abstract class Transformer {
 	}
 
 	/**
-	 * @returns the name of this Transformer.
+	 * @return the name of this Transformer.
 	 */
 	public String getName() {
 		return name;

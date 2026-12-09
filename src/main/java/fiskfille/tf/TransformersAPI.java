@@ -38,7 +38,7 @@ public final class TransformersAPI {
 	}
 
 	/**
-	 * @returns a list of registered Transformers.
+	 * @return a list of registered Transformers.
 	 */
 	public static List<Transformer> getTransformers() {
 		return transformers;
@@ -75,7 +75,7 @@ public final class TransformersAPI {
 	}
 
 	/**
-	 * @returns a list of registered Energon Types.
+	 * @return a list of registered Energon Types.
 	 */
 	public static List<Energon> getEnergonTypes() {
 		return energonTypes;
@@ -98,8 +98,8 @@ public final class TransformersAPI {
 	/**
 	 * Used to register the specified Displayable.
 	 *
-	 * @param item        The item to be assigned to.
-	 * @param displayable The Displayable registered.
+	 * @param item The item to be assigned to.
+	 * @param displayableClass The Displayable registered.
 	 */
 	public static void registerDisplayable(Item item, Class<? extends Displayable> displayableClass) {
 		Side side = FMLCommonHandler.instance().getSide();
@@ -119,7 +119,7 @@ public final class TransformersAPI {
 	}
 
 	/**
-	 * @returns a list of registered Displayables.
+	 * @return a list of registered Displayables.
 	 */
 	public static Map<Item, Displayable> getDisplayables() {
 		return displayables;

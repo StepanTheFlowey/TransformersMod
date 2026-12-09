@@ -276,9 +276,7 @@ public final class TFEnergyHelper {
 	}
 
 	/**
-	 *
-	 * @param transmitter
-	 * @returns A list of every descendant of this transmitter
+	 * @return A list of every descendant of this transmitter
 	 */
 	public static List<ReceiverEntry> getReceiverChain(IEnergyTransmitter transmitter) {
 		List<ReceiverEntry> tilesToPower = getReceiversToPower(transmitter);
@@ -294,9 +292,7 @@ public final class TFEnergyHelper {
 	}
 
 	/**
-	 *
-	 * @param transmitter
-	 * @returns A list of receivers which are at the very end of the lineage of this transmitter
+	 * @return A list of receivers which are at the very end of the lineage of this transmitter
 	 */
 	public static List<ReceiverEntry> getReceiverDescendants(IEnergyTransmitter transmitter) {
 		List<ReceiverEntry> tiles = getReceiverChain(transmitter);
