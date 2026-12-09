@@ -14,26 +14,19 @@ import net.minecraftforge.event.terraingen.TerrainGen;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import fiskfille.tf.common.block.TFBlocks;
 
-public class TFWorldGenHandler {
+public final class TFWorldGenHandler {
 	private World world;
 	private Random rand;
 	private int xCoord;
 	private int zCoord;
 
-	public final WorldGenerator transformiumGen;
-	public final WorldGenerator energonGen;
-	public final WorldGenerator energonCrystalGen;
-	public final WorldGenerator redEnergonCrystalGen;
-
-	public TFWorldGenHandler() {
-		transformiumGen = new WorldGenMinable(TFBlocks.transformiumOre, 8);
-		energonGen = new WorldGenMinable(TFBlocks.energonOre, 6);
-		energonCrystalGen = new WorldGenCrystal(TFBlocks.energonCrystal, Material.rock);
-		redEnergonCrystalGen = new WorldGenCrystal(TFBlocks.redEnergonCrystal, Material.rock);
-	}
+	private final WorldGenerator transformiumGen = new WorldGenMinable(TFBlocks.transformiumOre, 8);
+	private final WorldGenerator energonGen = new WorldGenMinable(TFBlocks.energonOre, 6);
+	private final WorldGenerator energonCrystalGen = new WorldGenCrystal(TFBlocks.energonCrystal, Material.rock);
+	private final WorldGenerator redEnergonCrystalGen = new WorldGenCrystal(TFBlocks.redEnergonCrystal, Material.rock);
 
 	@SubscribeEvent
-	public void onOreGenPost(OreGenEvent.Post event) {
+	public void onOreGenPost(final OreGenEvent.Post event) {
 		world = event.world;
 		rand = event.rand;
 		xCoord = event.worldX;
@@ -44,7 +37,7 @@ public class TFWorldGenHandler {
 	}
 
 	@SubscribeEvent
-	public void onPopulateChunkPost(PopulateChunkEvent.Post event) {
+	public void onPopulateChunkPost(final PopulateChunkEvent.Post event) {
 		world = event.world;
 		rand = event.rand;
 		xCoord = event.chunkX * 16;
@@ -54,12 +47,12 @@ public class TFWorldGenHandler {
 		genStandardOre(10, redEnergonCrystalGen, 24);
 	}
 
-	protected void genStandardOre(int veins, WorldGenerator generator, int maxHeight) {
+	private void genStandardOre(final int veins, final WorldGenerator generator, final int maxHeight) {
 		if(TerrainGen.generateOre(world, rand, generator, xCoord, zCoord, CUSTOM)) {
 			for(int i = 0; i < veins; ++i) {
-				int x = xCoord + rand.nextInt(16);
-				int y = rand.nextInt(maxHeight);
-				int z = zCoord + rand.nextInt(16);
+				final int x = xCoord + rand.nextInt(16);
+				final int y = rand.nextInt(maxHeight);
+				final int z = zCoord + rand.nextInt(16);
 
 				generator.generate(world, rand, x, y, z);
 			}
