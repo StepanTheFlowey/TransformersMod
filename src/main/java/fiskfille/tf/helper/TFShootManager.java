@@ -19,34 +19,32 @@ import fiskfille.tf.common.network.base.TFNetworkManager;
 import fiskfille.tf.common.transformer.TransformerVurp;
 import fiskfille.tf.common.transformer.base.Transformer;
 
-public class TFShootManager {
-	public static int shootCooldown = 0;
+public final class TFShootManager {
+	public static int shootCooldown;
 	public static int shotsLeft = 4;
-
-	public static boolean reloading;
-
 	public static int laserCharge;
 	public static boolean laserFilling;
+	public static boolean reloading;
 
 	@SubscribeEvent
-	public void onLivingUpdate(LivingUpdateEvent event) {
+	public void onLivingUpdate(final LivingUpdateEvent event) {
 		if(event.entity instanceof EntityPlayer) {
-			EntityPlayer player = (EntityPlayer) event.entity;
+			final EntityPlayer player = (EntityPlayer) event.entity;
 
 			if(event.entity.worldObj.isRemote) {
-				int altMode = TFData.ALT_MODE.get(player);
-				boolean isTransformed = altMode != -1;
+				final int altMode = TFData.ALT_MODE.get(player);
+				final boolean isTransformed = altMode != -1;
 
 				if(player == Minecraft.getMinecraft().thePlayer) {
-					Transformer transformer = TFHelper.getTransformer(player);
+					final Transformer transformer = TFHelper.getTransformer(player);
 
 					if(laserFilling) {
-						int max = 50;
+						final int max = 50;
 
 						if(laserCharge < max) {
 							laserCharge += 1;
 						}
-						else if(laserCharge >= max) {
+						else {
 							laserFilling = false;
 							laserCharge = max;
 						}
@@ -57,10 +55,10 @@ public class TFShootManager {
 							shootCooldown--;
 						}
 
-						Item ammo = transformer.getShootItem(altMode);
+						final Item ammo = transformer.getShootItem(altMode);
 
 						if(ammo != null) {
-							int ammoCount = getShotsLeft(player, transformer, ammo, altMode);
+							final int ammoCount = getShotsLeft(player, transformer, ammo, altMode);
 
 							if(isTransformed) {
 								if(reloading && shootCooldown <= 0) {
@@ -68,18 +66,14 @@ public class TFShootManager {
 									reloading = false;
 								}
 							}
-							else {
-								int shots = ammoCount;
-
-								if(shotsLeft > shots) {
-									shotsLeft = shots;
-								}
+							else if(shotsLeft > ammoCount) {
+								shotsLeft = ammoCount;
 							}
 						}
 					}
 				}
 
-				Transformer transformer = TFHelper.getTransformer(player);
+				final Transformer transformer = TFHelper.getTransformer(player);
 
 				if(Mouse.isButtonDown(1)) {
 					if(transformer != null && isTransformed) {
@@ -92,7 +86,7 @@ public class TFShootManager {
 		}
 	}
 
-	private int getShotsLeft(EntityPlayer player, Transformer transformer, Item shootItem, int altMode) {
+	private static int getShotsLeft(final EntityPlayer player, final Transformer transformer, final Item shootItem, final int altMode) {
 		int maxAmmo = transformer.getShots(altMode);
 		int ammoCount;
 
@@ -114,11 +108,11 @@ public class TFShootManager {
 		return ammoCount;
 	}
 
-	private int getAmountOf(Item item, EntityPlayer player) {
+	private static int getAmountOf(final Item item, final EntityPlayer player) {
 		int amount = 0;
-		InventoryPlayer inventory = player.inventory;
+		final InventoryPlayer inventory = player.inventory;
 
-		for(ItemStack stack : inventory.mainInventory) {
+		for(final ItemStack stack : inventory.mainInventory) {
 			if(stack != null) {
 				if(stack.getItem() == item) {
 					amount += stack.stackSize;
@@ -130,14 +124,14 @@ public class TFShootManager {
 	}
 
 	@SubscribeEvent
-	public void onPlayerInteract(PlayerInteractEvent event) {
-		EntityPlayer player = event.entityPlayer;
-		Transformer transformer = TFHelper.getTransformer(player);
-		Action action = event.action;
+	public void onPlayerInteract(final PlayerInteractEvent event) {
+		final EntityPlayer player = event.entityPlayer;
+		final Transformer transformer = TFHelper.getTransformer(player);
+		final Action action = event.action;
 
 		if(action == PlayerInteractEvent.Action.RIGHT_CLICK_AIR || action == PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK) {
-			int altMode = TFData.ALT_MODE.get(player);
-			boolean isTransformed = altMode != -1;
+			final int altMode = TFData.ALT_MODE.get(player);
+			final boolean isTransformed = altMode != -1;
 
 			if(transformer != null && isTransformed) {
 				if(transformer.canShoot(player, altMode) && !transformer.hasRapidFire(altMode) && player.worldObj.isRemote) {
@@ -148,7 +142,7 @@ public class TFShootManager {
 		}
 	}
 
-	private void stealthForceShoot(Transformer transformer, EntityPlayer player, int altMode) {
+	private static void stealthForceShoot(final Transformer transformer, final EntityPlayer player, final int altMode) {
 		if(player == Minecraft.getMinecraft().thePlayer) {
 			if(transformer instanceof TransformerVurp) {
 				if(transformer.canShoot(player, altMode)) {
@@ -169,12 +163,10 @@ public class TFShootManager {
 				if(shotsLeft > 0) {
 					if(shootCooldown <= 0) {
 						if(transformer.canShoot(player, altMode)) {
-							Item shootItem = transformer.getShootItem(altMode);
+							final Item shootItem = transformer.getShootItem(altMode);
+							final boolean isCreative = player.capabilities.isCreativeMode;
 
-							boolean isCreative = player.capabilities.isCreativeMode;
-							boolean hasAmmo = isCreative || player.inventory.hasItem(shootItem);
-
-							if(hasAmmo) {
+							if(isCreative || player.inventory.hasItem(shootItem)) {
 								TFNetworkManager.networkWrapper.sendToServer(new MessageVehicleShoot(player));
 
 								if(!isCreative) {
@@ -195,11 +187,9 @@ public class TFShootManager {
 						}
 					}
 				}
-				else {
-					if(!reloading) {
-						shootCooldown = 20;
-						reloading = true;
-					}
+				else if(!reloading) {
+					shootCooldown = 20;
+					reloading = true;
 				}
 			}
 		}
