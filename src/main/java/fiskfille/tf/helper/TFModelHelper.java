@@ -1,49 +1,32 @@
 package fiskfille.tf.helper;
 
-import java.util.HashMap;
-import java.util.Map;
-
-import net.minecraft.client.model.ModelBiped;
-import net.minecraft.entity.Entity;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import fiskfille.tf.client.model.player.ModelBipedPartial;
+import net.minecraft.client.model.ModelBiped;
+import net.minecraft.entity.Entity;
+
+import java.util.HashMap;
 
 /**
  * @author gegy1000, FiskFille
  */
 @SideOnly(Side.CLIENT)
-public class TFModelHelper {
+public final class TFModelHelper {
 	public static ModelBipedPartial modelBipedPartial = new ModelBipedPartial();
 
-	private static Map<Entity, ModelOffset> offsets = new HashMap<Entity, ModelOffset>();
+	private static final HashMap<Entity, ModelOffset> offsets = new HashMap<>();
 
 	/**
-	 * @returns the model offsets for the specified entity.
+	 * @return the model offsets for the specified entity.
 	 */
 	public static ModelOffset getOffsets(Entity entity) {
-		ModelOffset modelOffset = offsets.get(entity);
-
-		if(modelOffset == null) {
-			modelOffset = new ModelOffset(false);
-			offsets.put(entity, modelOffset);
-		}
-
-		return modelOffset;
+		return offsets.computeIfAbsent(entity, k -> new ModelOffset(false));
 	}
 
 	/**
 	 * Hooks into {@link ModelBiped#render}<br>
 	 * Called after {@link ModelBiped#setRotationAngles}, but before rendering
-	 *
-	 * @param model
-	 * @param entity
-	 * @param limbSwing
-	 * @param limbSwingAmount
-	 * @param ticks
-	 * @param rotationYaw
-	 * @param rotationPitch
-	 * @param scale
 	 */
 	public static void renderBipedPre(ModelBiped model, Entity entity) {
 		ModelOffset offset = TFModelHelper.getOffsets(entity);
