@@ -46,8 +46,7 @@ public class ClassTransformerEntity extends ClassTransformerBase {
 					list.add(node);
 				}
 
-				method.instructions.clear();
-				method.instructions.add(list);
+				method.instructions = list;
 				flag = true;
 			}
 		}

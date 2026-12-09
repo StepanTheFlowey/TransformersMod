@@ -26,7 +26,6 @@ public class ClassTransformerGuiContainer extends ClassTransformerMethodProcess 
 			list.add(node);
 		}
 
-		method.instructions.clear();
-		method.instructions.add(list);
+		method.instructions = list;
 	}
 }
