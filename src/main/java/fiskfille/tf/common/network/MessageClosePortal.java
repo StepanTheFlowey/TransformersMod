@@ -6,32 +6,28 @@ import cpw.mods.fml.common.network.simpleimpl.MessageContext;
 import fiskfille.tf.TransformersMod;
 import fiskfille.tf.common.tileentity.TileEntityGroundBridgeTeleporter;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.tileentity.TileEntity;
 
 public class MessageClosePortal implements IMessage {
-	private int x;
-	private int y;
-	private int z;
+	private int x, y, z;
 
-	public MessageClosePortal() {
-	}
+	public MessageClosePortal() {}
 
-	public MessageClosePortal(int x, int y, int z) {
+	public MessageClosePortal(final int x, final int y, final int z) {
 		this.x = x;
 		this.y = y;
 		this.z = z;
 	}
 
 	@Override
-	public void fromBytes(ByteBuf buf) {
+	public void fromBytes(final ByteBuf buf) {
 		x = buf.readInt();
 		y = buf.readInt();
 		z = buf.readInt();
 	}
 
 	@Override
-	public void toBytes(ByteBuf buf) {
+	public void toBytes(final ByteBuf buf) {
 		buf.writeInt(x);
 		buf.writeInt(y);
 		buf.writeInt(z);
@@ -41,8 +37,7 @@ public class MessageClosePortal implements IMessage {
 		@Override
 		public IMessage onMessage(MessageClosePortal message, MessageContext ctx) {
 			if(ctx.side.isClient()) {
-				EntityPlayer player = TransformersMod.proxy.getPlayer();
-				TileEntity tile = player.worldObj.getTileEntity(message.x, message.y, message.z);
+				final TileEntity tile = TransformersMod.proxy.getPlayer().worldObj.getTileEntity(message.x, message.y, message.z);
 
 				if(tile instanceof TileEntityGroundBridgeTeleporter) {
 					((TileEntityGroundBridgeTeleporter) tile).clientClosing = true;
