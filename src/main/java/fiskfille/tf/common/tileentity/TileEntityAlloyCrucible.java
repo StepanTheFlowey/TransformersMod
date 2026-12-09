@@ -28,437 +28,361 @@ import fiskfille.tf.common.recipe.AlloyRecipes;
 import fiskfille.tf.common.recipe.AlloyRecipes.AlloyIngredients;
 import fiskfille.tf.helper.TFTileHelper;
 
-public class TileEntityAlloyCrucible extends TileEntityMachineContainer implements IEnergyReceiver, ISidedInventory, ITileDataCallback
-{
-    private static final int[] slotsBottom = new int[] {3};
-    private static final int[] slotsSides = new int[] {0, 1, 2};
+public class TileEntityAlloyCrucible extends TileEntityMachineContainer implements IEnergyReceiver, ISidedInventory, ITileDataCallback {
+	private static final int[] slotsBottom = new int[]{3};
+	private static final int[] slotsSides = new int[]{0, 1, 2};
 
-    public ReceiverHandler receiverHandler = new ReceiverHandler(this);
-    public TileDataEnergyContainer data = new TileDataEnergyContainer(32000);
+	public ReceiverHandler receiverHandler = new ReceiverHandler(this);
+	public TileDataEnergyContainer data = new TileDataEnergyContainer(32000);
 
-    public EnumSmeltingMode smeltingMode = EnumSmeltingMode.ALLOY;
-    public ItemStack smeltingResult;
-    public boolean alloyResult;
-    public int smeltTime;
-    
-    public int alloyResults;
-    public int furnaceResults;
-    
-    private int metadataFlags;
+	public EnumSmeltingMode smeltingMode = EnumSmeltingMode.ALLOY;
+	public ItemStack smeltingResult;
+	public boolean alloyResult;
+	public int smeltTime;
 
-    @Override
-    public void updateEntity()
-    {
-        super.updateEntity();
+	public int alloyResults;
+	public int furnaceResults;
 
-        if (!data.isInitialized())
-        {
-            data.initialize(this);
-        }
+	private int metadataFlags;
 
-        if (!worldObj.isRemote)
-        {
-            if (canSmelt())
-            {
-                if (extractEnergy(getConsumptionRate(), false) >= getConsumptionRate())
-                {
-                    if (++smeltTime == getSmeltTimeMax())
-                    {
-                        smeltTime = 0;
-                        smeltItem();
-                        markDirty();
-                    }
-                }
-            }
-            else
-            {
-                smeltTime = 0;
-            }
+	@Override
+	public void updateEntity() {
+		super.updateEntity();
 
-            data.serverTick();
-        }
+		if(!data.isInitialized()) {
+			data.initialize(this);
+		}
 
-        TileData prevData = TFTileHelper.getTileData(new DimensionalCoords(this));
+		if(!worldObj.isRemote) {
+			if(canSmelt()) {
+				if(extractEnergy(getConsumptionRate(), false) >= getConsumptionRate()) {
+					if(++smeltTime == getSmeltTimeMax()) {
+						smeltTime = 0;
+						smeltItem();
+						markDirty();
+					}
+				}
+			}
+			else {
+				smeltTime = 0;
+			}
 
-        if (prevData instanceof TileDataEnergyContainer)
-        {
-            data = new TileDataEnergyContainer((TileDataEnergyContainer) prevData);
-        }
-        
-        int i = getMetadataFlags();
+			data.serverTick();
+		}
 
-        if (i != metadataFlags)
-        {
-            metadataFlags = i;
-            worldObj.setBlockMetadataWithNotify(xCoord, yCoord, zCoord, i, 2);
-        }
-    }
-    
-    public int getMetadataFlags()
-    {
-        int metadata = BlockAlloyCrucible.getRotation(getBlockMetadata());
-        
-        if (getEnergy() > 0)
-        {
-            metadata |= BlockAlloyCrucible.FLAG_TOP;
-        }
-        
-        if (canSmelt())
-        {
-            metadata |= BlockAlloyCrucible.FLAG_FRONT;
-        }
-        
-        return metadata;
-    }
+		TileData prevData = TFTileHelper.getTileData(new DimensionalCoords(this));
 
-    @Override
-    public void invalidate()
-    {
-        super.invalidate();
+		if(prevData instanceof TileDataEnergyContainer) {
+			data = new TileDataEnergyContainer((TileDataEnergyContainer) prevData);
+		}
 
-        if (!worldObj.isRemote)
-        {
-            data.kill();
-        }
-    }
-    
-    @Override
-    public int getSizeInventory()
-    {
-        return 4;
-    }
+		int i = getMetadataFlags();
 
-    @Override
-    public String getInventoryName()
-    {
-        return "gui.alloy_crucible";
-    }
+		if(i != metadataFlags) {
+			metadataFlags = i;
+			worldObj.setBlockMetadataWithNotify(xCoord, yCoord, zCoord, i, 2);
+		}
+	}
 
-    public boolean canSmelt()
-    {
-        return canActivate() && getEnergy() >= getConsumptionRate() && getStacksToSmelt().length > 0;
-    }
+	public int getMetadataFlags() {
+		int metadata = BlockAlloyCrucible.getRotation(getBlockMetadata());
 
-    public float getConsumptionRate()
-    {
-        return 2;
-    }
+		if(getEnergy() > 0) {
+			metadata |= BlockAlloyCrucible.FLAG_TOP;
+		}
 
-    public int getSmeltTimeMax()
-    {
-        return alloyResult && smeltingResult != null ? AlloyRecipes.getInstance().getSmeltTime(smeltingResult) : 150;
-    }
+		if(canSmelt()) {
+			metadata |= BlockAlloyCrucible.FLAG_FRONT;
+		}
 
-    @SideOnly(Side.CLIENT)
-    public int getSmeltProgressScaled(int i)
-    {
-        return smeltTime * i / getSmeltTimeMax();
-    }
+		return metadata;
+	}
 
-    public ItemStack[] getStacksToSmelt()
-    {
-        LinkedList<ItemStack> list = Lists.newLinkedList();
+	@Override
+	public void invalidate() {
+		super.invalidate();
 
-        if (smeltingMode != EnumSmeltingMode.FURNACE)
-        {
-            for (int i = 0; i < 3; ++i)
-            {
-                if (inventory[i] != null)
-                {
-                    list.add(inventory[i]);
-                    ItemStack result = AlloyRecipes.getInstance().getSmeltingResult(new AlloyIngredients(list.toArray()));
+		if(!worldObj.isRemote) {
+			data.kill();
+		}
+	}
 
-                    if (result != null)
-                    {
-                        if (inventory[3] == null)
-                        {
-                            smeltingResult = result;
-                            alloyResult = true;
+	@Override
+	public int getSizeInventory() {
+		return 4;
+	}
 
-                            return list.toArray(new ItemStack[3]);
-                        }
-                        else if (inventory[3].isItemEqual(result))
-                        {
-                            int amount = inventory[3].stackSize + result.stackSize;
+	@Override
+	public String getInventoryName() {
+		return "gui.alloy_crucible";
+	}
 
-                            if (amount <= getInventoryStackLimit() && amount <= inventory[3].getMaxStackSize())
-                            {
-                                smeltingResult = result;
-                                alloyResult = true;
+	public boolean canSmelt() {
+		return canActivate() && getEnergy() >= getConsumptionRate() && getStacksToSmelt().length > 0;
+	}
 
-                                return list.toArray(new ItemStack[3]);
-                            }
-                        }
-                    }
-                }
-            }
+	public float getConsumptionRate() {
+		return 2;
+	}
 
-            list.clear();
-        }
+	public int getSmeltTimeMax() {
+		return alloyResult && smeltingResult != null ? AlloyRecipes.getInstance().getSmeltTime(smeltingResult) : 150;
+	}
 
-        if (smeltingMode != EnumSmeltingMode.ALLOY)
-        {
-            for (int i = 0; i < 3; ++i)
-            {
-                if (inventory[i] != null)
-                {
-                    ItemStack result = FurnaceRecipes.smelting().getSmeltingResult(inventory[i]);
+	@SideOnly(Side.CLIENT)
+	public int getSmeltProgressScaled(int i) {
+		return smeltTime * i / getSmeltTimeMax();
+	}
 
-                    if (result != null)
-                    {
-                        if (inventory[3] == null)
-                        {
-                            list.add(inventory[i]);
-                        }
-                        else if (inventory[3].isItemEqual(result))
-                        {
-                            int amount = inventory[3].stackSize + result.stackSize;
+	public ItemStack[] getStacksToSmelt() {
+		LinkedList<ItemStack> list = Lists.newLinkedList();
 
-                            if (amount <= getInventoryStackLimit() && amount <= inventory[3].getMaxStackSize())
-                            {
-                                list.add(inventory[i]);
-                            }
-                        }
-                    }
-                }
-            }
-        }
+		if(smeltingMode != EnumSmeltingMode.FURNACE) {
+			for(int i = 0; i < 3; ++i) {
+				if(inventory[i] != null) {
+					list.add(inventory[i]);
+					ItemStack result = AlloyRecipes.getInstance().getSmeltingResult(new AlloyIngredients(list.toArray()));
 
-        if (!list.isEmpty())
-        {
-            smeltingResult = list.getFirst();
-            alloyResult = false;
-        }
+					if(result != null) {
+						if(inventory[3] == null) {
+							smeltingResult = result;
+							alloyResult = true;
 
-        return list.toArray(new ItemStack[list.size()]);
-    }
+							return list.toArray(new ItemStack[3]);
+						}
+						else if(inventory[3].isItemEqual(result)) {
+							int amount = inventory[3].stackSize + result.stackSize;
 
-    public void smeltItem()
-    {
-        if (canSmelt())
-        {
-            if (smeltingMode != EnumSmeltingMode.FURNACE)
-            {
-                ItemStack result = AlloyRecipes.getInstance().getSmeltingResult(new AlloyIngredients(Arrays.asList(getStacksToSmelt()).toArray()));
+							if(amount <= getInventoryStackLimit() && amount <= inventory[3].getMaxStackSize()) {
+								smeltingResult = result;
+								alloyResult = true;
 
-                if (result != null)
-                {
-                    if (inventory[3] == null)
-                    {
-                        inventory[3] = result.copy();
-                    }
-                    else if (inventory[3].getItem() == result.getItem())
-                    {
-                        inventory[3].stackSize += result.stackSize;
-                    }
+								return list.toArray(new ItemStack[3]);
+							}
+						}
+					}
+				}
+			}
 
-                    List<ItemStack> list = Lists.newArrayList(getStacksToSmelt());
+			list.clear();
+		}
 
-                    for (int i = 0; i < 3; ++i)
-                    {
-                        if (inventory[i] != null && list.contains(inventory[i]))
-                        {
-                            list.remove(inventory[i]);
-                            --inventory[i].stackSize;
+		if(smeltingMode != EnumSmeltingMode.ALLOY) {
+			for(int i = 0; i < 3; ++i) {
+				if(inventory[i] != null) {
+					ItemStack result = FurnaceRecipes.smelting().getSmeltingResult(inventory[i]);
 
-                            if (inventory[i].stackSize <= 0)
-                            {
-                                inventory[i] = null;
-                            }
-                        }
-                    }
+					if(result != null) {
+						if(inventory[3] == null) {
+							list.add(inventory[i]);
+						}
+						else if(inventory[3].isItemEqual(result)) {
+							int amount = inventory[3].stackSize + result.stackSize;
 
-                    smeltingResult = null;
-                    ++alloyResults;
+							if(amount <= getInventoryStackLimit() && amount <= inventory[3].getMaxStackSize()) {
+								list.add(inventory[i]);
+							}
+						}
+					}
+				}
+			}
+		}
 
-                    return;
-                }
-            }
+		if(!list.isEmpty()) {
+			smeltingResult = list.getFirst();
+			alloyResult = false;
+		}
 
-            if (smeltingMode != EnumSmeltingMode.ALLOY)
-            {
-                ItemStack result = FurnaceRecipes.smelting().getSmeltingResult(getStacksToSmelt()[0]);
+		return list.toArray(new ItemStack[list.size()]);
+	}
 
-                if (result != null)
-                {
-                    for (int i = 0; i < 3; ++i)
-                    {
-                        if (inventory[i] == getStacksToSmelt()[0])
-                        {
-                            if (inventory[3] == null)
-                            {
-                                inventory[3] = result.copy();
-                            }
-                            else if (inventory[3].getItem() == result.getItem())
-                            {
-                                inventory[3].stackSize += result.stackSize;
-                            }
+	public void smeltItem() {
+		if(canSmelt()) {
+			if(smeltingMode != EnumSmeltingMode.FURNACE) {
+				ItemStack result = AlloyRecipes.getInstance().getSmeltingResult(new AlloyIngredients(Arrays.asList(getStacksToSmelt()).toArray()));
 
-                            --inventory[i].stackSize;
+				if(result != null) {
+					if(inventory[3] == null) {
+						inventory[3] = result.copy();
+					}
+					else if(inventory[3].getItem() == result.getItem()) {
+						inventory[3].stackSize += result.stackSize;
+					}
 
-                            if (inventory[i].stackSize <= 0)
-                            {
-                                inventory[i] = null;
-                            }
+					List<ItemStack> list = Lists.newArrayList(getStacksToSmelt());
 
-                            smeltingResult = null;
-                            ++furnaceResults;
+					for(int i = 0; i < 3; ++i) {
+						if(inventory[i] != null && list.contains(inventory[i])) {
+							list.remove(inventory[i]);
+							--inventory[i].stackSize;
 
-                            return;
-                        }
-                    }
-                }
-            }
-        }
-    }
+							if(inventory[i].stackSize <= 0) {
+								inventory[i] = null;
+							}
+						}
+					}
 
-    @Override
-    public void readCustomNBT(NBTTagCompound nbt)
-    {
-        super.readCustomNBT(nbt);
-        smeltingMode = EnumSmeltingMode.values()[nbt.getByte("Mode") % EnumSmeltingMode.values().length];
-        smeltTime = nbt.getShort("SmeltTime");
-        alloyResults = nbt.getByte("AlloySmelts");
-        furnaceResults = nbt.getByte("FurnaceSmelts");
+					smeltingResult = null;
+					++alloyResults;
 
-        if (nbt.hasKey("ConfigDataTF", NBT.TAG_COMPOUND))
-        {
-            NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
-            data.storage.readFromNBT(config);
-        }
-    }
+					return;
+				}
+			}
 
-    @Override
-    public void writeCustomNBT(NBTTagCompound nbt)
-    {
-        super.writeCustomNBT(nbt);
-        nbt.setByte("Mode", (byte) smeltingMode.ordinal());
-        nbt.setShort("SmeltTime", (short) smeltTime);
-        nbt.setByte("AlloySmelts", (byte) alloyResults);
-        nbt.setByte("FurnaceSmelts", (byte) furnaceResults);
+			if(smeltingMode != EnumSmeltingMode.ALLOY) {
+				ItemStack result = FurnaceRecipes.smelting().getSmeltingResult(getStacksToSmelt()[0]);
 
-        if (data.storage.getEnergy() > 0)
-        {
-            NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
-            data.storage.writeToNBT(config);
-            nbt.setTag("ConfigDataTF", config);
-        }
-    }
+				if(result != null) {
+					for(int i = 0; i < 3; ++i) {
+						if(inventory[i] == getStacksToSmelt()[0]) {
+							if(inventory[3] == null) {
+								inventory[3] = result.copy();
+							}
+							else if(inventory[3].getItem() == result.getItem()) {
+								inventory[3].stackSize += result.stackSize;
+							}
 
-    @Override
-    public float receiveEnergy(float amount, boolean simulate)
-    {
-        return data.storage.add(amount, simulate);
-    }
+							--inventory[i].stackSize;
 
-    @Override
-    public float extractEnergy(float amount, boolean simulate)
-    {
-        return data.storage.remove(amount, simulate);
-    }
+							if(inventory[i].stackSize <= 0) {
+								inventory[i] = null;
+							}
 
-    @Override
-    public float getEnergy()
-    {
-        return data.storage.getEnergy();
-    }
+							smeltingResult = null;
+							++furnaceResults;
 
-    @Override
-    public float getMaxEnergy()
-    {
-        return data.storage.getMaxEnergy();
-    }
+							return;
+						}
+					}
+				}
+			}
+		}
+	}
 
-    @Override
-    public float getEnergyUsage()
-    {
-        return data.storage.getUsage();
-    }
+	@Override
+	public void readCustomNBT(NBTTagCompound nbt) {
+		super.readCustomNBT(nbt);
+		smeltingMode = EnumSmeltingMode.values()[nbt.getByte("Mode") % EnumSmeltingMode.values().length];
+		smeltTime = nbt.getShort("SmeltTime");
+		alloyResults = nbt.getByte("AlloySmelts");
+		furnaceResults = nbt.getByte("FurnaceSmelts");
 
-    @Override
-    public ReceiverHandler getReceiverHandler()
-    {
-        return receiverHandler;
-    }
+		if(nbt.hasKey("ConfigDataTF", NBT.TAG_COMPOUND)) {
+			NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
+			data.storage.readFromNBT(config);
+		}
+	}
 
-    @Override
-    public boolean canReceiveEnergy(TileEntity from)
-    {
-        return true;
-    }
+	@Override
+	public void writeCustomNBT(NBTTagCompound nbt) {
+		super.writeCustomNBT(nbt);
+		nbt.setByte("Mode", (byte) smeltingMode.ordinal());
+		nbt.setShort("SmeltTime", (short) smeltTime);
+		nbt.setByte("AlloySmelts", (byte) alloyResults);
+		nbt.setByte("FurnaceSmelts", (byte) furnaceResults);
 
-    @Override
-    public Vec3 getEnergyInputOffset()
-    {
-        return Vec3.createVectorHelper(0, 0.5D, 0);
-    }
+		if(data.storage.getEnergy() > 0) {
+			NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
+			data.storage.writeToNBT(config);
+			nbt.setTag("ConfigDataTF", config);
+		}
+	}
 
-    @Override
-    public int getMapColor()
-    {
-        return 0xFF0000;
-    }
-    
-    @Override
-    public ItemStack decrStackSize(int slot, int amount)
-    {
-        if (slot == 3)
-        {
-            ItemStack itemstack = getStackInSlot(slot);
-            
-            if (itemstack != null)
-            {
-                int toRemove = Math.min(itemstack.stackSize, amount);
-                int i = Math.min(alloyResults, toRemove);
-                
-                toRemove -= i;
-                alloyResults -= i;
-                furnaceResults -= Math.min(furnaceResults, toRemove);
-            }
-        }
-        
-        return super.decrStackSize(slot, amount);
-    }
+	@Override
+	public float receiveEnergy(float amount, boolean simulate) {
+		return data.storage.add(amount, simulate);
+	}
 
-    @Override
-    public boolean isItemValidForSlot(int slot, ItemStack itemstack)
-    {
-        return slot != 3;
-    }
+	@Override
+	public float extractEnergy(float amount, boolean simulate) {
+		return data.storage.remove(amount, simulate);
+	}
 
-    @Override
-    public int[] getAccessibleSlotsFromSide(int side)
-    {
-        return side == 0 ? slotsBottom : slotsSides;
-    }
+	@Override
+	public float getEnergy() {
+		return data.storage.getEnergy();
+	}
 
-    @Override
-    public boolean canInsertItem(int slot, ItemStack itemstack, int side)
-    {
-        return isItemValidForSlot(slot, itemstack);
-    }
+	@Override
+	public float getMaxEnergy() {
+		return data.storage.getMaxEnergy();
+	}
 
-    @Override
-    public boolean canExtractItem(int slot, ItemStack itemstack, int side)
-    {
-        return slot == 3;
-    }
+	@Override
+	public float getEnergyUsage() {
+		return data.storage.getUsage();
+	}
 
-    @Override
-    public void receive(EntityPlayer player, int action)
-    {
-        super.receive(player, action);
-        
-        if (action == 0)
-        {
-            smeltingMode = EnumSmeltingMode.values()[(smeltingMode.ordinal() + 1) % EnumSmeltingMode.values().length];
-        }
+	@Override
+	public ReceiverHandler getReceiverHandler() {
+		return receiverHandler;
+	}
 
-        markDirty();
-    }
+	@Override
+	public boolean canReceiveEnergy(TileEntity from) {
+		return true;
+	}
 
-    public enum EnumSmeltingMode
-    {
-        ALLOY, FURNACE, BOTH
-    }
+	@Override
+	public Vec3 getEnergyInputOffset() {
+		return Vec3.createVectorHelper(0, 0.5D, 0);
+	}
+
+	@Override
+	public int getMapColor() {
+		return 0xFF0000;
+	}
+
+	@Override
+	public ItemStack decrStackSize(int slot, int amount) {
+		if(slot == 3) {
+			ItemStack itemstack = getStackInSlot(slot);
+
+			if(itemstack != null) {
+				int toRemove = Math.min(itemstack.stackSize, amount);
+				int i = Math.min(alloyResults, toRemove);
+
+				toRemove -= i;
+				alloyResults -= i;
+				furnaceResults -= Math.min(furnaceResults, toRemove);
+			}
+		}
+
+		return super.decrStackSize(slot, amount);
+	}
+
+	@Override
+	public boolean isItemValidForSlot(int slot, ItemStack itemstack) {
+		return slot != 3;
+	}
+
+	@Override
+	public int[] getAccessibleSlotsFromSide(int side) {
+		return side == 0 ? slotsBottom : slotsSides;
+	}
+
+	@Override
+	public boolean canInsertItem(int slot, ItemStack itemstack, int side) {
+		return isItemValidForSlot(slot, itemstack);
+	}
+
+	@Override
+	public boolean canExtractItem(int slot, ItemStack itemstack, int side) {
+		return slot == 3;
+	}
+
+	@Override
+	public void receive(EntityPlayer player, int action) {
+		super.receive(player, action);
+
+		if(action == 0) {
+			smeltingMode = EnumSmeltingMode.values()[(smeltingMode.ordinal() + 1) % EnumSmeltingMode.values().length];
+		}
+
+		markDirty();
+	}
+
+	public enum EnumSmeltingMode {
+		ALLOY, FURNACE, BOTH
+	}
 }

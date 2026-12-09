@@ -20,149 +20,125 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 
-public class EntityTransformer extends EntityCreature
-{
-    private boolean transformed;
-    private int transformationTimer;
+public class EntityTransformer extends EntityCreature {
+	private boolean transformed;
+	private int transformationTimer;
 
-    public EntityTransformer(World world)
-    {
-        super(world);
-        getNavigator().setAvoidsWater(true);
-        tasks.addTask(0, new EntityAISwimming(this));
-        tasks.addTask(0, new EntityAIWander(this, 0.45F));
-        tasks.addTask(1, new EntityAIAttackOnCollide(this, 0.5D, true));
-        tasks.addTask(1, new EntityAITransform(this, EntityVillager.class, 20)); // Robots in disguise!
-        tasks.addTask(2, new EntityAIWatchClosest(this, EntityPlayer.class, 4F, 10F));
-        tasks.addTask(3, new EntityAIAvoidEntity(this, EntityTransformiumSeed.class, 100F, 0.6F, 0.6F));
-        tasks.addTask(2, new EntityAILookIdle(this));
-        targetTasks.addTask(1, new EntityAIHurtByTarget(this, true));
-        targetTasks.addTask(2, new EntityAINearestAttackableTarget(this, EntityMob.class, 0, false));
-    }
+	public EntityTransformer(World world) {
+		super(world);
+		getNavigator().setAvoidsWater(true);
+		tasks.addTask(0, new EntityAISwimming(this));
+		tasks.addTask(0, new EntityAIWander(this, 0.45F));
+		tasks.addTask(1, new EntityAIAttackOnCollide(this, 0.5D, true));
+		tasks.addTask(1, new EntityAITransform(this, EntityVillager.class, 20)); // Robots in disguise!
+		tasks.addTask(2, new EntityAIWatchClosest(this, EntityPlayer.class, 4F, 10F));
+		tasks.addTask(3, new EntityAIAvoidEntity(this, EntityTransformiumSeed.class, 100F, 0.6F, 0.6F));
+		tasks.addTask(2, new EntityAILookIdle(this));
+		targetTasks.addTask(1, new EntityAIHurtByTarget(this, true));
+		targetTasks.addTask(2, new EntityAINearestAttackableTarget(this, EntityMob.class, 0, false));
+	}
 
-    @Override
-    public boolean attackEntityAsMob(Entity entity)
-    {
-        if (!transformed)
-        {
-            float damage = 10;
+	@Override
+	public boolean attackEntityAsMob(Entity entity) {
+		if(!transformed) {
+			float damage = 10;
 
-            return entity.attackEntityFrom(DamageSource.causeMobDamage(this), damage);
-        }
+			return entity.attackEntityFrom(DamageSource.causeMobDamage(this), damage);
+		}
 
-        return false;
-    }
+		return false;
+	}
 
-    @Override
-    protected void applyEntityAttributes()
-    {
-        super.applyEntityAttributes();
-        getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(100.0D);
-    }
+	@Override
+	protected void applyEntityAttributes() {
+		super.applyEntityAttributes();
+		getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(100.0D);
+	}
 
-    @Override
-    public void entityInit()
-    {
-        super.entityInit();
+	@Override
+	public void entityInit() {
+		super.entityInit();
 
-        dataWatcher.addObject(20, transformedByte());
-    }
+		dataWatcher.addObject(20, transformedByte());
+	}
 
-    @Override
-    public boolean isAIEnabled()
-    {
-        return true;
-    }
+	@Override
+	public boolean isAIEnabled() {
+		return true;
+	}
 
-    @Override
-    public void onUpdate()
-    {
-        super.onUpdate();
+	@Override
+	public void onUpdate() {
+		super.onUpdate();
 
-        if (worldObj.isRemote)
-        {
-            transformed = dataWatcher.getWatchableObjectByte(20) == 1;
-        }
+		if(worldObj.isRemote) {
+			transformed = dataWatcher.getWatchableObjectByte(20) == 1;
+		}
 
-        if (transformed)
-        {
-            stepHeight = 1.0F;
-        }
-        else
-        {
-            stepHeight = 0.5F;
-        }
+		if(transformed) {
+			stepHeight = 1.0F;
+		}
+		else {
+			stepHeight = 0.5F;
+		}
 
-        if (transformed && transformationTimer > 0)
-        {
-            transformationTimer -= 2;
-        }
-        else if (!transformed && transformationTimer < 20)
-        {
-            transformationTimer += 2;
-        }
+		if(transformed && transformationTimer > 0) {
+			transformationTimer -= 2;
+		}
+		else if(!transformed && transformationTimer < 20) {
+			transformationTimer += 2;
+		}
 
-        setSize(0.8F, transformationTimer * 0.05F + 1F);
+		setSize(0.8F, transformationTimer * 0.05F + 1F);
 
-        if (!worldObj.isRemote)
-        {
-            dataWatcher.updateObject(20, transformedByte());
-        }
-    }
+		if(!worldObj.isRemote) {
+			dataWatcher.updateObject(20, transformedByte());
+		}
+	}
 
-    private byte transformedByte()
-    {
-        return transformed ? (byte) 1 : (byte) 0;
-    }
+	private byte transformedByte() {
+		return transformed ? (byte) 1 : (byte) 0;
+	}
 
-    public boolean isTransformed()
-    {
-        return transformed;
-    }
+	public boolean isTransformed() {
+		return transformed;
+	}
 
-    public int getTransformationTimer()
-    {
-        return transformationTimer;
-    }
+	public int getTransformationTimer() {
+		return transformationTimer;
+	}
 
-    public void setInVehicleMode(boolean vehicleMode)
-    {
-        transformed = vehicleMode;
-    }
+	public void setInVehicleMode(boolean vehicleMode) {
+		transformed = vehicleMode;
+	}
 
-    @Override
-    public ItemStack getHeldItem()
-    {
-        return null;
-    }
+	@Override
+	public ItemStack getHeldItem() {
+		return null;
+	}
 
-    @Override
-    public ItemStack getEquipmentInSlot(int slot)
-    {
-        return null;
-    }
+	@Override
+	public ItemStack getEquipmentInSlot(int slot) {
+		return null;
+	}
 
-    @Override
-    public void setCurrentItemOrArmor(int slot, ItemStack stack)
-    {
-    }
+	@Override
+	public void setCurrentItemOrArmor(int slot, ItemStack stack) {
+	}
 
-    @Override
-    public ItemStack[] getLastActiveItems()
-    {
-        return new ItemStack[] {};
-    }
+	@Override
+	public ItemStack[] getLastActiveItems() {
+		return new ItemStack[]{};
+	}
 
-    @Override
-    public void readEntityFromNBT(NBTTagCompound nbt)
-    {
-        transformed = nbt.getBoolean("Transformed");
-        transformationTimer = transformed ? 0 : 20;
-    }
+	@Override
+	public void readEntityFromNBT(NBTTagCompound nbt) {
+		transformed = nbt.getBoolean("Transformed");
+		transformationTimer = transformed ? 0 : 20;
+	}
 
-    @Override
-    public void writeEntityToNBT(NBTTagCompound nbt)
-    {
-        nbt.setBoolean("Transformed", transformed);
-    }
+	@Override
+	public void writeEntityToNBT(NBTTagCompound nbt) {
+		nbt.setBoolean("Transformed", transformed);
+	}
 }

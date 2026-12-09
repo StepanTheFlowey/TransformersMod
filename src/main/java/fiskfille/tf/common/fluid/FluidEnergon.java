@@ -18,179 +18,149 @@ import fiskfille.tf.common.energon.IEnergon;
 import fiskfille.tf.helper.TFHelper;
 import fiskfille.tf.helper.TFTextureHelper;
 
-public class FluidEnergon extends Fluid
-{
-    public FluidEnergon(String fluidName)
-    {
-        super(fluidName);
-    }
+public class FluidEnergon extends Fluid {
+	public FluidEnergon(String fluidName) {
+		super(fluidName);
+	}
 
-    @Override
-    public IIcon getStillIcon()
-    {
-        return TFTextureHelper.energonStillIcon;
-    }
+	@Override
+	public IIcon getStillIcon() {
+		return TFTextureHelper.energonStillIcon;
+	}
 
-    @Override
-    public IIcon getFlowingIcon()
-    {
-        return TFTextureHelper.energonFlowingIcon;
-    }
+	@Override
+	public IIcon getFlowingIcon() {
+		return TFTextureHelper.energonFlowingIcon;
+	}
 
-    @Override
-    public int getColor(FluidStack stack)
-    {
-        return getLiquidColor(stack);
-    }
+	@Override
+	public int getColor(FluidStack stack) {
+		return getLiquidColor(stack);
+	}
 
-    public static void refreshNBT(FluidStack stack)
-    {
-        if (stack.tag == null)
-        {
-            stack.tag = new NBTTagCompound();
-        }
-    }
+	public static void refreshNBT(FluidStack stack) {
+		if(stack.tag == null) {
+			stack.tag = new NBTTagCompound();
+		}
+	}
 
-    public static FluidStack create(ItemStack crystal)
-    {
-        IEnergon energon = (IEnergon) (crystal.getItem() instanceof ItemBlock ? Block.getBlockFromItem(crystal.getItem()) : crystal.getItem());
+	public static FluidStack create(ItemStack crystal) {
+		IEnergon energon = (IEnergon) (crystal.getItem() instanceof ItemBlock ? Block.getBlockFromItem(crystal.getItem()) : crystal.getItem());
 
-        return create(energon.getEnergonType(), energon.getMass());
-    }
+		return create(energon.getEnergonType(), energon.getMass());
+	}
 
-    public static FluidStack create(Energon energon, int amount)
-    {
-        FluidStack stack = new FluidStack(TFFluids.energon, amount);
-        Map<String, Float> ratios = Maps.newHashMap();
-        
-        for (Energon energon1 : TransformersAPI.getEnergonTypes())
-        {
-            ratios.put(energon1.getId(), energon.getId().equals(energon1.getId()) ? 1.0F : 0);
-        }
-        
-        setRatios(stack, ratios);
+	public static FluidStack create(Energon energon, int amount) {
+		FluidStack stack = new FluidStack(TFFluids.energon, amount);
+		Map<String, Float> ratios = Maps.newHashMap();
 
-        return stack;
-    }
+		for(Energon energon1 : TransformersAPI.getEnergonTypes()) {
+			ratios.put(energon1.getId(), energon.getId().equals(energon1.getId()) ? 1.0F : 0);
+		}
 
-    public static void merge(FluidStack stack1, FluidStack stack2, int amount)
-    {
-        Map<String, Float> ratios1 = getRatios(stack1);
-        Map<String, Float> ratios2 = getRatios(stack2);
+		setRatios(stack, ratios);
 
-        if (stack1.amount == 0)
-        {
-            ratios1 = ratios2;
-        }
-        else
-        {
-            for (Map.Entry<String, Float> e : ratios1.entrySet())
-            {
-                float f = (float) amount / stack1.amount;
-                e.setValue(e.getValue() * (1 - f) + ratios2.get(e.getKey()) * f);
-            }
-        }
+		return stack;
+	}
 
-        setRatios(stack1, ratios1);
-    }
+	public static void merge(FluidStack stack1, FluidStack stack2, int amount) {
+		Map<String, Float> ratios1 = getRatios(stack1);
+		Map<String, Float> ratios2 = getRatios(stack2);
 
-    public static void setRatios(FluidStack stack, Map<String, Float> ratios)
-    {
-        NBTTagCompound nbttagcompound = new NBTTagCompound();
+		if(stack1.amount == 0) {
+			ratios1 = ratios2;
+		}
+		else {
+			for(Map.Entry<String, Float> e : ratios1.entrySet()) {
+				float f = (float) amount / stack1.amount;
+				e.setValue(e.getValue() * (1 - f) + ratios2.get(e.getKey()) * f);
+			}
+		}
 
-        for (Energon energon : TransformersAPI.getEnergonTypes())
-        {
-            if (!ratios.containsKey(energon.getId()))
-            {
-                ratios.put(energon.getId(), 0.0F);
-            }
-        }
+		setRatios(stack1, ratios1);
+	}
 
-        for (Map.Entry<String, Float> e : ratios.entrySet())
-        {
-            nbttagcompound.setFloat(e.getKey(), e.getValue());
-        }
+	public static void setRatios(FluidStack stack, Map<String, Float> ratios) {
+		NBTTagCompound nbttagcompound = new NBTTagCompound();
 
-        refreshNBT(stack);
-        stack.tag.setTag("Ratio", nbttagcompound);
+		for(Energon energon : TransformersAPI.getEnergonTypes()) {
+			if(!ratios.containsKey(energon.getId())) {
+				ratios.put(energon.getId(), 0.0F);
+			}
+		}
 
-        calculateLiquidColor(stack);
-    }
+		for(Map.Entry<String, Float> e : ratios.entrySet()) {
+			nbttagcompound.setFloat(e.getKey(), e.getValue());
+		}
 
-    public static Map<String, Float> getRatios(FluidStack stack)
-    {
-        refreshNBT(stack);
-        Map<String, Float> map = Maps.newHashMap();
+		refreshNBT(stack);
+		stack.tag.setTag("Ratio", nbttagcompound);
 
-        NBTTagCompound nbttagcompound = stack.tag.getCompoundTag("Ratio");
+		calculateLiquidColor(stack);
+	}
 
-        for (Energon energon : TransformersAPI.getEnergonTypes())
-        {
-            map.put(energon.getId(), nbttagcompound.getFloat(energon.getId()));
-        }
+	public static Map<String, Float> getRatios(FluidStack stack) {
+		refreshNBT(stack);
+		Map<String, Float> map = Maps.newHashMap();
 
-        return map;
-    }
+		NBTTagCompound nbttagcompound = stack.tag.getCompoundTag("Ratio");
 
-    public static void setRatio(FluidStack stack, String name, float ratio)
-    {
-        refreshNBT(stack);
-        NBTTagCompound nbttagcompound = stack.tag.getCompoundTag("Ratio");
-        nbttagcompound.setFloat(name, ratio);
-        stack.tag.setTag("Ratio", nbttagcompound);
+		for(Energon energon : TransformersAPI.getEnergonTypes()) {
+			map.put(energon.getId(), nbttagcompound.getFloat(energon.getId()));
+		}
 
-        calculateLiquidColor(stack);
-    }
+		return map;
+	}
 
-    public static float getRatio(FluidStack stack, String name)
-    {
-        refreshNBT(stack);
-        Maps.newHashMap();
-        NBTTagCompound nbttagcompound = stack.tag.getCompoundTag("Ratio");
+	public static void setRatio(FluidStack stack, String name, float ratio) {
+		refreshNBT(stack);
+		NBTTagCompound nbttagcompound = stack.tag.getCompoundTag("Ratio");
+		nbttagcompound.setFloat(name, ratio);
+		stack.tag.setTag("Ratio", nbttagcompound);
 
-        if (nbttagcompound.hasKey(name))
-        {
-            return nbttagcompound.getFloat(name);
-        }
+		calculateLiquidColor(stack);
+	}
 
-        return 0;
-    }
+	public static float getRatio(FluidStack stack, String name) {
+		refreshNBT(stack);
+		Maps.newHashMap();
+		NBTTagCompound nbttagcompound = stack.tag.getCompoundTag("Ratio");
 
-    public static int calculateLiquidColor(FluidStack stack)
-    {
-        Map<String, Float> ratios = getRatios(stack);
-        int liquidColor = -1;
+		if(nbttagcompound.hasKey(name)) {
+			return nbttagcompound.getFloat(name);
+		}
 
-        for (Map.Entry<String, Float> e : ratios.entrySet())
-        {
-            Energon energon = TransformersAPI.getEnergonTypeByName(e.getKey());
+		return 0;
+	}
 
-            if (energon != null)
-            {
-                if (liquidColor == -1)
-                {
-                    liquidColor = energon.getColor();
-                }
-                else
-                {
-                    liquidColor = TFHelper.blend(liquidColor, energon.getColor(), e.getValue());
-                }
-            }
-        }
+	public static int calculateLiquidColor(FluidStack stack) {
+		Map<String, Float> ratios = getRatios(stack);
+		int liquidColor = -1;
 
-        setLiquidColor(stack, liquidColor);
+		for(Map.Entry<String, Float> e : ratios.entrySet()) {
+			Energon energon = TransformersAPI.getEnergonTypeByName(e.getKey());
 
-        return liquidColor;
-    }
+			if(energon != null) {
+				if(liquidColor == -1) {
+					liquidColor = energon.getColor();
+				}
+				else {
+					liquidColor = TFHelper.blend(liquidColor, energon.getColor(), e.getValue());
+				}
+			}
+		}
 
-    public static void setLiquidColor(FluidStack stack, int color)
-    {
-        refreshNBT(stack);
-        stack.tag.setInteger("Color", color);
-    }
+		setLiquidColor(stack, liquidColor);
 
-    public static int getLiquidColor(FluidStack stack)
-    {
-        return stack.tag != null && stack.tag.hasKey("Color") ? stack.tag.getInteger("Color") : -1;
-    }
+		return liquidColor;
+	}
+
+	public static void setLiquidColor(FluidStack stack, int color) {
+		refreshNBT(stack);
+		stack.tag.setInteger("Color", color);
+	}
+
+	public static int getLiquidColor(FluidStack stack) {
+		return stack.tag != null && stack.tag.hasKey("Color") ? stack.tag.getInteger("Color") : -1;
+	}
 }

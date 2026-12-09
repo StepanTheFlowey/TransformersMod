@@ -14,45 +14,37 @@ import org.lwjgl.opengl.GL11;
 
 import fiskfille.tf.helper.TFHelper;
 
-public class ASMHooksClient
-{
-    private static Minecraft mc = Minecraft.getMinecraft();
+public class ASMHooksClient {
+	private static Minecraft mc = Minecraft.getMinecraft();
 
-    public static int getBrightnessForRender(Entity entity)
-    {
-        if (entity instanceof EntityPlayer)
-        {
-            EntityPlayer player = (EntityPlayer) entity;
-            float scale = TFHelper.getHeight(player) / 1.8F;
+	public static int getBrightnessForRender(Entity entity) {
+		if(entity instanceof EntityPlayer) {
+			EntityPlayer player = (EntityPlayer) entity;
+			float scale = TFHelper.getHeight(player) / 1.8F;
 
-            return MathHelper.floor_double(entity.boundingBox.minY + scale * 1.62F);
-        }
+			return MathHelper.floor_double(entity.boundingBox.minY + scale * 1.62F);
+		}
 
-        double d0 = (entity.boundingBox.maxY - entity.boundingBox.minY) * 0.66D;
-        return MathHelper.floor_double(entity.posY - entity.yOffset + d0);
-    }
+		double d0 = (entity.boundingBox.maxY - entity.boundingBox.minY) * 0.66D;
+		return MathHelper.floor_double(entity.posY - entity.yOffset + d0);
+	}
 
-    public static void applyPlayerRenderTranslation(RenderPlayer render, AbstractClientPlayer player, double x, double y, double z)
-    {
-        if (player == mc.thePlayer)
-        {
-            GL11.glTranslatef(0, player.yOffset - 1.62F, 0);
-        }
+	public static void applyPlayerRenderTranslation(RenderPlayer render, AbstractClientPlayer player, double x, double y, double z) {
+		if(player == mc.thePlayer) {
+			GL11.glTranslatef(0, player.yOffset - 1.62F, 0);
+		}
 
-        GL11.glTranslatef((float) x, (float) y, (float) z);
-    }
+		GL11.glTranslatef((float) x, (float) y, (float) z);
+	}
 
-    public static double getScaledSneakOffset(EntityPlayer player)
-    {
-        return 0.125D;
-    }
-    
-    public static void renderSlotPre(GuiContainer gui, Slot slot)
-    {
-    }
-    
-    public static void renderSlotPost(GuiContainer gui, Slot slot)
-    {
-        OpenGlHelper.glBlendFunc(770, 771, 1, 0);
-    }
+	public static double getScaledSneakOffset(EntityPlayer player) {
+		return 0.125D;
+	}
+
+	public static void renderSlotPre(GuiContainer gui, Slot slot) {
+	}
+
+	public static void renderSlotPost(GuiContainer gui, Slot slot) {
+		OpenGlHelper.glBlendFunc(770, 771, 1, 0);
+	}
 }
