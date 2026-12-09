@@ -45,7 +45,7 @@ public class TFModelHelper {
 	 * @param rotationPitch
 	 * @param scale
 	 */
-	public static void renderBipedPre(ModelBiped model, Entity entity, float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, float scale) {
+	public static void renderBipedPre(ModelBiped model, Entity entity) {
 		ModelOffset offset = TFModelHelper.getOffsets(entity);
 
 		if(!offset.isInitialized()) {
