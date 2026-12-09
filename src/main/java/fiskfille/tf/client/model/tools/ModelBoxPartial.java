@@ -1,14 +1,13 @@
 package fiskfille.tf.client.model.tools;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.model.ModelBox;
 import net.minecraft.client.model.PositionTextureVertex;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.util.AxisAlignedBB;
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
 
 public class ModelBoxPartial extends ModelBox {
-	private PositionTextureVertex[] vertexPositions;
 	private TexturedQuadPartial[] quadList;
 
 	public float posX1;
@@ -41,31 +40,22 @@ public class ModelBoxPartial extends ModelBox {
 		return AxisAlignedBB.getBoundingBox(posX1, posY1, posZ1, posX2, posY2, posZ2);
 	}
 
-	public boolean setBounds(AxisAlignedBB aabb) {
-//        if (aabb.minX != posX1 || aabb.minY != posY1 || aabb.minZ != posZ1 || aabb.maxX != posX2 || aabb.maxY != posY2 || aabb.maxZ != posZ2)
-		{
-			width = (float) (aabb.maxX - aabb.minX);
-			height = (float) (aabb.maxY - aabb.minY);
-			depth = (float) (aabb.maxZ - aabb.minZ);
-			posX1 = (float) aabb.minX;
-			posY1 = (float) aabb.minY;
-			posZ1 = (float) aabb.minZ;
-			posX2 = posX1 + width;
-			posY2 = posY1 + height;
-			posZ2 = posZ1 + depth;
-			model.compiled = false;
+	public void setBounds(final AxisAlignedBB aabb) {
+		width = (float) (aabb.maxX - aabb.minX);
+		height = (float) (aabb.maxY - aabb.minY);
+		depth = (float) (aabb.maxZ - aabb.minZ);
+		posX1 = (float) aabb.minX;
+		posY1 = (float) aabb.minY;
+		posZ1 = (float) aabb.minZ;
+		posX2 = posX1 + width;
+		posY2 = posY1 + height;
+		posZ2 = posZ1 + depth;
+		model.compiled = false;
 
-			calculateQuads();
-
-			return true;
-		}
-
-//        return false;
+		calculateQuads();
 	}
 
 	public void calculateQuads() {
-		vertexPositions = new PositionTextureVertex[8];
-		quadList = new TexturedQuadPartial[6];
 		float x1 = posX1;
 		float y1 = posY1;
 		float z1 = posZ1;
@@ -85,23 +75,17 @@ public class ModelBoxPartial extends ModelBox {
 			x1 = prevX2;
 		}
 
-		float offset = posY1 - super.posY1;
-		PositionTextureVertex vertex1 = new PositionTextureVertex(x1, y1, z1, 0, 0);
-		PositionTextureVertex vertex2 = new PositionTextureVertex(x2, y1, z1, 0, 8);
-		PositionTextureVertex vertex3 = new PositionTextureVertex(x2, y2, z1, 8, 8);
-		PositionTextureVertex vertex4 = new PositionTextureVertex(x1, y2, z1, 8, 0);
-		PositionTextureVertex vertex5 = new PositionTextureVertex(x1, y1, z2, 0, 0);
-		PositionTextureVertex vertex6 = new PositionTextureVertex(x2, y1, z2, 0, 8);
-		PositionTextureVertex vertex7 = new PositionTextureVertex(x2, y2, z2, 8, 8);
-		PositionTextureVertex vertex8 = new PositionTextureVertex(x1, y2, z2, 8, 0);
-		vertexPositions[0] = vertex1;
-		vertexPositions[1] = vertex2;
-		vertexPositions[2] = vertex3;
-		vertexPositions[3] = vertex4;
-		vertexPositions[4] = vertex5;
-		vertexPositions[5] = vertex6;
-		vertexPositions[6] = vertex7;
-		vertexPositions[7] = vertex8;
+		final float offset = posY1 - super.posY1;
+		final PositionTextureVertex vertex1 = new PositionTextureVertex(x1, y1, z1, 0, 0);
+		final PositionTextureVertex vertex2 = new PositionTextureVertex(x2, y1, z1, 0, 8);
+		final PositionTextureVertex vertex3 = new PositionTextureVertex(x2, y2, z1, 8, 8);
+		final PositionTextureVertex vertex4 = new PositionTextureVertex(x1, y2, z1, 8, 0);
+		final PositionTextureVertex vertex5 = new PositionTextureVertex(x1, y1, z2, 0, 0);
+		final PositionTextureVertex vertex6 = new PositionTextureVertex(x2, y1, z2, 0, 8);
+		final PositionTextureVertex vertex7 = new PositionTextureVertex(x2, y2, z2, 8, 8);
+		final PositionTextureVertex vertex8 = new PositionTextureVertex(x1, y2, z2, 8, 0);
+
+		quadList = new TexturedQuadPartial[6];
 		quadList[0] = new TexturedQuadPartial(new PositionTextureVertex[]{vertex6, vertex2, vertex3, vertex7}, textureX + depth + width, textureY + depth + offset, textureX + depth + width + depth, textureY + depth + offset + height, model.textureWidth, model.textureHeight);
 		quadList[1] = new TexturedQuadPartial(new PositionTextureVertex[]{vertex1, vertex5, vertex8, vertex4}, textureX, textureY + depth + offset, textureX + depth, textureY + depth + offset + height, model.textureWidth, model.textureHeight);
 		quadList[2] = new TexturedQuadPartial(new PositionTextureVertex[]{vertex6, vertex5, vertex1, vertex2}, textureX + depth, textureY, textureX + depth + width, textureY + depth, model.textureWidth, model.textureHeight);
@@ -110,8 +94,8 @@ public class ModelBoxPartial extends ModelBox {
 		quadList[5] = new TexturedQuadPartial(new PositionTextureVertex[]{vertex5, vertex6, vertex7, vertex8}, textureX + depth + width + depth, textureY + depth + offset, textureX + depth + width + depth + width, textureY + depth + offset + height, model.textureWidth, model.textureHeight);
 
 		if(model.mirror) {
-			for(int i = 0; i < quadList.length; ++i) {
-				quadList[i].flipFace();
+			for(final TexturedQuadPartial texturedQuadPartial : quadList) {
+				texturedQuadPartial.flipFace();
 			}
 		}
 	}
@@ -119,8 +103,8 @@ public class ModelBoxPartial extends ModelBox {
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void render(Tessellator tessellator, float f) {
-		for(int i = 0; i < quadList.length; ++i) {
-			quadList[i].draw(tessellator, f);
+		for(final TexturedQuadPartial texturedQuadPartial : quadList) {
+			texturedQuadPartial.draw(tessellator, f);
 		}
 	}
 }
