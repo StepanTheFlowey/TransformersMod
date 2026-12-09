@@ -9,9 +9,6 @@ import org.objectweb.asm.tree.ClassNode;
 import org.objectweb.asm.tree.FieldNode;
 import org.objectweb.asm.tree.MethodNode;
 
-import java.io.DataOutputStream;
-import java.io.File;
-import java.io.FileOutputStream;
 import java.util.List;
 
 public abstract class ClassTransformerBase implements IClassTransformer, Opcodes {
@@ -46,7 +43,6 @@ public abstract class ClassTransformerBase implements IClassTransformer, Opcodes
 					TFLog.error("Patching Class %s FAILED!", unobfClass);
 				}
 
-				writeClassFile(cw, unobfClass + " (" + name + ")");
 				return cw.toByteArray();
 			}
 		}
@@ -62,18 +58,4 @@ public abstract class ClassTransformerBase implements IClassTransformer, Opcodes
 	public abstract boolean processFields(List<FieldNode> fields);
 
 	public abstract void setupMappings();
-
-	public static void writeClassFile(ClassWriter cw, String name) {
-		try {
-			File outDir = new File("debug/");
-			outDir.mkdirs();
-			DataOutputStream dout = new DataOutputStream(new FileOutputStream(new File(outDir, name + ".class")));
-			dout.write(cw.toByteArray());
-			dout.flush();
-			dout.close();
-		}
-		catch(Exception e) {
-			e.printStackTrace();
-		}
-	}
 }
