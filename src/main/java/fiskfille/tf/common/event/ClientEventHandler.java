@@ -190,7 +190,7 @@ public class ClientEventHandler {
 		}
 
 		if(event.map.getTextureType() == 0) {
-			TFFluidRenderHelper.onTextureStitch(event.map);
+			TFFluidRenderHelper.onTextureStitch();
 			TFTextureHelper.onTextureStitch(event.map);
 		}
 	}

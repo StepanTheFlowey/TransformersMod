@@ -25,7 +25,7 @@ public class RenderEnergonTank extends TileEntitySpecialRenderer {
 		}
 
 		final int color = stack.getFluid().getColor(stack);
-		final int[] displayList = TFFluidRenderHelper.getFluidDisplayLists(renderBlocks, stack, tile.getWorldObj(), false);
+		final int[] displayList = TFFluidRenderHelper.getFluidDisplayLists(renderBlocks, stack, false);
 
 		if(displayList == null) {
 			return;

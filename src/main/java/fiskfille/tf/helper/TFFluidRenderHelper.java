@@ -8,24 +8,22 @@ import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.IIcon;
-import net.minecraft.world.World;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
+import org.joml.Vector4d;
 import org.lwjgl.opengl.GL11;
 
-import javax.vecmath.Vector4d;
 import java.util.HashMap;
-import java.util.Map;
 
 public final class TFFluidRenderHelper {
 	private static final Minecraft mc = Minecraft.getMinecraft();
+	private static final RenderInfo liquidBlock = new RenderInfo();
+	private static final HashMap<Fluid, int[]> flowingRenderCache = new HashMap<>();
+	private static final HashMap<Fluid, int[]> stillRenderCache = new HashMap<>();
 
 	public static final int DISPLAY_STAGES = 100;
-	private static final Map<Fluid, int[]> flowingRenderCache = new HashMap<Fluid, int[]>();
-	private static final Map<Fluid, int[]> stillRenderCache = new HashMap<Fluid, int[]>();
-	private static final RenderInfo liquidBlock = new RenderInfo();
 
-	public static void onTextureStitch(final TextureMap map) {
+	public static void onTextureStitch() {
 		for(final int[] aint : flowingRenderCache.values()) {
 			for(final int i : aint) {
 				GL11.glDeleteLists(i, 1);
@@ -72,10 +70,10 @@ public final class TFFluidRenderHelper {
 
 		final int color = fluidstack.getFluid().getColor(fluidstack);
 		final float[] afloat = TFRenderHelper.hexToRGB(color);
-		GL11.glColor4f(afloat[0], afloat[1], afloat[2], 1);
+		GL11.glColor3f(afloat[0], afloat[1], afloat[2]);
 	}
 
-	public static int[] getFluidDisplayLists(final RenderBlocks renderBlocks, final FluidStack fluidStack, final World world, final boolean flowing) {
+	public static int[] getFluidDisplayLists(final RenderBlocks renderBlocks, final FluidStack fluidStack, final boolean flowing) {
 		if(fluidStack == null) {
 			return null;
 		}
@@ -86,7 +84,7 @@ public final class TFFluidRenderHelper {
 			return null;
 		}
 
-		final Map<Fluid, int[]> cache = flowing ? flowingRenderCache : stillRenderCache;
+		final HashMap<Fluid, int[]> cache = flowing ? flowingRenderCache : stillRenderCache;
 		int[] diplayLists = cache.get(fluid);
 
 		if(diplayLists != null) {
@@ -112,7 +110,7 @@ public final class TFFluidRenderHelper {
 
 		for(int stage = 0; stage < DISPLAY_STAGES; ++stage) {
 			diplayLists[stage] = GLAllocation.generateDisplayLists(1);
-			GL11.glNewList(diplayLists[stage], 4864 /* GL_COMPILE */);
+			GL11.glNewList(diplayLists[stage], GL11.GL_COMPILE);
 
 			liquidBlock.minX = 0;
 			liquidBlock.minY = 0;
@@ -125,7 +123,7 @@ public final class TFFluidRenderHelper {
 			GL11.glEndList();
 		}
 
-		GL11.glColor4f(1, 1, 1, 1);
+		GL11.glColor3f(1F, 1F, 1F);
 		GL11.glEnable(GL11.GL_CULL_FACE);
 		GL11.glEnable(GL11.GL_BLEND);
 		GL11.glEnable(GL11.GL_LIGHTING);
@@ -158,9 +156,11 @@ public final class TFFluidRenderHelper {
 			tessellator.addVertexWithUV(pos.x, pos.y, 0, tex.x, tex.y);
 			tessellator.setTranslation(0, 0, 0);
 			GL11.glEnable(GL11.GL_BLEND);
+
 			tessellator.draw();
+
 			GL11.glDisable(GL11.GL_BLEND);
-			GL11.glColor4f(1, 1, 1, 1);
+			GL11.glColor3f(1F, 1F, 1F);
 		}
 	}
 }
