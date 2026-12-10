@@ -1,13 +1,10 @@
 package fiskfille.tf.common.recipe;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
-
+import cpw.mods.fml.common.Loader;
+import fiskfille.tf.TFLog;
+import fiskfille.tf.common.block.TFBlocks;
+import fiskfille.tf.common.item.TFItems;
+import fiskfille.tf.common.item.TFSubItems;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -15,21 +12,15 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 
-import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
-
-import cpw.mods.fml.common.Loader;
-import fiskfille.tf.TFLog;
-import fiskfille.tf.common.block.TFBlocks;
-import fiskfille.tf.common.item.TFItems;
-import fiskfille.tf.common.item.TFSubItems;
+import java.util.*;
+import java.util.Map.Entry;
 
 public class AlloyRecipes {
 	private static final AlloyRecipes instance = new AlloyRecipes();
 
-	private final Map<AlloyIngredients, ItemStack> smeltingMap = Maps.newHashMap();
-	private final Map<ItemStack, Integer> durationMap = Maps.newHashMap();
-	private final Map<ItemStack, Float> experienceMap = Maps.newHashMap();
+	private final HashMap<AlloyIngredients, ItemStack> smeltingMap = new HashMap<>();
+	private final HashMap<ItemStack, Integer> durationMap = new HashMap<>();
+	private final HashMap<ItemStack, Float> experienceMap = new HashMap<>();
 
 	public static AlloyRecipes getInstance() {
 		return instance;
@@ -69,7 +60,7 @@ public class AlloyRecipes {
 
 		smeltingMap.put(alloy, result);
 		durationMap.put(result, duration);
-		experienceMap.put(result, Float.valueOf(xp));
+		experienceMap.put(result, xp);
 	}
 
 	public ItemStack getSmeltingResult(final AlloyIngredients ingredients) {
@@ -94,11 +85,9 @@ public class AlloyRecipes {
 	}
 
 	public static boolean matches(final ItemStack itemstack, final String oreDict) {
-		final List<ItemStack> aliases = OreDictionary.getOres(oreDict);
+		final ArrayList<ItemStack> aliases = OreDictionary.getOres(oreDict);
 
-		for(int i = 0; i < aliases.size(); ++i) {
-			final ItemStack itemstack1 = aliases.get(i);
-
+		for(final ItemStack itemstack1 : aliases) {
 			if(matches(itemstack, itemstack1)) {
 				return true;
 			}
@@ -111,12 +100,12 @@ public class AlloyRecipes {
 		return itemstack1.getItem() == itemstack.getItem() && (itemstack.getItemDamage() == OreDictionary.WILDCARD_VALUE || itemstack1.getItemDamage() == OreDictionary.WILDCARD_VALUE || itemstack1.getItemDamage() == itemstack.getItemDamage());
 	}
 
-	public Map getSmeltingList() {
+	public HashMap<AlloyIngredients, ItemStack> getSmeltingList() {
 		return smeltingMap;
 	}
 
 	public int getSmeltTime(final ItemStack itemstack) {
-		final Iterator iterator = durationMap.entrySet().iterator();
+		final Iterator<Entry<ItemStack, Integer>> iterator = durationMap.entrySet().iterator();
 		Entry entry;
 
 		do {
@@ -124,7 +113,7 @@ public class AlloyRecipes {
 				return 200;
 			}
 
-			entry = (Entry) iterator.next();
+			entry = iterator.next();
 		}
 		while(!matches(itemstack, (ItemStack) entry.getKey()));
 
@@ -138,7 +127,7 @@ public class AlloyRecipes {
 			return xp;
 		}
 
-		final Iterator iterator = experienceMap.entrySet().iterator();
+		final Iterator<Entry<ItemStack, Float>> iterator = experienceMap.entrySet().iterator();
 		Entry entry;
 
 		do {
@@ -146,7 +135,7 @@ public class AlloyRecipes {
 				return 0.0F;
 			}
 
-			entry = (Entry) iterator.next();
+			entry = iterator.next();
 		}
 		while(!matches(itemstack, (ItemStack) entry.getKey()));
 
@@ -154,11 +143,11 @@ public class AlloyRecipes {
 	}
 
 	public static class AlloyIngredients {
-		private final Map<Integer, List<String>> oreDictNames = Maps.newHashMap();
+		private final HashMap<Integer, List<String>> oreDictNames = new HashMap<>();
 		private final ItemStack[] ingredients;
 
 		public AlloyIngredients(final Object... objects) {
-			final LinkedList<ItemStack> list = Lists.newLinkedList();
+			final LinkedList<ItemStack> list = new LinkedList<>();
 
 			for(int i = 0; i < objects.length; ++i) {
 				final Object obj = objects[i];
@@ -166,8 +155,8 @@ public class AlloyRecipes {
 				if(obj instanceof List) {
 					final List list1 = (List) obj;
 
-					for(int j = 0; j < list1.size(); ++j) {
-						final List<ItemStack> list2 = OreDictionary.getOres((String) list1.get(j));
+					for(Object o : list1) {
+						final List<ItemStack> list2 = OreDictionary.getOres((String) o);
 
 						if(!list2.isEmpty()) {
 							list.add(list2.get(0));
@@ -184,7 +173,7 @@ public class AlloyRecipes {
 						list.add(list1.get(0));
 					}
 
-					oreDictNames.put(i, Arrays.asList((String) obj));
+					oreDictNames.put(i, Collections.singletonList((String) obj));
 				}
 				else {
 					final ItemStack itemstack = getItemStack(obj);
@@ -214,9 +203,7 @@ public class AlloyRecipes {
 				final List<String> list = getOreDictNames(i);
 				boolean oreDictMatch = false;
 
-				for(int j = 0; j < list.size(); ++j) {
-					final String oreDict = list.get(j);
-
+				for(final String oreDict : list) {
 					if(AlloyRecipes.matches(ingredients[i], oreDict)) {
 						oreDictMatch = true;
 						break;
