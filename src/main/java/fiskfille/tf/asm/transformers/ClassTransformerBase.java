@@ -24,26 +24,26 @@ public abstract class ClassTransformerBase implements IClassTransformer, Opcodes
 	public byte[] transform(String name, String transformedName, byte[] bytes) {
 		try {
 			if(transformedName.equals(classPath)) {
-				TFLog.info("Patching Class %s (%s)", unobfClass, name);
+				TFLog.info("Patching class %s (%s)", unobfClass, name);
 
-				ClassReader cr = new ClassReader(bytes);
-				ClassNode cn = new ClassNode();
-				cr.accept(cn, 0);
+				final ClassReader classReader = new ClassReader(bytes);
+				final ClassNode classNode = new ClassNode();
+				classReader.accept(classNode, 0);
 
 				setupMappings();
-				boolean success = processFields(cn.fields) && processMethods(cn.methods);
+				final boolean success = processFields(classNode.fields) && processMethods(classNode.methods);
 
-				ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
-				cn.accept(cw);
+				final ClassWriter classWriter = new ClassWriter(ClassWriter.COMPUTE_MAXS);
+				classNode.accept(classWriter);
 
 				if(success) {
-					TFLog.info("Patching Class %s done", unobfClass);
+					TFLog.info("Patching class %s done", unobfClass);
 				}
 				else {
-					TFLog.error("Patching Class %s FAILED!", unobfClass);
+					TFLog.error("Patching class %s FAILED!", unobfClass);
 				}
 
-				return cw.toByteArray();
+				return classWriter.toByteArray();
 			}
 		}
 		catch(Exception e) {
