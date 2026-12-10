@@ -1,9 +1,9 @@
 package fiskfille.tf.client.render.entity;
 
+import fiskfille.tf.helper.TFHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.EntityRenderer;
 import net.minecraft.entity.player.EntityPlayer;
-import fiskfille.tf.helper.TFHelper;
 
 public class EntityRendererTF extends EntityRenderer {
 	private final Minecraft mc;

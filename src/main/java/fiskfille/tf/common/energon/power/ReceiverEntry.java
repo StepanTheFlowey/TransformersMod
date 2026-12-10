@@ -1,9 +1,9 @@
 package fiskfille.tf.common.energon.power;
 
+import fiskfille.tf.common.item.ItemCSD.DimensionalCoords;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
-import fiskfille.tf.common.item.ItemCSD.DimensionalCoords;
 
 public class ReceiverEntry extends NetworkEntry {
 	private boolean canReach;

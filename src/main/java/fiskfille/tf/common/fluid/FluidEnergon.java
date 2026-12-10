@@ -1,7 +1,11 @@
 package fiskfille.tf.common.fluid;
 
-import java.util.Map;
-
+import com.google.common.collect.Maps;
+import fiskfille.tf.TransformersAPI;
+import fiskfille.tf.common.energon.Energon;
+import fiskfille.tf.common.energon.IEnergon;
+import fiskfille.tf.helper.TFHelper;
+import fiskfille.tf.helper.TFTextureHelper;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
@@ -10,13 +14,7 @@ import net.minecraft.util.IIcon;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 
-import com.google.common.collect.Maps;
-
-import fiskfille.tf.TransformersAPI;
-import fiskfille.tf.common.energon.Energon;
-import fiskfille.tf.common.energon.IEnergon;
-import fiskfille.tf.helper.TFHelper;
-import fiskfille.tf.helper.TFTextureHelper;
+import java.util.Map;
 
 public class FluidEnergon extends Fluid {
 	public FluidEnergon(final String fluidName) {

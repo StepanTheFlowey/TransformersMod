@@ -1,16 +1,6 @@
 package fiskfille.tf.client.model.transformer;
 
-import java.util.Arrays;
-import java.util.List;
-
-import net.minecraft.client.model.ModelRenderer;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.MathHelper;
-
 import com.google.common.collect.Lists;
-
 import fiskfille.tf.client.model.AnimationModifier;
 import fiskfille.tf.client.model.tools.ModelRendererTF;
 import fiskfille.tf.client.model.tools.MowzieModelBase;
@@ -21,6 +11,14 @@ import fiskfille.tf.common.transformer.base.Transformer;
 import fiskfille.tf.helper.TFArmorDyeHelper;
 import fiskfille.tf.helper.TFHelper;
 import fiskfille.tf.helper.TFRenderHelper;
+import net.minecraft.client.model.ModelRenderer;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.MathHelper;
+
+import java.util.Arrays;
+import java.util.List;
 
 public abstract class ModelTransformerBase extends MowzieModelBase {
 	private final float baseSpeed;

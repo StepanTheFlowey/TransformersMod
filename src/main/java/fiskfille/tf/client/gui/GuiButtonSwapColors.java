@@ -1,14 +1,12 @@
 package fiskfille.tf.client.gui;
 
-import java.awt.Rectangle;
-
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiButton;
-
-import org.lwjgl.opengl.GL11;
-
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiButton;
+import org.lwjgl.opengl.GL11;
+
+import java.awt.*;
 
 @SideOnly(Side.CLIENT)
 public class GuiButtonSwapColors extends GuiButton {

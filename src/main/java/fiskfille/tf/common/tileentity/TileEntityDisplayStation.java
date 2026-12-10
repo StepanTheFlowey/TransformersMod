@@ -1,7 +1,17 @@
 package fiskfille.tf.common.tileentity;
 
-import java.util.UUID;
-
+import com.mojang.authlib.GameProfile;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import fiskfille.tf.TransformersAPI;
+import fiskfille.tf.common.item.ItemCSD.DimensionalCoords;
+import fiskfille.tf.common.item.ItemComponent;
+import fiskfille.tf.common.item.ItemDisplayVehicle;
+import fiskfille.tf.common.item.TFItems;
+import fiskfille.tf.common.item.armor.ItemTransformerArmor;
+import fiskfille.tf.common.network.MessageTileTrigger.ITileDataCallback;
+import fiskfille.tf.helper.TFArmorDyeHelper;
+import fiskfille.tf.helper.TFHelper;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import net.minecraft.entity.player.EntityPlayer;
@@ -14,19 +24,7 @@ import net.minecraft.util.MovementInputFromOptions;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.util.FakePlayerFactory;
 
-import com.mojang.authlib.GameProfile;
-
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
-import fiskfille.tf.TransformersAPI;
-import fiskfille.tf.common.item.ItemCSD.DimensionalCoords;
-import fiskfille.tf.common.item.ItemComponent;
-import fiskfille.tf.common.item.ItemDisplayVehicle;
-import fiskfille.tf.common.item.TFItems;
-import fiskfille.tf.common.item.armor.ItemTransformerArmor;
-import fiskfille.tf.common.network.MessageTileTrigger.ITileDataCallback;
-import fiskfille.tf.helper.TFArmorDyeHelper;
-import fiskfille.tf.helper.TFHelper;
+import java.util.UUID;
 
 public class TileEntityDisplayStation extends TileEntityContainer implements IMultiTile, ITileDataCallback {
 	public boolean isRedstonePowered = false;

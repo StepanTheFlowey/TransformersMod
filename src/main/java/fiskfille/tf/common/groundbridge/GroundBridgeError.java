@@ -1,12 +1,10 @@
 package fiskfille.tf.common.groundbridge;
 
+import com.google.common.collect.Lists;
 import io.netty.buffer.ByteBuf;
-
-import java.util.List;
-
 import net.minecraft.util.StatCollector;
 
-import com.google.common.collect.Lists;
+import java.util.List;
 
 public enum GroundBridgeError {
 	INVALID_COORDS, NOT_ENOUGH_SPACE, NOT_ENOUGH_ENERGY, NO_PORTAL_LINKED, PORTAL_OBSTRUCTED, OUT_OF_BOUNDS;

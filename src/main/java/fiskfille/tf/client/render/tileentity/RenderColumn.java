@@ -1,5 +1,11 @@
 package fiskfille.tf.client.render.tileentity;
 
+import fiskfille.tf.TransformersMod;
+import fiskfille.tf.client.model.tileentity.ModelEnergyColumn;
+import fiskfille.tf.client.render.item.RenderItemPowerCanister;
+import fiskfille.tf.common.item.TFItems;
+import fiskfille.tf.common.tileentity.TileEntityColumn;
+import fiskfille.tf.helper.TFRenderHelper;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
@@ -7,15 +13,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
-
 import org.lwjgl.opengl.GL11;
-
-import fiskfille.tf.TransformersMod;
-import fiskfille.tf.client.model.tileentity.ModelEnergyColumn;
-import fiskfille.tf.client.render.item.RenderItemPowerCanister;
-import fiskfille.tf.common.item.TFItems;
-import fiskfille.tf.common.tileentity.TileEntityColumn;
-import fiskfille.tf.helper.TFRenderHelper;
 
 public class RenderColumn extends TileEntitySpecialRenderer {
 	private final ModelEnergyColumn model = new ModelEnergyColumn();

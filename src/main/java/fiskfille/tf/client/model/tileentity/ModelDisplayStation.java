@@ -1,9 +1,9 @@
 package fiskfille.tf.client.model.tileentity;
 
-import net.minecraft.client.model.ModelRenderer;
 import fiskfille.tf.client.model.tools.ModelRendererBreakable;
 import fiskfille.tf.client.model.tools.MowzieModelBase;
 import fiskfille.tf.client.model.tools.MowzieModelRenderer;
+import net.minecraft.client.model.ModelRenderer;
 
 public class ModelDisplayStation extends MowzieModelBase {
 	public final MowzieModelRenderer shape1;

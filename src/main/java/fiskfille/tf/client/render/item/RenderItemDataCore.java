@@ -1,17 +1,14 @@
 package fiskfille.tf.client.render.item;
 
+import fiskfille.tf.common.block.TFBlocks;
+import fiskfille.tf.helper.TFRenderHelper;
 import net.minecraft.block.Block;
-import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraftforge.client.IItemRenderer;
-
 import org.lwjgl.opengl.GL11;
-
-import fiskfille.tf.common.block.TFBlocks;
-import fiskfille.tf.helper.TFRenderHelper;
 
 public class RenderItemDataCore implements IItemRenderer {
 	public final RenderBlocks renderBlocks = RenderBlocks.getInstance();

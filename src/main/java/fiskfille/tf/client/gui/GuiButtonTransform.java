@@ -1,13 +1,12 @@
 package fiskfille.tf.client.gui;
 
-import java.awt.Rectangle;
-import java.util.Arrays;
-import java.util.List;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.I18n;
-
 import org.lwjgl.opengl.GL11;
+
+import java.awt.*;
+import java.util.Arrays;
+import java.util.List;
 
 public class GuiButtonTransform extends GuiButtonFlat {
 	public GuiButtonTransform(final int id, final int x, final int y) {

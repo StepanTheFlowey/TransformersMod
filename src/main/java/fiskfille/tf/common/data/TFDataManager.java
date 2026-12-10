@@ -1,12 +1,12 @@
 package fiskfille.tf.common.data;
 
-import java.util.HashMap;
-import java.util.Map;
-
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
 import fiskfille.tf.common.network.MessagePlayerJoin;
 import fiskfille.tf.common.network.base.TFNetworkManager;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * @author FiskFille, gegy1000

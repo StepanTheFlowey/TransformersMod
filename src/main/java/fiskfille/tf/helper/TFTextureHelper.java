@@ -1,18 +1,16 @@
 package fiskfille.tf.helper;
 
-import java.util.Locale;
-
+import fiskfille.tf.TransformersMod;
+import fiskfille.tf.common.tileentity.TileEntityMachine.EnumIO;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.renderer.texture.ITextureObject;
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
-
 import org.lwjgl.opengl.GL11;
 
-import fiskfille.tf.TransformersMod;
-import fiskfille.tf.common.tileentity.TileEntityMachine.EnumIO;
+import java.util.Locale;
 
 public final class TFTextureHelper {
 	public static final ResourceLocation RES_ITEM_GLINT = new ResourceLocation("textures/misc/enchanted_item_glint.png");

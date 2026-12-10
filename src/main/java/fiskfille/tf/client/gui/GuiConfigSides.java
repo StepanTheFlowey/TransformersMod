@@ -1,9 +1,21 @@
 package fiskfille.tf.client.gui;
 
-import java.util.List;
-
-import javax.vecmath.Vector3d;
-
+import com.google.common.collect.Lists;
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import fiskfille.tf.TransformersMod;
+import fiskfille.tf.common.block.BlockMachineBase;
+import fiskfille.tf.common.container.ContainerEmpty;
+import fiskfille.tf.common.item.ItemCSD.DimensionalCoords;
+import fiskfille.tf.common.network.MessageTileTrigger;
+import fiskfille.tf.common.network.base.TFNetworkManager;
+import fiskfille.tf.common.tick.ClientTickHandler;
+import fiskfille.tf.common.tileentity.TileEntityMachine;
+import fiskfille.tf.common.tileentity.TileEntityMachine.EnumIO;
+import fiskfille.tf.helper.TFHelper;
+import fiskfille.tf.helper.TFRenderHelper;
+import fiskfille.tf.helper.TFTextureHelper;
+import fiskfille.tf.helper.TFTileHelper;
 import net.minecraft.block.Block;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
@@ -21,28 +33,12 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import net.minecraftforge.client.ForgeHooksClient;
 import net.minecraftforge.common.util.ForgeDirection;
-
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 import org.lwjgl.opengl.GL14;
 
-import com.google.common.collect.Lists;
-
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
-import fiskfille.tf.TransformersMod;
-import fiskfille.tf.common.block.BlockMachineBase;
-import fiskfille.tf.common.container.ContainerEmpty;
-import fiskfille.tf.common.item.ItemCSD.DimensionalCoords;
-import fiskfille.tf.common.network.MessageTileTrigger;
-import fiskfille.tf.common.network.base.TFNetworkManager;
-import fiskfille.tf.common.tick.ClientTickHandler;
-import fiskfille.tf.common.tileentity.TileEntityMachine;
-import fiskfille.tf.common.tileentity.TileEntityMachine.EnumIO;
-import fiskfille.tf.helper.TFHelper;
-import fiskfille.tf.helper.TFRenderHelper;
-import fiskfille.tf.helper.TFTextureHelper;
-import fiskfille.tf.helper.TFTileHelper;
+import javax.vecmath.Vector3d;
+import java.util.List;
 
 @SideOnly(Side.CLIENT)
 public class GuiConfigSides extends GuiContainerTF {

@@ -1,13 +1,12 @@
 package fiskfille.tf.client.gui;
 
-import java.awt.Rectangle;
-import java.util.List;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.renderer.OpenGlHelper;
-
 import org.lwjgl.opengl.GL11;
+
+import java.awt.*;
+import java.util.List;
 
 public class GuiIconFlat extends GuiButtonFlat {
 	public final IButtonRenderCallback callback;

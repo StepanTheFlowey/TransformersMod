@@ -1,7 +1,8 @@
 package fiskfille.tf.common.block;
 
-import java.util.List;
-
+import com.google.common.collect.Lists;
+import fiskfille.tf.client.render.block.RenderBlockDisplayPedestal;
+import fiskfille.tf.common.tileentity.TileEntityDisplayPedestal;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
@@ -18,10 +19,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.google.common.collect.Lists;
-
-import fiskfille.tf.client.render.block.RenderBlockDisplayPedestal;
-import fiskfille.tf.common.tileentity.TileEntityDisplayPedestal;
+import java.util.List;
 
 public class BlockDisplayPedestal extends BlockMachineBase {
 	public BlockDisplayPedestal() {

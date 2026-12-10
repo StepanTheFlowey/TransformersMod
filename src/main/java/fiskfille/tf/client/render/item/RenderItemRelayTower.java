@@ -1,11 +1,9 @@
 package fiskfille.tf.client.render.item;
 
+import fiskfille.tf.common.block.TFBlocks;
 import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
 import net.minecraft.item.ItemStack;
-
 import org.lwjgl.opengl.GL11;
-
-import fiskfille.tf.common.block.TFBlocks;
 
 public class RenderItemRelayTower extends RenderItemTileEntity {
 	public RenderItemRelayTower() {

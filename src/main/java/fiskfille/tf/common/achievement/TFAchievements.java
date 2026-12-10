@@ -1,10 +1,11 @@
 package fiskfille.tf.common.achievement;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Modifier;
-import java.util.List;
-import java.util.Map;
-
+import com.google.common.collect.Lists;
+import com.google.common.collect.Maps;
+import fiskfille.tf.asm.TFTranslator;
+import fiskfille.tf.common.block.TFBlocks;
+import fiskfille.tf.common.item.TFItems;
+import fiskfille.tf.common.item.TFSubItems;
 import net.minecraft.block.Block;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -12,13 +13,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.stats.Achievement;
 import net.minecraftforge.common.AchievementPage;
 
-import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
-
-import fiskfille.tf.asm.TFTranslator;
-import fiskfille.tf.common.block.TFBlocks;
-import fiskfille.tf.common.item.TFItems;
-import fiskfille.tf.common.item.TFSubItems;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import java.util.List;
+import java.util.Map;
 
 public final class TFAchievements {
 	public static final Achievement transformersMod = new TFAchievement("transformers_mod", 0, 0, null).initIndependentStat().registerStat();

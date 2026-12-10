@@ -1,13 +1,5 @@
 package fiskfille.tf.client.model.transformer;
 
-import static fiskfille.tf.common.data.TFPredicates.isBacking;
-import static fiskfille.tf.common.data.TFPredicates.isSneaking;
-
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.util.MathHelper;
-
-import org.lwjgl.opengl.GL11;
-
 import fiskfille.tf.TransformerManager;
 import fiskfille.tf.client.model.AnimationModifier;
 import fiskfille.tf.client.model.AnimationModifier.Type;
@@ -17,6 +9,12 @@ import fiskfille.tf.common.transformer.base.Transformer;
 import fiskfille.tf.helper.ModelOffset;
 import fiskfille.tf.helper.TFModelHelper;
 import fiskfille.tf.helper.TFRenderHelper;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.util.MathHelper;
+import org.lwjgl.opengl.GL11;
+
+import static fiskfille.tf.common.data.TFPredicates.isBacking;
+import static fiskfille.tf.common.data.TFPredicates.isSneaking;
 
 public class ModelSkystrike extends ModelTransformerBase {
 	public final ModelRendererTF waistbase;

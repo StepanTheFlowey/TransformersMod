@@ -1,7 +1,10 @@
 package fiskfille.tf.common.item;
 
-import java.util.List;
-
+import com.google.common.collect.Multimap;
+import fiskfille.tf.TransformersMod;
+import fiskfille.tf.common.transformer.TransformerPurge;
+import fiskfille.tf.helper.TFHelper;
+import fiskfille.tf.helper.TFVectorHelper;
 import net.minecraft.command.IEntitySelector;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -15,12 +18,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
-import com.google.common.collect.Multimap;
-
-import fiskfille.tf.TransformersMod;
-import fiskfille.tf.common.transformer.TransformerPurge;
-import fiskfille.tf.helper.TFHelper;
-import fiskfille.tf.helper.TFVectorHelper;
+import java.util.List;
 
 public class ItemPurgesKatana extends ItemSword {
 	public ItemPurgesKatana() {

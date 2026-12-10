@@ -1,13 +1,13 @@
 package fiskfille.tf.common.container;
 
+import fiskfille.tf.common.recipe.AssemblyTableCraftingManager;
+import fiskfille.tf.common.tileentity.TileEntityAssemblyTable;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.InventoryCraftResult;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
-import fiskfille.tf.common.recipe.AssemblyTableCraftingManager;
-import fiskfille.tf.common.tileentity.TileEntityAssemblyTable;
 
 public class ContainerAssemblyTable extends ContainerBasic {
 	public final InventoryAssembly craftMatrix = new InventoryAssembly(this, 5, 5);

@@ -1,10 +1,21 @@
 package fiskfille.tf.common.event;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.PlayerEvent.ItemCraftedEvent;
+import cpw.mods.fml.common.gameevent.PlayerEvent.ItemSmeltedEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
+import fiskfille.tf.TransformersMod;
+import fiskfille.tf.common.achievement.TFAchievements;
+import fiskfille.tf.common.data.*;
+import fiskfille.tf.common.item.ItemHandler;
+import fiskfille.tf.common.item.TFItems;
+import fiskfille.tf.common.item.TFSubItems;
+import fiskfille.tf.common.network.MessageBroadcastState;
+import fiskfille.tf.common.network.MessageSendFlying;
+import fiskfille.tf.common.network.base.TFNetworkManager;
+import fiskfille.tf.common.recipe.TFRecipes;
+import fiskfille.tf.common.transformer.base.Transformer;
+import fiskfille.tf.helper.TFHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -20,26 +31,11 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent.StartTracking;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.WorldEvent;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.PlayerEvent.ItemCraftedEvent;
-import cpw.mods.fml.common.gameevent.PlayerEvent.ItemSmeltedEvent;
-import cpw.mods.fml.common.gameevent.TickEvent;
-import fiskfille.tf.TransformersMod;
-import fiskfille.tf.common.achievement.TFAchievements;
-import fiskfille.tf.common.data.TFData;
-import fiskfille.tf.common.data.TFDataManager;
-import fiskfille.tf.common.data.TFEntityData;
-import fiskfille.tf.common.data.TFPlayerData;
-import fiskfille.tf.common.data.TFWorldData;
-import fiskfille.tf.common.item.ItemHandler;
-import fiskfille.tf.common.item.TFItems;
-import fiskfille.tf.common.item.TFSubItems;
-import fiskfille.tf.common.network.MessageBroadcastState;
-import fiskfille.tf.common.network.MessageSendFlying;
-import fiskfille.tf.common.network.base.TFNetworkManager;
-import fiskfille.tf.common.recipe.TFRecipes;
-import fiskfille.tf.common.transformer.base.Transformer;
-import fiskfille.tf.helper.TFHelper;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class CommonEventHandler {
 	private final List<EntityPlayer> playersNotSunc = new ArrayList<EntityPlayer>();

@@ -1,9 +1,9 @@
 package fiskfille.tf.common.recipe;
 
-import java.lang.reflect.Field;
-import java.util.LinkedList;
-import java.util.Map;
-
+import com.google.common.collect.Lists;
+import com.google.common.collect.Maps;
+import fiskfille.tf.TransformersMod;
+import fiskfille.tf.common.item.TFItems;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockColored;
 import net.minecraft.block.BlockStainedGlass;
@@ -15,11 +15,9 @@ import net.minecraft.item.ItemCloth;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 
-import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
-
-import fiskfille.tf.TransformersMod;
-import fiskfille.tf.common.item.TFItems;
+import java.lang.reflect.Field;
+import java.util.LinkedList;
+import java.util.Map;
 
 public class Dyes {
 	public static final int BLACK = 0;

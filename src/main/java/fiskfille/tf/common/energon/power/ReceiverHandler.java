@@ -1,10 +1,10 @@
 package fiskfille.tf.common.energon.power;
 
+import fiskfille.tf.common.item.ItemCSD.DimensionalCoords;
+import net.minecraft.tileentity.TileEntity;
+
 import java.util.HashSet;
 import java.util.Set;
-
-import net.minecraft.tileentity.TileEntity;
-import fiskfille.tf.common.item.ItemCSD.DimensionalCoords;
 
 /**
  * Handles all transmitters transmitting energy to this tile

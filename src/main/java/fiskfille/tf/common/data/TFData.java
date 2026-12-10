@@ -1,28 +1,8 @@
 package fiskfille.tf.common.data;
 
-import static fiskfille.tf.common.data.TFPredicates.and;
-import static fiskfille.tf.common.data.TFPredicates.hasStealthForce;
-import static fiskfille.tf.common.data.TFPredicates.isInVehicleMode;
-import static fiskfille.tf.common.data.TFPredicates.isTransformer;
-
-import java.lang.reflect.Field;
-import java.util.List;
-import java.util.Map;
-
-import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.nbt.NBTBase;
-import net.minecraft.nbt.NBTTagByte;
-import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.nbt.NBTTagDouble;
-import net.minecraft.nbt.NBTTagFloat;
-import net.minecraft.nbt.NBTTagInt;
-import net.minecraft.nbt.NBTTagString;
-import net.minecraftforge.common.MinecraftForge;
-
 import com.google.common.base.Predicate;
 import com.google.common.base.Predicates;
 import com.google.common.collect.Lists;
-
 import fiskfille.tf.TransformersAPI;
 import fiskfille.tf.common.achievement.TFAchievements;
 import fiskfille.tf.common.event.PlayerTransformEvent;
@@ -31,6 +11,15 @@ import fiskfille.tf.common.network.base.TFNetworkManager;
 import fiskfille.tf.common.transformer.base.Transformer;
 import fiskfille.tf.helper.TFFormatHelper;
 import fiskfille.tf.helper.TFHelper;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.nbt.*;
+import net.minecraftforge.common.MinecraftForge;
+
+import java.lang.reflect.Field;
+import java.util.List;
+import java.util.Map;
+
+import static fiskfille.tf.common.data.TFPredicates.*;
 
 public class TFData<T> {
 	public static final TFData<Integer> ALT_MODE = new TFData<Integer>(-1, isTransformer());

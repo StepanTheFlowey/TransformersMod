@@ -1,13 +1,12 @@
 package fiskfille.tf.client.gui;
 
-import java.awt.Rectangle;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.renderer.OpenGlHelper;
-
 import org.lwjgl.opengl.GL11;
+
+import java.awt.*;
 
 public class GuiButtonAlt extends GuiButton {
 	public GuiButtonAlt(final int id, final int x, final int y, final int width, final int height, final String s) {

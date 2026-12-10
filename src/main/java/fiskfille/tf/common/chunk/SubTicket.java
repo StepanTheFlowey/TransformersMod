@@ -1,14 +1,13 @@
 package fiskfille.tf.common.chunk;
 
-import java.util.List;
-
+import com.google.common.collect.Lists;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.ForgeChunkManager.Ticket;
 import net.minecraftforge.common.util.Constants.NBT;
 
-import com.google.common.collect.Lists;
+import java.util.List;
 
 public class SubTicket {
 	public Ticket owner;
