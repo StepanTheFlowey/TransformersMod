@@ -33,11 +33,11 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import net.minecraftforge.client.ForgeHooksClient;
 import net.minecraftforge.common.util.ForgeDirection;
+import org.joml.Vector3d;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 import org.lwjgl.opengl.GL14;
 
-import javax.vecmath.Vector3d;
 import java.util.List;
 
 @SideOnly(Side.CLIENT)
@@ -45,7 +45,6 @@ public class GuiConfigSides extends GuiContainerTF {
 	private static final ResourceLocation guiTextures = new ResourceLocation(TransformersMod.modid, "textures/gui/container/configure.png");
 	private final TileEntityMachine machine;
 	private final GuiScreen parent;
-	private GuiButton buttonDistribution;
 
 	private final RenderBlocks renderBlocks;
 	private final World world;
@@ -53,7 +52,6 @@ public class GuiConfigSides extends GuiContainerTF {
 	private final List<ChunkCoordinates> neighbors = Lists.newArrayList();
 	private final List<ChunkCoordinates> configurables = Lists.newArrayList();
 	private final Vector3d camera;
-	private final boolean renderNeighbours = true;
 
 	public GuiConfigSides(final InventoryPlayer inventoryPlayer, final GuiScreen gui, final TileEntityMachine tile) {
 		super(new ContainerEmpty(inventoryPlayer, 16));
@@ -73,7 +71,7 @@ public class GuiConfigSides extends GuiContainerTF {
 		final int x = (width - xSize) / 2;
 		final int y = (height - ySize) / 2;
 
-		buttonList.add(buttonDistribution = new GuiButtonDistribution(0, x + 111, y + 66, machine));
+		buttonList.add(new GuiButtonDistribution(0, x + 111, y + 66, machine));
 
 		for(final ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
 			final int index = dir.ordinal();
@@ -173,10 +171,8 @@ public class GuiConfigSides extends GuiContainerTF {
 			setGlStateForPass(pass, false);
 			doTileEntityRenderPass(configurables, pass);
 
-			if(renderNeighbours) {
-				setGlStateForPass(pass, true);
-				doTileEntityRenderPass(neighbors, pass);
-			}
+			setGlStateForPass(pass, true);
+			doTileEntityRenderPass(neighbors, pass);
 		}
 
 		mc.getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
@@ -186,10 +182,8 @@ public class GuiConfigSides extends GuiContainerTF {
 			setGlStateForPass(pass, false);
 			doWorldRenderPass(configurables, pass);
 
-			if(renderNeighbours) {
-				setGlStateForPass(pass, true);
-				doWorldRenderPass(neighbors, pass);
-			}
+			setGlStateForPass(pass, true);
+			doWorldRenderPass(neighbors, pass);
 		}
 
 		ForgeHooksClient.setRenderPass(-1);
