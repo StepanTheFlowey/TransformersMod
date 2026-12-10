@@ -17,11 +17,11 @@ public class RenderBlockGroundBridgeFrame implements ISimpleBlockRenderingHandle
 	public static final int renderId = RenderingRegistry.getNextAvailableRenderId();
 
 	@Override
-	public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId, RenderBlocks renderer) {
-		ForgeDirection dir = BlockGroundBridgeFrame.getFrameDirection(world, x, y, z);
+	public boolean renderWorldBlock(final IBlockAccess world, final int x, final int y, final int z, final Block block, final int modelId, final RenderBlocks renderer) {
+		final ForgeDirection dir = BlockGroundBridgeFrame.getFrameDirection(world, x, y, z);
 
 		if(dir != null) {
-			int metadata = world.getBlockMetadata(x, y, z);
+			final int metadata = world.getBlockMetadata(x, y, z);
 
 			if(dir == ForgeDirection.EAST) {
 				renderer.uvRotateTop = metadata == 0 ? 1 : 2;
@@ -31,14 +31,14 @@ public class RenderBlockGroundBridgeFrame implements ISimpleBlockRenderingHandle
 			}
 		}
 
-		boolean flag = renderer.renderStandardBlock(block, x, y, z);
+		final boolean flag = renderer.renderStandardBlock(block, x, y, z);
 		renderer.uvRotateTop = 0;
 
 		return flag;
 	}
 
 	@Override
-	public void renderInventoryBlock(Block block, int metadata, int modelID, RenderBlocks renderer) {
+	public void renderInventoryBlock(final Block block, final int metadata, final int modelID, final RenderBlocks renderer) {
 		GL11.glRotatef(90.0F, 0.0F, 1.0F, 0.0F);
 		GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
 
@@ -50,7 +50,7 @@ public class RenderBlockGroundBridgeFrame implements ISimpleBlockRenderingHandle
 	}
 
 	@Override
-	public boolean shouldRender3DInInventory(int modelId) {
+	public boolean shouldRender3DInInventory(final int modelId) {
 		return true;
 	}
 

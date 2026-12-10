@@ -29,7 +29,7 @@ public class ItemSkystrikesCrossbow extends Item {
 	}
 
 	@Override
-	public void onUpdate(ItemStack itemstack, World world, Entity entity, int i, boolean b) {
+	public void onUpdate(final ItemStack itemstack, final World world, final Entity entity, final int i, final boolean b) {
 		if(!itemstack.hasTagCompound()) {
 			itemstack.setTagCompound(new NBTTagCompound());
 			itemstack.getTagCompound().setBoolean("blueMode", false);
@@ -37,9 +37,9 @@ public class ItemSkystrikesCrossbow extends Item {
 	}
 
 	@Override
-	public void onPlayerStoppedUsing(ItemStack stack, World world, EntityPlayer player, int time) {
+	public void onPlayerStoppedUsing(final ItemStack stack, final World world, final EntityPlayer player, final int time) {
 		if(TFHelper.getTransformer(player) instanceof TransformerSkystrike && !world.isRemote && (player.inventory.hasItem(TFItems.energonCrystalShard) || player.capabilities.isCreativeMode)) {
-			boolean blue = isBlue(stack);
+			final boolean blue = isBlue(stack);
 			stack.getTagCompound().setBoolean("blueMode", !blue);
 
 			stack.damageItem(1, player);
@@ -50,21 +50,21 @@ public class ItemSkystrikesCrossbow extends Item {
 		}
 	}
 
-	private boolean isBlue(ItemStack stack) {
+	private boolean isBlue(final ItemStack stack) {
 		return stack.hasTagCompound() && stack.getTagCompound().getBoolean("blueMode");
 	}
 
 	@Override
-	public void onUsingTick(ItemStack stack, EntityPlayer player, int count) {
-		int duration = getMaxItemUseDuration(stack) - count;
+	public void onUsingTick(final ItemStack stack, final EntityPlayer player, final int count) {
+		final int duration = getMaxItemUseDuration(stack) - count;
 
 		if(stack.hasTagCompound() && (player.inventory.hasItem(TFItems.energonCrystalShard) || player.capabilities.isCreativeMode)) {
-			World world = player.worldObj;
+			final World world = player.worldObj;
 
 			if(!world.isRemote) {
 				if(duration > 1 && duration < 80) {
-					boolean blue = isBlue(stack);
-					EntityLaserBeam entity = new EntityLaserBeam(world, player, blue);
+					final boolean blue = isBlue(stack);
+					final EntityLaserBeam entity = new EntityLaserBeam(world, player, blue);
 					world.spawnEntityInWorld(entity);
 				}
 			}
@@ -72,22 +72,22 @@ public class ItemSkystrikesCrossbow extends Item {
 	}
 
 	@Override
-	public ItemStack onEaten(ItemStack stack, World world, EntityPlayer player) {
+	public ItemStack onEaten(final ItemStack stack, final World world, final EntityPlayer player) {
 		return stack;
 	}
 
 	@Override
-	public int getMaxItemUseDuration(ItemStack stack) {
+	public int getMaxItemUseDuration(final ItemStack stack) {
 		return 72000;
 	}
 
 	@Override
-	public EnumAction getItemUseAction(ItemStack stack) {
+	public EnumAction getItemUseAction(final ItemStack stack) {
 		return EnumAction.bow;
 	}
 
 	@Override
-	public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
+	public ItemStack onItemRightClick(final ItemStack stack, final World world, final EntityPlayer player) {
 		if(TFHelper.getTransformer(player) instanceof TransformerSkystrike && (player.inventory.hasItem(TFItems.energonCrystalShard) || player.capabilities.isCreativeMode)) {
 			player.setItemInUse(stack, getMaxItemUseDuration(stack));
 		}
@@ -95,14 +95,14 @@ public class ItemSkystrikesCrossbow extends Item {
 		return stack;
 	}
 
-	public List<Entity> getEntitiesNear(World world, double x, double y, double z, float par4) {
-		List<Entity> list = world.selectEntitiesWithinAABB(EntityLivingBase.class, AxisAlignedBB.getBoundingBox(x - par4, y - par4, z - par4, x + par4, y + par4, z + par4), IEntitySelector.selectAnything);
+	public List<Entity> getEntitiesNear(final World world, final double x, final double y, final double z, final float par4) {
+		final List<Entity> list = world.selectEntitiesWithinAABB(EntityLivingBase.class, AxisAlignedBB.getBoundingBox(x - par4, y - par4, z - par4, x + par4, y + par4, z + par4), IEntitySelector.selectAnything);
 		return list;
 	}
 
 	@Override
 	public Multimap getItemAttributeModifiers() {
-		Multimap multimap = super.getItemAttributeModifiers();
+		final Multimap multimap = super.getItemAttributeModifiers();
 		multimap.removeAll(SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName());
 		multimap.put(SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(), new AttributeModifier(field_111210_e, "Weapon modifier", 4.0D, 0));
 		return multimap;

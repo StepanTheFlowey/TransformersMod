@@ -28,7 +28,7 @@ public class ItemFlamethrower extends Item {
 	}
 
 	@Override
-	public void onPlayerStoppedUsing(ItemStack stack, World world, EntityPlayer player, int time) {
+	public void onPlayerStoppedUsing(final ItemStack stack, final World world, final EntityPlayer player, final int time) {
 		if(TFHelper.getTransformer(player) instanceof TransformerCloudtrap && !world.isRemote && (player.inventory.hasItem(TFItems.energonCrystalShard) || player.capabilities.isCreativeMode)) {
 			stack.damageItem(1, player);
 
@@ -39,42 +39,42 @@ public class ItemFlamethrower extends Item {
 	}
 
 	@Override
-	public void onUsingTick(ItemStack stack, EntityPlayer player, int count) {
-		int duration = getMaxItemUseDuration(stack) - count;
+	public void onUsingTick(final ItemStack stack, final EntityPlayer player, final int count) {
+		final int duration = getMaxItemUseDuration(stack) - count;
 
 		if(duration < 40) {
 			if(player.inventory.hasItem(TFItems.energonCrystalShard) || player.capabilities.isCreativeMode) {
-				World world = player.worldObj;
-				Random rand = new Random();
+				final World world = player.worldObj;
+				final Random rand = new Random();
 
 				if(duration % 4 == 0) {
-					Vec3 backCoords = TFVectorHelper.getFrontCoords(player, -0.075F, true);
+					final Vec3 backCoords = TFVectorHelper.getFrontCoords(player, -0.075F, true);
 					player.motionX = backCoords.xCoord - player.posX;
 					player.motionZ = backCoords.zCoord - player.posZ;
 
 					world.playAuxSFX(1009, (int) player.posX, (int) player.posY, (int) player.posZ, 0);
 				}
 
-				Vec3 sideCoords = TFVectorHelper.getBackSideCoords(player, 0.3F, false, 0.6F, true);
-				Vec3 backCoords = TFVectorHelper.getFrontCoords(player, 0.5F, true);
-				float divider = 3;
+				final Vec3 sideCoords = TFVectorHelper.getBackSideCoords(player, 0.3F, false, 0.6F, true);
+				final Vec3 backCoords = TFVectorHelper.getFrontCoords(player, 0.5F, true);
+				final float divider = 3;
 
 				if(world.isRemote) {
 					for(int i = 0; i < 50; ++i) {
-						float motionX = (float) (backCoords.xCoord - player.posX) + (rand.nextFloat() - 0.5F) / divider;
-						float motionY = (float) (backCoords.yCoord - player.boundingBox.minY) + (rand.nextFloat() - 0.5F) / divider;
-						float motionZ = (float) (backCoords.zCoord - player.posZ) + (rand.nextFloat() - 0.5F) / divider;
+						final float motionX = (float) (backCoords.xCoord - player.posX) + (rand.nextFloat() - 0.5F) / divider;
+						final float motionY = (float) (backCoords.yCoord - player.boundingBox.minY) + (rand.nextFloat() - 0.5F) / divider;
+						final float motionZ = (float) (backCoords.zCoord - player.posZ) + (rand.nextFloat() - 0.5F) / divider;
 
 						TFParticles.spawnParticle(TFParticleType.FLAMETHROWER_FLAME, sideCoords.xCoord, sideCoords.yCoord + player.yOffset, sideCoords.zCoord, motionX, motionY, motionZ);
 					}
 				}
 				else {
 					for(int i = 0; i < 5; ++i) {
-						float motionX = (float) (backCoords.xCoord - player.posX) + (rand.nextFloat() - 0.5F) / divider;
-						float motionY = (float) (backCoords.yCoord - player.boundingBox.minY) + (rand.nextFloat() - 0.5F) / divider;
-						float motionZ = (float) (backCoords.zCoord - player.posZ) + (rand.nextFloat() - 0.5F) / divider;
+						final float motionX = (float) (backCoords.xCoord - player.posX) + (rand.nextFloat() - 0.5F) / divider;
+						final float motionY = (float) (backCoords.yCoord - player.boundingBox.minY) + (rand.nextFloat() - 0.5F) / divider;
+						final float motionZ = (float) (backCoords.zCoord - player.posZ) + (rand.nextFloat() - 0.5F) / divider;
 
-						EntityFlamethrowerFire entity = new EntityFlamethrowerFire(world, player);
+						final EntityFlamethrowerFire entity = new EntityFlamethrowerFire(world, player);
 						entity.motionX = motionX;
 						entity.motionY = motionY;
 						entity.motionZ = motionZ;
@@ -87,22 +87,22 @@ public class ItemFlamethrower extends Item {
 	}
 
 	@Override
-	public ItemStack onEaten(ItemStack stack, World world, EntityPlayer player) {
+	public ItemStack onEaten(final ItemStack stack, final World world, final EntityPlayer player) {
 		return stack;
 	}
 
 	@Override
-	public int getMaxItemUseDuration(ItemStack stack) {
+	public int getMaxItemUseDuration(final ItemStack stack) {
 		return 72000;
 	}
 
 	@Override
-	public EnumAction getItemUseAction(ItemStack stack) {
+	public EnumAction getItemUseAction(final ItemStack stack) {
 		return EnumAction.none;
 	}
 
 	@Override
-	public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
+	public ItemStack onItemRightClick(final ItemStack stack, final World world, final EntityPlayer player) {
 		if(TFHelper.getTransformer(player) instanceof TransformerCloudtrap && (player.inventory.hasItem(TFItems.energonCrystalShard) || player.capabilities.isCreativeMode)) {
 			player.setItemInUse(stack, getMaxItemUseDuration(stack));
 		}
@@ -110,7 +110,7 @@ public class ItemFlamethrower extends Item {
 		return stack;
 	}
 
-	public List<Entity> getEntitiesNear(World world, double x, double y, double z, float range) {
+	public List<Entity> getEntitiesNear(final World world, final double x, final double y, final double z, final float range) {
 		return world.selectEntitiesWithinAABB(EntityLivingBase.class, AxisAlignedBB.getBoundingBox(x - range, y - range, z - range, x + range, y + range, z + range), IEntitySelector.selectAnything);
 	}
 }

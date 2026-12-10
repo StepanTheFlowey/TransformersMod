@@ -20,7 +20,7 @@ public final class TFModelHelper {
 	/**
 	 * @return the model offsets for the specified entity.
 	 */
-	public static ModelOffset getOffsets(Entity entity) {
+	public static ModelOffset getOffsets(final Entity entity) {
 		return offsets.computeIfAbsent(entity, k -> new ModelOffset(false));
 	}
 
@@ -28,7 +28,7 @@ public final class TFModelHelper {
 	 * Hooks into {@link ModelBiped#render}<br>
 	 * Called after {@link ModelBiped#setRotationAngles}, but before rendering
 	 */
-	public static void renderBipedPre(ModelBiped model, Entity entity) {
+	public static void renderBipedPre(final ModelBiped model, final Entity entity) {
 		ModelOffset offset = TFModelHelper.getOffsets(entity);
 
 		if(!offset.isInitialized()) {

@@ -10,18 +10,18 @@ import net.minecraft.client.renderer.OpenGlHelper;
 import org.lwjgl.opengl.GL11;
 
 public class GuiButtonAlt extends GuiButton {
-	public GuiButtonAlt(int id, int x, int y, int width, int height, String s) {
+	public GuiButtonAlt(final int id, final int x, final int y, final int width, final int height, final String s) {
 		super(id, x, y, width, height, s);
 	}
 
 	@Override
-	public void drawButton(Minecraft mc, int mouseX, int mouseY) {
+	public void drawButton(final Minecraft mc, final int mouseX, final int mouseY) {
 		if(visible) {
-			FontRenderer fontrenderer = mc.fontRenderer;
+			final FontRenderer fontrenderer = mc.fontRenderer;
 			mc.getTextureManager().bindTexture(buttonTextures);
 			GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 			field_146123_n = new Rectangle(xPosition, yPosition, width, height).contains(mouseX, mouseY);
-			int k = getHoverState(field_146123_n);
+			final int k = getHoverState(field_146123_n);
 			GL11.glEnable(GL11.GL_BLEND);
 			OpenGlHelper.glBlendFunc(770, 771, 1, 0);
 			GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);

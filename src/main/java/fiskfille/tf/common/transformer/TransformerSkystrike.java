@@ -35,23 +35,23 @@ public class TransformerSkystrike extends TransformerJet {
 	}
 
 	@Override
-	public float getHeightOffset(EntityPlayer player, int altMode) {
+	public float getHeightOffset(final EntityPlayer player, final int altMode) {
 		return -0.1F;
 	}
 
 	@Override
-	public float getVehicleHeightOffset(EntityPlayer player, int altMode) {
+	public float getVehicleHeightOffset(final EntityPlayer player, final int altMode) {
 		return -1.25F;
 	}
 
 	@Override
-	public boolean onJump(EntityPlayer player) {
+	public boolean onJump(final EntityPlayer player) {
 		player.motionY += 0.205D;
 		return true;
 	}
 
 	@Override
-	public void tick(EntityPlayer player, float timer) {
+	public void tick(final EntityPlayer player, final float timer) {
 		player.addStat(TFAchievements.skystrike, 1);
 	}
 }

@@ -15,19 +15,19 @@ public abstract class BlockTF extends Block {
 	protected final Class<? extends ItemBlock> itemClass;
 	protected final String name;
 
-	protected BlockTF(String name, Class<? extends TileEntity> tileClass) {
+	protected BlockTF(final String name, final Class<? extends TileEntity> tileClass) {
 		this(name, tileClass, ItemBlock.class);
 	}
 
-	protected BlockTF(String name, Class<? extends TileEntity> tileClass, Class<? extends ItemBlock> itemClass) {
+	protected BlockTF(final String name, final Class<? extends TileEntity> tileClass, final Class<? extends ItemBlock> itemClass) {
 		this(new Material(MapColor.ironColor), name, tileClass, itemClass);
 	}
 
-	protected BlockTF(Material material, String name, Class<? extends TileEntity> tileClass) {
+	protected BlockTF(final Material material, final String name, final Class<? extends TileEntity> tileClass) {
 		this(material, name, tileClass, ItemBlock.class);
 	}
 
-	protected BlockTF(Material material, String name, Class<? extends TileEntity> tileClass, Class<? extends ItemBlock> itemClass) {
+	protected BlockTF(final Material material, final String name, final Class<? extends TileEntity> tileClass, final Class<? extends ItemBlock> itemClass) {
 		super(material);
 		this.name = name;
 		this.tileClass = tileClass;
@@ -37,7 +37,7 @@ public abstract class BlockTF extends Block {
 	}
 
 	protected void init() {
-		String unlocalizedName = name.toLowerCase().replaceAll(" ", "_").replaceAll("'", "");
+		final String unlocalizedName = name.toLowerCase().replaceAll(" ", "_").replaceAll("'", "");
 
 		if(tileClass != null) {
 			GameRegistry.registerTileEntity(tileClass, name);
@@ -52,24 +52,24 @@ public abstract class BlockTF extends Block {
 		setCreativeTab(TransformersMod.tabTransformers);
 	}
 
-	public BlockTF setHarvestLvl(String tool, int level) {
+	public BlockTF setHarvestLvl(final String tool, final int level) {
 		setHarvestLevel(tool, level);
 
 		return this;
 	}
 
 	@Override
-	public boolean hasTileEntity(int metadata) {
+	public boolean hasTileEntity(final int metadata) {
 		return tileClass != null;
 	}
 
 	@Override
-	public TileEntity createTileEntity(World world, int metadata) {
+	public TileEntity createTileEntity(final World world, final int metadata) {
 		if(tileClass != null) {
 			try {
 				return tileClass.newInstance();
 			}
-			catch(Exception e) {
+			catch(final Exception e) {
 				TFLog.error("Could not create tile entity for block '%s' from class %s", name, tileClass);
 			}
 		}

@@ -89,7 +89,7 @@ public class ModelVurpsSniper extends ModelBase {
 	}
 
 	@Override
-	public void render(Entity entity, float f, float f1, float f2, float f3, float f4, float f5) {
+	public void render(final Entity entity, final float f, final float f1, final float f2, final float f3, final float f4, final float f5) {
 		backPiece2.render(f5);
 		bodypart2.render(f5);
 		monitorA.render(f5);
@@ -110,7 +110,7 @@ public class ModelVurpsSniper extends ModelBase {
 	}
 
 	public void render() {
-		float f5 = 0.0625F;
+		final float f5 = 0.0625F;
 
 		backPiece2.render(f5);
 		bodypart2.render(f5);
@@ -134,7 +134,7 @@ public class ModelVurpsSniper extends ModelBase {
 	/**
 	 * This is a helper function from Tabula to set the rotation of model parts
 	 */
-	public void setRotateAngle(ModelRenderer modelRenderer, float x, float y, float z) {
+	public void setRotateAngle(final ModelRenderer modelRenderer, final float x, final float y, final float z) {
 		modelRenderer.rotateAngleX = x;
 		modelRenderer.rotateAngleY = y;
 		modelRenderer.rotateAngleZ = z;

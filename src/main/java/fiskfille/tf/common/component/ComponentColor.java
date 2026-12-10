@@ -9,21 +9,21 @@ import fiskfille.tf.helper.TFHelper;
 
 public class ComponentColor extends Component {
 	@Override
-	public boolean canLoad(TileEntityDisplayStation tile, int slot) {
-		ItemStack head = tile.getStackInSlot(0);
-		ItemStack chest = tile.getStackInSlot(1);
-		ItemStack legs = tile.getStackInSlot(2);
-		ItemStack feet = tile.getStackInSlot(3);
-		Transformer helmetTransformer = TFHelper.getTransformerFromArmor(head);
-		Transformer chestTransformer = TFHelper.getTransformerFromArmor(chest);
-		Transformer legsTransformer = TFHelper.getTransformerFromArmor(legs);
-		Transformer feetTransformer = TFHelper.getTransformerFromArmor(feet);
+	public boolean canLoad(final TileEntityDisplayStation tile, final int slot) {
+		final ItemStack head = tile.getStackInSlot(0);
+		final ItemStack chest = tile.getStackInSlot(1);
+		final ItemStack legs = tile.getStackInSlot(2);
+		final ItemStack feet = tile.getStackInSlot(3);
+		final Transformer helmetTransformer = TFHelper.getTransformerFromArmor(head);
+		final Transformer chestTransformer = TFHelper.getTransformerFromArmor(chest);
+		final Transformer legsTransformer = TFHelper.getTransformerFromArmor(legs);
+		final Transformer feetTransformer = TFHelper.getTransformerFromArmor(feet);
 
 		return helmetTransformer != null && helmetTransformer == chestTransformer && chestTransformer == legsTransformer && legsTransformer == feetTransformer && super.canLoad(tile, slot);
 	}
 
 	@Override
-	public void load(TileEntityDisplayStation tile, int slot, EntityPlayer player) {
+	public void load(final TileEntityDisplayStation tile, final int slot, final EntityPlayer player) {
 		TFGui.DISPLAY_STATION_COLOR.open(player, tile);
 	}
 }

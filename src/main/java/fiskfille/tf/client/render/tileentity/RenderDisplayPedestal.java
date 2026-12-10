@@ -12,15 +12,15 @@ import fiskfille.tf.client.displayable.Displayable;
 import fiskfille.tf.common.tileentity.TileEntityDisplayPedestal;
 
 public class RenderDisplayPedestal extends TileEntitySpecialRenderer {
-	public void renderModelAt(TileEntityDisplayPedestal displayPillar, double x, double y, double z, float partialTicks) {
-		ItemStack displayItem = displayPillar.getDisplayItem();
+	public void renderModelAt(final TileEntityDisplayPedestal displayPillar, final double x, final double y, final double z, final float partialTicks) {
+		final ItemStack displayItem = displayPillar.getDisplayItem();
 
 		GL11.glPushMatrix();
 		GL11.glTranslatef((float) x + 0.5F, (float) y + 1.5F, (float) z + 0.5F);
 		GL11.glScalef(1.0F, -1F, -1F);
 
 		if(displayItem != null) {
-			Displayable displayable = TransformersAPI.getDisplayableFor(displayItem.getItem());
+			final Displayable displayable = TransformersAPI.getDisplayableFor(displayItem.getItem());
 
 			if(displayable != null) {
 				GL11.glPushMatrix();
@@ -36,7 +36,7 @@ public class RenderDisplayPedestal extends TileEntitySpecialRenderer {
 	}
 
 	@Override
-	public void renderTileEntityAt(TileEntity tileentity, double x, double y, double z, float partialTicks) {
+	public void renderTileEntityAt(final TileEntity tileentity, final double x, final double y, final double z, final float partialTicks) {
 		renderModelAt((TileEntityDisplayPedestal) tileentity, x, y, z, partialTicks);
 	}
 }

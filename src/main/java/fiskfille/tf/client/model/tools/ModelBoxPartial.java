@@ -26,7 +26,7 @@ public class ModelBoxPartial extends ModelBox {
 
 	public final ModelRendererPartial model;
 
-	public ModelBoxPartial(ModelRendererPartial modelRenderer, int texX, int texY, float x, float y, float z, int w, int h, int d, float mcScale) {
+	public ModelBoxPartial(final ModelRendererPartial modelRenderer, final int texX, final int texY, final float x, final float y, final float z, final int w, final int h, final int d, final float mcScale) {
 		super(modelRenderer, texX, texY, x, y, z, w, h, d, mcScale);
 		model = modelRenderer;
 		textureX = texX;
@@ -70,7 +70,7 @@ public class ModelBoxPartial extends ModelBox {
 		z2 += scale;
 
 		if(model.mirror) {
-			float prevX2 = x2;
+			final float prevX2 = x2;
 			x2 = x1;
 			x1 = prevX2;
 		}
@@ -102,7 +102,7 @@ public class ModelBoxPartial extends ModelBox {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void render(Tessellator tessellator, float f) {
+	public void render(final Tessellator tessellator, final float f) {
 		for(final TexturedQuadPartial texturedQuadPartial : quadList) {
 			texturedQuadPartial.draw(tessellator, f);
 		}

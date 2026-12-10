@@ -15,7 +15,7 @@ public enum GroundBridgeError {
 		private final GroundBridgeError error;
 		private final Integer[] arguments;
 
-		public ErrorContainer(GroundBridgeError error, Integer... arguments) {
+		public ErrorContainer(final GroundBridgeError error, final Integer... arguments) {
 			this.error = error;
 			this.arguments = arguments;
 		}
@@ -32,7 +32,7 @@ public enum GroundBridgeError {
 			return StatCollector.translateToLocalFormatted("ground_bridge.error." + error.name().toLowerCase(), (Object[]) arguments);
 		}
 
-		public void toBytes(ByteBuf buf) {
+		public void toBytes(final ByteBuf buf) {
 			buf.writeByte(error.ordinal() & 0xFF);
 			buf.writeByte(arguments.length & 0xFF);
 
@@ -41,12 +41,12 @@ public enum GroundBridgeError {
 			}
 		}
 
-		public static ErrorContainer fromBytes(ByteBuf buf) {
+		public static ErrorContainer fromBytes(final ByteBuf buf) {
 			try {
-				GroundBridgeError error = GroundBridgeError.values()[buf.readByte()];
-				List<Integer> list = Lists.newArrayList();
+				final GroundBridgeError error = GroundBridgeError.values()[buf.readByte()];
+				final List<Integer> list = Lists.newArrayList();
 
-				int length = buf.readByte() & 0xFF;
+				final int length = buf.readByte() & 0xFF;
 
 				for(int i = 0; i < length; ++i) {
 					list.add(buf.readInt());
@@ -54,7 +54,7 @@ public enum GroundBridgeError {
 
 				return new ErrorContainer(error, list.toArray(new Integer[list.size()]));
 			}
-			catch(Exception e) {
+			catch(final Exception e) {
 				e.printStackTrace();
 			}
 
@@ -67,10 +67,10 @@ public enum GroundBridgeError {
 		}
 
 		@Override
-		public boolean equals(Object obj) {
+		public boolean equals(final Object obj) {
 			if(obj instanceof ErrorContainer) {
-				ErrorContainer container = (ErrorContainer) obj;
-				boolean flag = container.arguments.length == arguments.length;
+				final ErrorContainer container = (ErrorContainer) obj;
+				final boolean flag = container.arguments.length == arguments.length;
 
 				if(flag) {
 					for(int i = 0; i < arguments.length; ++i) {

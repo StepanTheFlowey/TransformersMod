@@ -42,12 +42,12 @@ public final class TFAchievements {
 		if(!init) {
 			init = true;
 
-			for(Field field : TFAchievements.class.getFields()) {
+			for(final Field field : TFAchievements.class.getFields()) {
 				if(field.getType().getName().equals(Achievement.class.getName())) {
 					try {
 						achievements.add((Achievement) field.get(null));
 					}
-					catch(Exception e) {
+					catch(final Exception e) {
 						e.printStackTrace();
 					}
 				}
@@ -68,16 +68,16 @@ public final class TFAchievements {
 		setItem(sharpshooter, TFItems.vurpsSniper);
 
 		try {
-			Field itemField = Achievement.class.getField(TFTranslator.getMappedName("field_75990_d", "theItemStack"));
-			Field modifiersField = Field.class.getDeclaredField("modifiers");
+			final Field itemField = Achievement.class.getField(TFTranslator.getMappedName("field_75990_d", "theItemStack"));
+			final Field modifiersField = Field.class.getDeclaredField("modifiers");
 			modifiersField.setAccessible(true);
 			modifiersField.setInt(itemField, itemField.getModifiers() & ~Modifier.FINAL);
 
-			for(Achievement achievement : achievements) {
+			for(final Achievement achievement : achievements) {
 				itemField.set(achievement, displayItems.get(achievement));
 			}
 		}
-		catch(Exception e) {
+		catch(final Exception e) {
 			e.printStackTrace();
 		}
 
@@ -86,19 +86,19 @@ public final class TFAchievements {
 		}
 	}
 
-	private static void setItem(Achievement achievement, ItemStack itemstack) {
+	private static void setItem(final Achievement achievement, final ItemStack itemstack) {
 		displayItems.put(achievement, itemstack);
 	}
 
-	private static void setItem(Achievement achievement, ItemStack[] aitemstack) {
+	private static void setItem(final Achievement achievement, final ItemStack[] aitemstack) {
 		setItem(achievement, aitemstack[1]);
 	}
 
-	private static void setItem(Achievement achievement, Item item) {
+	private static void setItem(final Achievement achievement, final Item item) {
 		setItem(achievement, new ItemStack(item));
 	}
 
-	private static void setItem(Achievement achievement, Block block) {
+	private static void setItem(final Achievement achievement, final Block block) {
 		setItem(achievement, new ItemStack(block));
 	}
 }

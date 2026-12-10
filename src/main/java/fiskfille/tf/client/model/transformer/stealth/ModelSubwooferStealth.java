@@ -310,19 +310,19 @@ public class ModelSubwooferStealth extends ModelSubwooferVehicle {
 	}
 
 	@Override
-	public void render(EntityPlayer player, ItemStack itemstack) {
+	public void render(final EntityPlayer player, final ItemStack itemstack) {
 		TFRenderHelper.setupRenderLayers(player, itemstack, vehicleBase);
 	}
 
 	@Override
-	public void setRotationAngles(float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, float scale, Entity entity) {
+	public void setRotationAngles(final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final float scale, final Entity entity) {
 		super.setRotationAngles(limbSwing, limbSwingAmount, ticks, rotationYaw, rotationPitch, scale, entity);
 		setToInitPose();
 
 		if(entity instanceof EntityPlayer) {
-			EntityPlayer player = (EntityPlayer) entity;
-			float f = TFHelper.getStealthModeTimer(player);
-			float f1 = 1 - f;
+			final EntityPlayer player = (EntityPlayer) entity;
+			final float f = TFHelper.getStealthModeTimer(player);
+			final float f1 = 1 - f;
 
 			vehicleAntenna1.rotateAngleX = -f;
 			vehicleAntenna2.rotateAngleX = -f;
@@ -342,14 +342,14 @@ public class ModelSubwooferStealth extends ModelSubwooferVehicle {
 			vehicleCannonL1.rotationPointY = -0.5F + 8 * f1 / 5;
 			vehicleCannonL2.rotationPointY = -0.5F + 8 * f1 / 5;
 
-			float wheelSpinSpeed = (TFData.FORWARD_VELOCITY.get(player) < 0 ? -limbSwing : limbSwing) * 0.8F;
+			final float wheelSpinSpeed = (TFData.FORWARD_VELOCITY.get(player) < 0 ? -limbSwing : limbSwing) * 0.8F;
 
-			for(ModelRenderer modelRenderer : new ModelRenderer[]{vehicleFrontWheel1, vehicleFrontWheel2, vehicleRearWheel1, vehicleRearWheel2}) {
+			for(final ModelRenderer modelRenderer : new ModelRenderer[]{vehicleFrontWheel1, vehicleFrontWheel2, vehicleRearWheel1, vehicleRearWheel2}) {
 				modelRenderer.rotateAngleX = wheelSpinSpeed;
 			}
 
-			double vel = TFData.HORIZONTAL_VELOCITY.get(player);
-			float rot = (float) (-(vel > 0 ? vel <= 8 ? vel : 8 : vel >= -8 ? vel : -8) / 10);
+			final double vel = TFData.HORIZONTAL_VELOCITY.get(player);
+			final float rot = (float) (-(vel > 0 ? vel <= 8 ? vel : 8 : vel >= -8 ? vel : -8) / 10);
 			vehicleRearWheel1.rotateAngleZ = rot;
 			vehicleRearWheel2.rotateAngleZ = rot;
 			vehicleFrontWheel1.rotateAngleY = -rot;

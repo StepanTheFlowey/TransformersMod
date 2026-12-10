@@ -54,7 +54,7 @@ public final class TFBlockRegistry {
 		registerItemBlockAsTileEntity(block, name, clazz, ItemBlock.class);
 	}
 
-	public static void registerMachine(Block block, String name, Class<? extends TileEntityTF> clazz) {
+	public static void registerMachine(final Block block, final String name, final Class<? extends TileEntityTF> clazz) {
 		registerItemBlockAsTileEntity(block, name, clazz, ItemMachine.class);
 	}
 

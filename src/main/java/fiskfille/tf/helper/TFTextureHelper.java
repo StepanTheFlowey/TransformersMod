@@ -23,20 +23,20 @@ public final class TFTextureHelper {
 
 	public static IIcon[] ioIcons;
 
-	public static void onTextureStitch(TextureMap map) {
+	public static void onTextureStitch(final TextureMap map) {
 		energonFlowingIcon = map.registerIcon(TransformersMod.modid + ":energon_flow");
 		energonStillIcon = map.registerIcon(TransformersMod.modid + ":energon_still");
 
 		ioIcons = new IIcon[EnumIO.values().length];
 
-		for(EnumIO io : EnumIO.values()) {
+		for(final EnumIO io : EnumIO.values()) {
 			if(io.ordinal() > 0) {
 				ioIcons[io.ordinal()] = map.registerIcon(TransformersMod.modid + ":io_" + io.name().toLowerCase(Locale.ENGLISH));
 			}
 		}
 	}
 
-	public static ResourceLocation getSkin(String username) {
+	public static ResourceLocation getSkin(final String username) {
 		ResourceLocation resourcelocation = AbstractClientPlayer.locationStevePng;
 
 		if(username != null && username.length() > 0) {
@@ -47,8 +47,8 @@ public final class TFTextureHelper {
 		return resourcelocation;
 	}
 
-	public static boolean isBoundTexture(ResourceLocation resourceLocation) {
-		ITextureObject texture = mc.getTextureManager().getTexture(resourceLocation);
+	public static boolean isBoundTexture(final ResourceLocation resourceLocation) {
+		final ITextureObject texture = mc.getTextureManager().getTexture(resourceLocation);
 
 		return texture != null && texture.getGlTextureId() == GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
 	}

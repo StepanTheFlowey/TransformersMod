@@ -13,8 +13,8 @@ public class RenderItemControlPanel extends RenderItemTileEntity {
 	}
 
 	@Override
-	public void renderItem(ItemRenderType type, ItemStack item, Object... data) {
-		float scale = 0.65F;
+	public void renderItem(final ItemRenderType type, final ItemStack item, final Object... data) {
+		final float scale = 0.65F;
 		GL11.glScalef(scale, scale, scale);
 
 		if(type == ItemRenderType.ENTITY || type == ItemRenderType.INVENTORY) {

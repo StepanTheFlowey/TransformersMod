@@ -24,35 +24,35 @@ public class MessageVehicleShoot implements IMessage {
 
 	}
 
-	public MessageVehicleShoot(EntityPlayer player) {
+	public MessageVehicleShoot(final EntityPlayer player) {
 		id = player.getEntityId();
 	}
 
 	@Override
-	public void fromBytes(ByteBuf buf) {
+	public void fromBytes(final ByteBuf buf) {
 		id = buf.readInt();
 	}
 
 	@Override
-	public void toBytes(ByteBuf buf) {
+	public void toBytes(final ByteBuf buf) {
 		buf.writeInt(id);
 	}
 
 	public static class Handler implements IMessageHandler<MessageVehicleShoot, IMessage> {
 		@Override
-		public IMessage onMessage(MessageVehicleShoot message, MessageContext ctx) {
+		public IMessage onMessage(final MessageVehicleShoot message, final MessageContext ctx) {
 			if(ctx.side.isClient()) {
-				EntityPlayer player = TransformersMod.proxy.getPlayer();
-				Entity fromEntity = player.worldObj.getEntityByID(message.id);
+				final EntityPlayer player = TransformersMod.proxy.getPlayer();
+				final Entity fromEntity = player.worldObj.getEntityByID(message.id);
 
 				if(fromEntity instanceof EntityPlayer) {
-					EntityPlayer from = (EntityPlayer) fromEntity;
+					final EntityPlayer from = (EntityPlayer) fromEntity;
 
-					Transformer transformer = TFHelper.getTransformer(from);
+					final Transformer transformer = TFHelper.getTransformer(from);
 
 					if(transformer != null) {
-						int altMode = TFData.ALT_MODE.get(player);
-						String shootSound = transformer.getShootSound(altMode);
+						final int altMode = TFData.ALT_MODE.get(player);
+						final String shootSound = transformer.getShootSound(altMode);
 
 						if(shootSound != null) {
 							from.worldObj.playSound(from.posX, from.posY - from.yOffset, from.posZ, shootSound, transformer.getShootVolume(altMode), 1, false);
@@ -63,8 +63,8 @@ public class MessageVehicleShoot implements IMessage {
 			else {
 				EntityPlayer from = null;
 
-				for(World world : MinecraftServer.getServer().worldServers) {
-					Entity entity = world.getEntityByID(message.id);
+				for(final World world : MinecraftServer.getServer().worldServers) {
+					final Entity entity = world.getEntityByID(message.id);
 					if(entity instanceof EntityPlayer) {
 						from = (EntityPlayer) entity;
 						break;
@@ -72,24 +72,24 @@ public class MessageVehicleShoot implements IMessage {
 				}
 
 				if(from != null) {
-					Transformer transformer = TFHelper.getTransformer(from);
+					final Transformer transformer = TFHelper.getTransformer(from);
 
 					if(transformer != null) {
-						int altMode = TFData.ALT_MODE.get(from);
+						final int altMode = TFData.ALT_MODE.get(from);
 
 						if(transformer.canShoot(from, altMode) && TFHelper.isFullyTransformed(from)) {
-							Item shootItem = transformer.getShootItem(altMode);
-							boolean isCreative = from.capabilities.isCreativeMode;
-							boolean hasAmmo = isCreative || from.inventory.hasItem(shootItem);
+							final Item shootItem = transformer.getShootItem(altMode);
+							final boolean isCreative = from.capabilities.isCreativeMode;
+							final boolean hasAmmo = isCreative || from.inventory.hasItem(shootItem);
 
 							if(hasAmmo) {
-								World world = from.worldObj;
+								final World world = from.worldObj;
 
 								if(transformer.getShootSound(altMode) != null) {
 									TFNetworkManager.networkWrapper.sendToAllAround(new MessageVehicleShoot(from), new TargetPoint(from.dimension, from.posX, from.posY, from.posZ, 32));
 								}
 
-								Entity entity = transformer.getShootEntity(from, altMode);
+								final Entity entity = transformer.getShootEntity(from, altMode);
 								world.spawnEntityInWorld(entity);
 
 								if(!isCreative) {

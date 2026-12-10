@@ -25,7 +25,7 @@ public class TileDataControlPanel extends TileDataEnergyContainer {
 		super(64000);
 	}
 
-	public TileDataControlPanel(TileDataControlPanel data) {
+	public TileDataControlPanel(final TileDataControlPanel data) {
 		super(data);
 		framePos = DimensionalCoords.copy(data.framePos);
 		destination = DimensionalCoords.copy(data.destination);
@@ -38,7 +38,7 @@ public class TileDataControlPanel extends TileDataEnergyContainer {
 	}
 
 	@Override
-	public void toBytes(ByteBuf buf) {
+	public void toBytes(final ByteBuf buf) {
 		super.toBytes(buf);
 		buf.writeInt(modifiedDestY);
 		buf.writeByte(direction & 0xFF);
@@ -46,13 +46,13 @@ public class TileDataControlPanel extends TileDataEnergyContainer {
 		buf.writeBoolean(activationLeverState);
 		buf.writeByte(upgrades.size() & 0xFF);
 
-		for(DataCore core : upgrades) {
+		for(final DataCore core : upgrades) {
 			buf.writeByte(core.index & 0xFF);
 		}
 
 		buf.writeByte(errors.size() & 0xFF);
 
-		for(ErrorContainer container : errors) {
+		for(final ErrorContainer container : errors) {
 			container.toBytes(buf);
 		}
 
@@ -68,7 +68,7 @@ public class TileDataControlPanel extends TileDataEnergyContainer {
 	}
 
 	@Override
-	public void fromBytes(ByteBuf buf) {
+	public void fromBytes(final ByteBuf buf) {
 		super.fromBytes(buf);
 		modifiedDestY = buf.readInt();
 		direction = buf.readByte() & 0xFF;
@@ -76,12 +76,12 @@ public class TileDataControlPanel extends TileDataEnergyContainer {
 		activationLeverState = buf.readBoolean();
 
 		upgrades = Lists.newArrayList();
-		int upgradeCount = buf.readByte() & 0xFF;
+		final int upgradeCount = buf.readByte() & 0xFF;
 
 		for(int i = 0; i < upgradeCount; i++) {
-			int index = buf.readByte() & 0xFF;
+			final int index = buf.readByte() & 0xFF;
 
-			DataCore core = DataCore.get(index);
+			final DataCore core = DataCore.get(index);
 
 			if(core != null) {
 				upgrades.add(core);
@@ -89,10 +89,10 @@ public class TileDataControlPanel extends TileDataEnergyContainer {
 		}
 
 		errors = Lists.newArrayList();
-		int errorCount = buf.readByte() & 0xFF;
+		final int errorCount = buf.readByte() & 0xFF;
 
 		for(int i = 0; i < errorCount; i++) {
-			ErrorContainer container = ErrorContainer.fromBytes(buf);
+			final ErrorContainer container = ErrorContainer.fromBytes(buf);
 
 			if(container != null) {
 				errors.add(container);
@@ -106,16 +106,16 @@ public class TileDataControlPanel extends TileDataEnergyContainer {
 		destination.fromBytes(buf);
 	}
 
-	public boolean hasUpgrade(DataCore core) {
+	public boolean hasUpgrade(final DataCore core) {
 		return upgrades.contains(core);
 	}
 
 	@Override
-	public boolean matches(TileData tileData) {
+	public boolean matches(final TileData tileData) {
 		if(tileData instanceof TileDataControlPanel) {
-			TileDataControlPanel data = (TileDataControlPanel) tileData;
-			boolean frameEquals = data.framePos == null && framePos == null || data.framePos != null && data.framePos.equals(framePos);
-			boolean destinationEquals = data.destination.equals(destination) && data.modifiedDestY == modifiedDestY;
+			final TileDataControlPanel data = (TileDataControlPanel) tileData;
+			final boolean frameEquals = data.framePos == null && framePos == null || data.framePos != null && data.framePos.equals(framePos);
+			final boolean destinationEquals = data.destination.equals(destination) && data.modifiedDestY == modifiedDestY;
 			boolean errorsEqual = data.errors.size() == errors.size();
 
 			if(errorsEqual) {

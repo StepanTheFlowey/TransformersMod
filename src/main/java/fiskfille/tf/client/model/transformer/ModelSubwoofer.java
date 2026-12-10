@@ -504,8 +504,8 @@ public class ModelSubwoofer extends ModelTransformerBase {
 	}
 
 	@Override
-	public void setupOffsets(EntityPlayer player, float progress, float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, boolean wearingHead, boolean wearingChest, boolean wearingLegs, boolean wearingFeet) {
-		ModelOffset offsets = TFModelHelper.getOffsets(player);
+	public void setupOffsets(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {
+		final ModelOffset offsets = TFModelHelper.getOffsets(player);
 		head.rotationPointX += offsets.headOffsetX;
 		head.rotationPointY += offsets.headOffsetY;
 		head.rotationPointZ += offsets.headOffsetZ;
@@ -526,7 +526,7 @@ public class ModelSubwoofer extends ModelTransformerBase {
 	}
 
 	@Override
-	public void doActiveAnimations(EntityPlayer player, float progress, float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, boolean wearingHead, boolean wearingChest, boolean wearingLegs, boolean wearingFeet) {
+	public void doActiveAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {
 		applyDefaultHoldingAnimation(upperArmR, upperArmL, lowerArmR, lowerArmL);
 		applyDefaultHittingAnimation(upperArmR, upperArmL, head, chestmain1, lowerArmR, lowerArmL);
 
@@ -551,7 +551,7 @@ public class ModelSubwoofer extends ModelTransformerBase {
 			upperArmL.rotateAngleX -= MathHelper.sin(ticks * 0.067F) * 0.05F;
 		}
 
-		ItemStack heldItem = player.getHeldItem();
+		final ItemStack heldItem = player.getHeldItem();
 
 		if(heldItem != null && heldItem.getItem() == TFItems.subwoofersBassBlaster && TFHelper.isInRobotMode(player)) {
 			setRotateAngle(shoulderbaseR, 0, 0, 0);
@@ -561,7 +561,7 @@ public class ModelSubwoofer extends ModelTransformerBase {
 	}
 
 	@Override
-	public void doWalkingAnimations(EntityPlayer player, float progress, float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, boolean wearingHead, boolean wearingChest, boolean wearingLegs, boolean wearingFeet) {
+	public void doWalkingAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {
 		waist.rotationPointY -= 2;
 
 		upperLegR.rotateAngleY += 0.2;
@@ -617,7 +617,7 @@ public class ModelSubwoofer extends ModelTransformerBase {
 	}
 
 	@Override
-	public void doIdleAnimations(EntityPlayer player, float progress, float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, boolean wearingHead, boolean wearingChest, boolean wearingLegs, boolean wearingFeet) {
+	public void doIdleAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {
 		walk(stomach, 0.08F, 0.1F, true, 1, 0, ticks, 1F);
 		walk(chestmain1, 0.08F, 0.15F, false, 1, 0, ticks, 1F);
 		walk(head, 0.08F, 0.05F, true, 1, 0, ticks, 1F);
@@ -629,7 +629,7 @@ public class ModelSubwoofer extends ModelTransformerBase {
 		walk(lowerArmR, 0.08F, 0.1F, true, 1, 0, ticks, 1F);
 		walk(lowerArmL, 0.08F, 0.1F, true, 1, 0, ticks, 1F);
 
-		float idleSpeed = 0.15F;
+		final float idleSpeed = 0.15F;
 
 		walk(antenna1, idleSpeed * 1, 0.1F, false, 0, 0, ticks, 1);
 		walk(antenna2, idleSpeed * 1, 0.1F, true, 0, 0, ticks, 1);
@@ -644,11 +644,11 @@ public class ModelSubwoofer extends ModelTransformerBase {
 	}
 
 	@Override
-	public void doFallingAnimations(EntityPlayer player, float progress, float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, boolean wearingHead, boolean wearingChest, boolean wearingLegs, boolean wearingFeet) {
-		double motionY = TFRenderHelper.getMotionY(player);
+	public void doFallingAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {
+		final double motionY = TFRenderHelper.getMotionY(player);
 
-		float upwardPose = (float) (1 / (1 + Math.exp(-20 * (motionY + 0.2))));
-		float downwardPose = (float) (1 / (1 + Math.exp(10 * (motionY + 0.2))));
+		final float upwardPose = (float) (1 / (1 + Math.exp(-20 * (motionY + 0.2))));
+		final float downwardPose = (float) (1 / (1 + Math.exp(10 * (motionY + 0.2))));
 
 		waist.rotateAngleX += 0.2 * limbSwingAmount * backwardInverter;
 
@@ -688,7 +688,7 @@ public class ModelSubwoofer extends ModelTransformerBase {
 	}
 
 	@Override
-	public void doPartialAnimations(EntityPlayer player, float progress, float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, boolean wearingHead, boolean wearingChest, boolean wearingLegs, boolean wearingFeet) {
+	public void doPartialAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {
 		waist.rotationPointY += 1;
 		upperArmL.rotateAngleX += MathHelper.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount;
 		upperArmR.rotateAngleX += MathHelper.cos(limbSwing * 0.6662F + PI) * 1.4F * limbSwingAmount;
@@ -714,8 +714,8 @@ public class ModelSubwoofer extends ModelTransformerBase {
 	}
 
 	@Override
-	public void doTransformationAnimations(EntityPlayer player, float progress, float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, boolean wearingHead, boolean wearingChest, boolean wearingLegs, boolean wearingFeet) {
-		ModelSubwooferVehicle vehicle = (ModelSubwooferVehicle) getTransformerModel().getVehicleModel();
+	public void doTransformationAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {
+		final ModelSubwooferVehicle vehicle = (ModelSubwooferVehicle) getTransformerModel().getVehicleModel();
 
 		rotateTo(waist, vehicle.vehicleBase, progress);
 		rotateTo(upperArmR, vehicle.vehicleUpperArmR, progress);
@@ -753,7 +753,7 @@ public class ModelSubwoofer extends ModelTransformerBase {
 	}
 
 	@Override
-	public void renderArmorPiece(int armorPiece) {
+	public void renderArmorPiece(final int armorPiece) {
 		setToInitPose();
 
 		if(armorPiece == 0) {

@@ -45,57 +45,57 @@ public class TransformerVurp extends TransformerCar {
 	}
 
 	@Override
-	public float getHeightOffset(EntityPlayer player, int altMode) {
+	public float getHeightOffset(final EntityPlayer player, final int altMode) {
 		return -0.3F;
 	}
 
 	@Override
-	public float getVehicleHeightOffset(EntityPlayer player, int altMode) {
+	public float getVehicleHeightOffset(final EntityPlayer player, final int altMode) {
 		return -1.4F;
 	}
 
 	@Override
-	public Item getShootItem(int altMode) {
+	public Item getShootItem(final int altMode) {
 		return Item.getItemFromBlock(TFBlocks.energonCube);
 	}
 
 	@Override
-	public Entity getShootEntity(EntityPlayer player, int altMode) {
-		EntityLaser entityLaser = new EntityLaser(player.worldObj, player);
+	public Entity getShootEntity(final EntityPlayer player, final int altMode) {
+		final EntityLaser entityLaser = new EntityLaser(player.worldObj, player);
 		return entityLaser;
 	}
 
 	@Override
-	public String getShootSound(int altMode) {
+	public String getShootSound(final int altMode) {
 		return "random.fizz";
 	}
 
 	@Override
-	public float getShootVolume(int altMode) {
+	public float getShootVolume(final int altMode) {
 		return 0.3F;
 	}
 
 	@Override
-	public int getShots(int altMode) {
+	public int getShots(final int altMode) {
 		return 64;
 	}
 
 	@Override
-	public boolean hasRapidFire(int altMode) {
+	public boolean hasRapidFire(final int altMode) {
 		return true;
 	}
 
 	@Override
-	public void tick(EntityPlayer player, float timer) {
+	public void tick(final EntityPlayer player, final float timer) {
 		super.tick(player, timer);
 
-		ItemStack heldItem = player.getHeldItem();
+		final ItemStack heldItem = player.getHeldItem();
 
-		boolean holdingSniper = heldItem != null && heldItem.getItem() instanceof ItemVurpsSniper;
+		final boolean holdingSniper = heldItem != null && heldItem.getItem() instanceof ItemVurpsSniper;
 
-		int zoomTimer = TFDataManager.getZoomTimer(player);
+		final int zoomTimer = TFDataManager.getZoomTimer(player);
 
-		PotionEffect activePotionEffect = player.getActivePotionEffect(Potion.nightVision);
+		final PotionEffect activePotionEffect = player.getActivePotionEffect(Potion.nightVision);
 
 		if(activePotionEffect == null || activePotionEffect != null && activePotionEffect.getDuration() == 0) {
 			if(holdingSniper && zoomTimer > 7) {

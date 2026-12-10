@@ -23,25 +23,25 @@ public class RenderItemArmor implements IItemRenderer {
 	private final Transformer transformer;
 	private final int armorPiece;
 
-	public RenderItemArmor(Transformer transformer, int armorPiece) {
+	public RenderItemArmor(final Transformer transformer, final int armorPiece) {
 		this.armorPiece = armorPiece;
 		this.transformer = transformer;
 	}
 
 	@Override
-	public boolean handleRenderType(ItemStack item, ItemRenderType type) {
+	public boolean handleRenderType(final ItemStack item, final ItemRenderType type) {
 		return true;
 	}
 
 	@Override
-	public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack item, ItemRendererHelper helper) {
+	public boolean shouldUseRenderHelper(final ItemRenderType type, final ItemStack item, final ItemRendererHelper helper) {
 		return type == ItemRenderType.ENTITY || type == ItemRenderType.EQUIPPED_FIRST_PERSON;
 	}
 
 	@Override
-	public void renderItem(ItemRenderType type, ItemStack item, Object... data) {
-		TransformerModel tfModel = TFModelRegistry.getModel(transformer);
-		ModelTransformerBase model = tfModel.getItemInventoryModel();
+	public void renderItem(final ItemRenderType type, final ItemStack item, final Object... data) {
+		final TransformerModel tfModel = TFModelRegistry.getModel(transformer);
+		final ModelTransformerBase model = tfModel.getItemInventoryModel();
 
 		switch(armorPiece) {
 			case 0:
@@ -66,8 +66,8 @@ public class RenderItemArmor implements IItemRenderer {
 		}
 
 		if(TFArmorDyeHelper.isDyed(item)) {
-			float[] primaryColor = TFRenderHelper.hexToRGB(TFArmorDyeHelper.getPrimaryColor(item));
-			float[] secondaryColor = TFRenderHelper.hexToRGB(TFArmorDyeHelper.getSecondaryColor(item));
+			final float[] primaryColor = TFRenderHelper.hexToRGB(TFArmorDyeHelper.getPrimaryColor(item));
+			final float[] secondaryColor = TFRenderHelper.hexToRGB(TFArmorDyeHelper.getSecondaryColor(item));
 
 			GL11.glColor4f(primaryColor[0], primaryColor[1], primaryColor[2], 1);
 			mc.getTextureManager().bindTexture(tfModel.getTexture(null, "_primary"));
@@ -101,8 +101,8 @@ public class RenderItemArmor implements IItemRenderer {
 			GL11.glDepthMask(false);
 
 			for(int i = 0; i < 2; ++i) {
-				float f1 = (Minecraft.getSystemTime() % (3000F + i * 1873) / (3000 + i * 1873) * 256) / 64;
-				float f2 = 0.33333334F;
+				final float f1 = (Minecraft.getSystemTime() % (3000F + i * 1873) / (3000 + i * 1873) * 256) / 64;
+				final float f2 = 0.33333334F;
 
 				GL11.glDisable(GL11.GL_LIGHTING);
 				GL11.glColor4f(0.5F, 0.25F, 0.8F, 1);
@@ -129,16 +129,16 @@ public class RenderItemArmor implements IItemRenderer {
 		GL11.glDisable(GL11.GL_BLEND);
 	}
 
-	private void renderGlint(int p_77018_1_, int x, int y, int width, int height) {
-		float zLevel = 0;
+	private void renderGlint(final int p_77018_1_, final int x, final int y, final int width, final int height) {
+		final float zLevel = 0;
 
 		for(int j1 = 0; j1 < 2; ++j1) {
 			OpenGlHelper.glBlendFunc(772, 1, 0, 0);
-			float f = 0.00390625F;
-			float f1 = 0.00390625F;
-			float f2 = Minecraft.getSystemTime() % (3000 + j1 * 1873) / (3000 + j1 * 1873) * 256;
-			float f3 = 0;
-			Tessellator tessellator = Tessellator.instance;
+			final float f = 0.00390625F;
+			final float f1 = 0.00390625F;
+			final float f2 = Minecraft.getSystemTime() % (3000 + j1 * 1873) / (3000 + j1 * 1873) * 256;
+			final float f3 = 0;
+			final Tessellator tessellator = Tessellator.instance;
 			float f4 = 4;
 
 			if(j1 == 1) {
@@ -154,7 +154,7 @@ public class RenderItemArmor implements IItemRenderer {
 		}
 	}
 
-	private void renderArmor(ItemRenderType type, ModelTransformerBase model) {
+	private void renderArmor(final ItemRenderType type, final ModelTransformerBase model) {
 		if(type == ItemRenderType.EQUIPPED_FIRST_PERSON) {
 			GL11.glPushMatrix();
 			GL11.glRotatef(180, 1, 0, 0);
@@ -172,7 +172,7 @@ public class RenderItemArmor implements IItemRenderer {
 				GL11.glTranslatef(0, -0.2F, 0);
 			}
 
-			float scale = 1;
+			final float scale = 1;
 			GL11.glScalef(scale, scale, scale);
 			model.renderArmorPiece(armorPiece);
 			GL11.glPopMatrix();
@@ -199,7 +199,7 @@ public class RenderItemArmor implements IItemRenderer {
 				GL11.glRotatef(35, 0, 0, 1);
 			}
 
-			float scale = 0.7F;
+			final float scale = 0.7F;
 			GL11.glScalef(scale, scale, scale);
 			model.renderArmorPiece(armorPiece);
 			GL11.glPopMatrix();
@@ -216,23 +216,23 @@ public class RenderItemArmor implements IItemRenderer {
 			GL11.glRotatef(150, 1, 0, 0);
 
 			if(armorPiece == 0) {
-				float scale = 2;
+				final float scale = 2;
 				GL11.glTranslatef(0.03125F, 0, 0);
 				GL11.glScalef(scale, scale, scale);
 				GL11.glTranslatef(0, 0.125F, 0);
 			}
 			else if(armorPiece == 1) {
-				float scale = 2;
+				final float scale = 2;
 				GL11.glTranslatef(0.5F, -0.1F, 0);
 				GL11.glScalef(scale, scale, scale);
 			}
 			else if(armorPiece == 2) {
-				float scale = 2;
+				final float scale = 2;
 				GL11.glTranslatef(0.325F, -0.6F, 0);
 				GL11.glScalef(scale, scale, scale);
 			}
 			else if(armorPiece == 3) {
-				float scale = 2;
+				final float scale = 2;
 				GL11.glTranslatef(0.3125F, 0, 0);
 				GL11.glScalef(scale, scale, scale);
 				GL11.glTranslatef(0, -0.125F, 0);
@@ -260,7 +260,7 @@ public class RenderItemArmor implements IItemRenderer {
 				GL11.glTranslatef(0, 0.7F, -0.1F);
 			}
 
-			float scale = 1;
+			final float scale = 1;
 			GL11.glScalef(scale, scale, scale);
 			model.renderArmorPiece(armorPiece);
 			GL11.glPopMatrix();

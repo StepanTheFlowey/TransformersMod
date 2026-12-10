@@ -37,7 +37,7 @@ public class BlockMachineBase extends Block implements ITileEntityProvider {
 
 	public Class<? extends TileEntity> tileClass;
 
-	protected BlockMachineBase(Material material) {
+	protected BlockMachineBase(final Material material) {
 		super(material);
 	}
 
@@ -45,29 +45,29 @@ public class BlockMachineBase extends Block implements ITileEntityProvider {
 		return 1;
 	}
 
-	public int getPlacedRotation(EntityLivingBase entity) {
+	public int getPlacedRotation(final EntityLivingBase entity) {
 		return MathHelper.floor_double(entity.rotationYaw * 4F / 360F + 2.5D) & 3;
 	}
 
 	@Override
-	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ) {
-		TileEntity tile = TFTileHelper.getTileBase(world.getTileEntity(x, y, z));
-		ItemStack heldItem = player.getHeldItem();
+	public boolean onBlockActivated(final World world, final int x, final int y, final int z, final EntityPlayer player, final int side, final float hitX, final float hitY, final float hitZ) {
+		final TileEntity tile = TFTileHelper.getTileBase(world.getTileEntity(x, y, z));
+		final ItemStack heldItem = player.getHeldItem();
 
 		if(tile instanceof IFluidHandlerTF && heldItem != null && heldItem.getItem() instanceof IFluidContainerItem) {
-			IFluidHandlerTF fluidHandler = (IFluidHandlerTF) tile;
-			IFluidContainerItem item = (IFluidContainerItem) heldItem.getItem();
+			final IFluidHandlerTF fluidHandler = (IFluidHandlerTF) tile;
+			final IFluidContainerItem item = (IFluidContainerItem) heldItem.getItem();
 
-			boolean empty = ItemFuelCanister.isEmpty(heldItem);
+			final boolean empty = ItemFuelCanister.isEmpty(heldItem);
 
 			if(!empty) {
-				FluidStack stack = item.getFluid(heldItem);
+				final FluidStack stack = item.getFluid(heldItem);
 
 				if(stack != null && fluidHandler.canFill(ForgeDirection.UNKNOWN, stack.getFluid())) {
-					int amount = fluidHandler.fill(ForgeDirection.UNKNOWN, item.drain(heldItem, stack.amount, false), true);
+					final int amount = fluidHandler.fill(ForgeDirection.UNKNOWN, item.drain(heldItem, stack.amount, false), true);
 
 					if(amount > 0) {
-						ItemStack newItem = new ItemStack(heldItem.getItem(), 1, heldItem.getItemDamage());
+						final ItemStack newItem = new ItemStack(heldItem.getItem(), 1, heldItem.getItemDamage());
 						item.fill(newItem, stack, true);
 						item.drain(newItem, amount, true);
 
@@ -78,28 +78,28 @@ public class BlockMachineBase extends Block implements ITileEntityProvider {
 				}
 			}
 
-			FluidStack stack = fluidHandler.getTank().getFluid();
+			final FluidStack stack = fluidHandler.getTank().getFluid();
 
 			if(stack != null && fluidHandler.canDrain(ForgeDirection.UNKNOWN, item.getFluid(heldItem) == null ? stack.getFluid() : item.getFluid(heldItem).getFluid())) {
-				FluidStack drained = fluidHandler.drain(ForgeDirection.UNKNOWN, item.getCapacity(heldItem) - ItemFuelCanister.getFluidAmount(heldItem), false);
+				final FluidStack drained = fluidHandler.drain(ForgeDirection.UNKNOWN, item.getCapacity(heldItem) - ItemFuelCanister.getFluidAmount(heldItem), false);
 
 				if(drained != null && drained.amount > 0) {
-					ItemStack newItem = new ItemStack(heldItem.getItem(), 1, heldItem.getItemDamage());
+					final ItemStack newItem = new ItemStack(heldItem.getItem(), 1, heldItem.getItemDamage());
 					item.fill(newItem, item.getFluid(heldItem), true);
 
-					int amount = drained.amount;
+					final int amount = drained.amount;
 					FluidStack stack1 = item.getFluid(newItem);
 
 					if(stack1 == null) {
 						stack1 = new FluidStack(TFFluids.energon, 0);
 					}
 
-					FluidStack stack2 = new FluidStack(TFFluids.energon, amount);
+					final FluidStack stack2 = new FluidStack(TFFluids.energon, amount);
 					FluidEnergon.setRatios(stack2, FluidEnergon.getRatios(stack));
-					NBTTagCompound prevNBT = stack2.tag;
+					final NBTTagCompound prevNBT = stack2.tag;
 
 					stack2.tag = stack1.tag;
-					int i = item.fill(newItem, stack2, true);
+					final int i = item.fill(newItem, stack2, true);
 					fluidHandler.drain(ForgeDirection.UNKNOWN, amount, true);
 					stack1.amount += i;
 					stack2.tag = prevNBT;
@@ -122,7 +122,7 @@ public class BlockMachineBase extends Block implements ITileEntityProvider {
 		return false;
 	}
 
-	public ItemStack addItem(EntityPlayer player, ItemStack itemstack, ItemStack newItem) {
+	public ItemStack addItem(final EntityPlayer player, final ItemStack itemstack, final ItemStack newItem) {
 		if(player.capabilities.isCreativeMode) {
 			return itemstack;
 		}
@@ -141,9 +141,9 @@ public class BlockMachineBase extends Block implements ITileEntityProvider {
 	}
 
 	@Override
-	public boolean canPlaceBlockAt(World world, int x, int y, int z) {
+	public boolean canPlaceBlockAt(final World world, final int x, final int y, final int z) {
 		boolean flag = super.canPlaceBlockAt(world, x, y, z);
-		int height = getBlockHeight();
+		final int height = getBlockHeight();
 
 		for(int i = 1; i < height; ++i) {
 			flag &= super.canPlaceBlockAt(world, x, y + i, z);
@@ -154,19 +154,19 @@ public class BlockMachineBase extends Block implements ITileEntityProvider {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public AxisAlignedBB getSelectedBoundingBoxFromPool(World world, int x, int y, int z) {
+	public AxisAlignedBB getSelectedBoundingBoxFromPool(final World world, final int x, final int y, final int z) {
 		setBlockBoundsBasedOnState(world, x, y, z);
 		return super.getSelectedBoundingBoxFromPool(world, x, y, z);
 	}
 
 	@Override
-	public AxisAlignedBB getCollisionBoundingBoxFromPool(World world, int x, int y, int z) {
+	public AxisAlignedBB getCollisionBoundingBoxFromPool(final World world, final int x, final int y, final int z) {
 		setBlockBoundsBasedOnState(world, x, y, z);
 		return super.getCollisionBoundingBoxFromPool(world, x, y, z);
 	}
 
-	public void addBox(double minX, double minY, double minZ, double maxX, double maxY, double maxZ, int x, int y, int z, AxisAlignedBB aabb, List list) {
-		AxisAlignedBB aabb1 = AxisAlignedBB.getBoundingBox(minX, minY, minZ, maxX, maxY, maxZ).offset(x, y, z);
+	public void addBox(final double minX, final double minY, final double minZ, final double maxX, final double maxY, final double maxZ, final int x, final int y, final int z, final AxisAlignedBB aabb, final List list) {
+		final AxisAlignedBB aabb1 = AxisAlignedBB.getBoundingBox(minX, minY, minZ, maxX, maxY, maxZ).offset(x, y, z);
 
 		if(aabb1.intersectsWith(aabb)) {
 			list.add(aabb1);
@@ -183,16 +183,16 @@ public class BlockMachineBase extends Block implements ITileEntityProvider {
 	}
 
 	@Override
-	public int getComparatorInputOverride(World world, int x, int y, int z, int metadata) {
-		TileEntity tile = TFTileHelper.getTileBase(world.getTileEntity(x, y, z));
+	public int getComparatorInputOverride(final World world, final int x, final int y, final int z, final int metadata) {
+		final TileEntity tile = TFTileHelper.getTileBase(world.getTileEntity(x, y, z));
 
 		if(tile instanceof IFluidHandler) {
-			IFluidHandler fluidHandler = (IFluidHandler) tile;
+			final IFluidHandler fluidHandler = (IFluidHandler) tile;
 			float amount = 0;
 			float capacity = 0;
 
-			for(ForgeDirection dir : ForgeDirection.values()) {
-				FluidTankInfo[] info = fluidHandler.getTankInfo(dir);
+			for(final ForgeDirection dir : ForgeDirection.values()) {
+				final FluidTankInfo[] info = fluidHandler.getTankInfo(dir);
 
 				for(int i = 0; i < info.length; ++i) {
 					capacity += info[i].capacity;
@@ -213,19 +213,19 @@ public class BlockMachineBase extends Block implements ITileEntityProvider {
 	}
 
 	@Override
-	public void breakBlock(World world, int x, int y, int z, Block block, int metadata) {
-		TileEntity tile = world.getTileEntity(x, y, z);
+	public void breakBlock(final World world, final int x, final int y, final int z, final Block block, final int metadata) {
+		final TileEntity tile = world.getTileEntity(x, y, z);
 
 		if(tile instanceof IInventory) {
-			IInventory inventory = (IInventory) tile;
+			final IInventory inventory = (IInventory) tile;
 
 			for(int i = 0; i < inventory.getSizeInventory(); ++i) {
-				ItemStack itemstack = inventory.getStackInSlot(i);
+				final ItemStack itemstack = inventory.getStackInSlot(i);
 
 				if(itemstack != null) {
-					float f = rand.nextFloat() * 0.8F + 0.1F;
-					float f1 = rand.nextFloat() * 0.8F + 0.1F;
-					float f2 = rand.nextFloat() * 0.8F + 0.1F;
+					final float f = rand.nextFloat() * 0.8F + 0.1F;
+					final float f1 = rand.nextFloat() * 0.8F + 0.1F;
+					final float f2 = rand.nextFloat() * 0.8F + 0.1F;
 
 					while(itemstack.stackSize > 0) {
 						int j = rand.nextInt(21) + 10;
@@ -235,13 +235,13 @@ public class BlockMachineBase extends Block implements ITileEntityProvider {
 						}
 
 						itemstack.stackSize -= j;
-						EntityItem entity = new EntityItem(world, x + f, y + f1, z + f2, new ItemStack(itemstack.getItem(), j, itemstack.getItemDamage()));
+						final EntityItem entity = new EntityItem(world, x + f, y + f1, z + f2, new ItemStack(itemstack.getItem(), j, itemstack.getItemDamage()));
 
 						if(itemstack.hasTagCompound()) {
 							entity.getEntityItem().setTagCompound((NBTTagCompound) itemstack.getTagCompound().copy());
 						}
 
-						float f3 = 0.05F;
+						final float f3 = 0.05F;
 						entity.motionX = (float) rand.nextGaussian() * f3;
 						entity.motionY = (float) rand.nextGaussian() * f3 + 0.2F;
 						entity.motionZ = (float) rand.nextGaussian() * f3;
@@ -253,7 +253,7 @@ public class BlockMachineBase extends Block implements ITileEntityProvider {
 			world.func_147453_f(x, y, z, block);
 		}
 
-		TileEntity tileBase = TFTileHelper.getTileBase(tile);
+		final TileEntity tileBase = TFTileHelper.getTileBase(tile);
 
 		if(tileBase != null && tile != tileBase && getBlockHeight() > 0) {
 			world.setBlockToAir(tileBase.xCoord, tileBase.yCoord, tileBase.zCoord);
@@ -263,17 +263,17 @@ public class BlockMachineBase extends Block implements ITileEntityProvider {
 	}
 
 	@Override
-	public boolean removedByPlayer(World world, EntityPlayer player, int x, int y, int z, boolean willHarvest) {
+	public boolean removedByPlayer(final World world, final EntityPlayer player, final int x, final int y, final int z, final boolean willHarvest) {
 		if(!world.isRemote && (player == null || !player.capabilities.isCreativeMode)) {
-			ItemStack itemstack = new ItemStack(this, 1, damageDropped(world.getBlockMetadata(x, y, z)));
-			TileEntity tile = TFTileHelper.getTileBase(world.getTileEntity(x, y, z));
+			final ItemStack itemstack = new ItemStack(this, 1, damageDropped(world.getBlockMetadata(x, y, z)));
+			final TileEntity tile = TFTileHelper.getTileBase(world.getTileEntity(x, y, z));
 
 			if(tile != null) {
-				NBTTagCompound nbttagcompound = new NBTTagCompound();
+				final NBTTagCompound nbttagcompound = new NBTTagCompound();
 				tile.writeToNBT(nbttagcompound);
 
 				if(nbttagcompound.hasKey("ConfigDataTF", NBT.TAG_COMPOUND)) {
-					NBTTagCompound config = nbttagcompound.getCompoundTag("ConfigDataTF");
+					final NBTTagCompound config = nbttagcompound.getCompoundTag("ConfigDataTF");
 
 					if(!itemstack.hasTagCompound()) {
 						itemstack.setTagCompound(new NBTTagCompound());
@@ -283,11 +283,11 @@ public class BlockMachineBase extends Block implements ITileEntityProvider {
 				}
 			}
 
-			float f = 0.7F;
-			double d0 = world.rand.nextFloat() * f + (1.0F - f) * 0.5D;
-			double d1 = world.rand.nextFloat() * f + (1.0F - f) * 0.5D;
-			double d2 = world.rand.nextFloat() * f + (1.0F - f) * 0.5D;
-			EntityItem entityitem = new EntityItem(world, x + d0, y + d1, z + d2, itemstack);
+			final float f = 0.7F;
+			final double d0 = world.rand.nextFloat() * f + (1.0F - f) * 0.5D;
+			final double d1 = world.rand.nextFloat() * f + (1.0F - f) * 0.5D;
+			final double d2 = world.rand.nextFloat() * f + (1.0F - f) * 0.5D;
+			final EntityItem entityitem = new EntityItem(world, x + d0, y + d1, z + d2, itemstack);
 
 			entityitem.delayBeforeCanPickup = 10;
 			world.spawnEntityInWorld(entityitem);
@@ -297,22 +297,22 @@ public class BlockMachineBase extends Block implements ITileEntityProvider {
 	}
 
 	@Override
-	public int quantityDropped(Random random) {
+	public int quantityDropped(final Random random) {
 		return 0;
 	}
 
 	@Override
-	public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase entity, ItemStack itemstack) {
+	public void onBlockPlacedBy(final World world, final int x, final int y, final int z, final EntityLivingBase entity, final ItemStack itemstack) {
 		super.onBlockPlacedBy(world, x, y, z, entity, itemstack);
-		TileEntity tile = TFTileHelper.getTileBase(world.getTileEntity(x, y, z));
+		final TileEntity tile = TFTileHelper.getTileBase(world.getTileEntity(x, y, z));
 
 		if(tile != null) {
-			NBTTagCompound nbttagcompound = new NBTTagCompound();
+			final NBTTagCompound nbttagcompound = new NBTTagCompound();
 			tile.writeToNBT(nbttagcompound);
 
 			if(itemstack != null && itemstack.hasTagCompound()) {
 				if(itemstack.getTagCompound().hasKey("ConfigDataTF", NBT.TAG_COMPOUND)) {
-					NBTTagCompound config = itemstack.getTagCompound().getCompoundTag("ConfigDataTF");
+					final NBTTagCompound config = itemstack.getTagCompound().getCompoundTag("ConfigDataTF");
 					nbttagcompound.setTag("ConfigDataTF", config);
 
 					tile.readFromNBT(nbttagcompound);
@@ -321,7 +321,7 @@ public class BlockMachineBase extends Block implements ITileEntityProvider {
 		}
 
 		for(int i = 0; i < getBlockHeight(); ++i) {
-			int metadata = getPlacedRotation(entity) + i * 4;
+			final int metadata = getPlacedRotation(entity) + i * 4;
 
 			if(metadata > 0) {
 				if(i == 0) {
@@ -339,18 +339,18 @@ public class BlockMachineBase extends Block implements ITileEntityProvider {
 	}
 
 	@Override
-	public void onBlockAdded(World world, int x, int y, int z) {
+	public void onBlockAdded(final World world, final int x, final int y, final int z) {
 		super.onBlockAdded(world, x, y, z);
 		world.markBlockForUpdate(x, y, z);
 	}
 
 	@Override
-	public void onNeighborBlockChange(World world, int x, int y, int z, Block block) {
-		TileEntity tile = world.getTileEntity(x, y, z);
-		int metadata = world.getBlockMetadata(x, y, z);
+	public void onNeighborBlockChange(final World world, final int x, final int y, final int z, final Block block) {
+		final TileEntity tile = world.getTileEntity(x, y, z);
+		final int metadata = world.getBlockMetadata(x, y, z);
 
 		if(tile != null && getBlockHeight() > 0) {
-			int[] offsets = TFTileHelper.getTileBaseOffsets(tile, metadata);
+			final int[] offsets = TFTileHelper.getTileBaseOffsets(tile, metadata);
 
 			if(world.getBlock(x + offsets[0], y + offsets[1], z + offsets[2]) != this) {
 				world.setBlockToAir(x, y, z);
@@ -359,17 +359,17 @@ public class BlockMachineBase extends Block implements ITileEntityProvider {
 	}
 
 	@Override
-	public boolean hasTileEntity(int metadata) {
+	public boolean hasTileEntity(final int metadata) {
 		return tileClass != null;
 	}
 
 	@Override
-	public TileEntity createNewTileEntity(World world, int metadata) {
+	public TileEntity createNewTileEntity(final World world, final int metadata) {
 		if(tileClass != null) {
 			try {
 				return tileClass.newInstance();
 			}
-			catch(Exception e) {
+			catch(final Exception e) {
 				TFLog.error("Could not create tile entity for block '%s' from class %s", delegate.name(), tileClass);
 			}
 		}

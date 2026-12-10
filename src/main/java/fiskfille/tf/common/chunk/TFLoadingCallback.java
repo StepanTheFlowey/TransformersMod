@@ -13,12 +13,12 @@ import fiskfille.tf.common.tileentity.IChunkLoaderTile;
 
 public class TFLoadingCallback implements ForgeChunkManager.OrderedLoadingCallback {
 	@Override
-	public void ticketsLoaded(List<Ticket> tickets, World world) {
-		for(Ticket ticket : tickets) {
-			List<SubTicket> subTickets = SubTicket.getChildren(ticket);
+	public void ticketsLoaded(final List<Ticket> tickets, final World world) {
+		for(final Ticket ticket : tickets) {
+			final List<SubTicket> subTickets = SubTicket.getChildren(ticket);
 
-			for(SubTicket subTicket : subTickets) {
-				TileEntity tile = world.getTileEntity(subTicket.xCoord, subTicket.yCoord, subTicket.zCoord);
+			for(final SubTicket subTicket : subTickets) {
+				final TileEntity tile = world.getTileEntity(subTicket.xCoord, subTicket.yCoord, subTicket.zCoord);
 
 				if(tile instanceof IChunkLoaderTile) {
 					((IChunkLoaderTile) tile).forceChunks(subTicket);
@@ -28,14 +28,14 @@ public class TFLoadingCallback implements ForgeChunkManager.OrderedLoadingCallba
 	}
 
 	@Override
-	public List<Ticket> ticketsLoaded(List<Ticket> tickets, World world, int maxTicketCount) {
-		List<Ticket> validTickets = Lists.newArrayList();
+	public List<Ticket> ticketsLoaded(final List<Ticket> tickets, final World world, final int maxTicketCount) {
+		final List<Ticket> validTickets = Lists.newArrayList();
 
-		for(Ticket ticket : tickets) {
-			List<SubTicket> subTickets = SubTicket.getChildren(ticket);
+		for(final Ticket ticket : tickets) {
+			final List<SubTicket> subTickets = SubTicket.getChildren(ticket);
 
 			for(int i = 0; i < subTickets.size(); ++i) {
-				SubTicket subTicket = subTickets.get(i);
+				final SubTicket subTicket = subTickets.get(i);
 
 				if(world.getTileEntity(subTicket.xCoord, subTicket.yCoord, subTicket.zCoord) instanceof IChunkLoaderTile) {
 					validTickets.add(ticket);

@@ -373,7 +373,7 @@ public class ModelVurpStealth extends ModelVurpVehicle {
 		vehicleKneeL2.addChild(vehicleLowerLegL1);
 		vehicleBasePlate.addChild(vehicleGun4);
 
-		float scale = 1.25F;
+		final float scale = 1.25F;
 		vehicleWheelR.setScale(scale, scale, scale);
 		vehicleWheelL.setScale(scale, scale, scale);
 		vehicleWheelBackR.setScale(scale, scale, scale);
@@ -383,19 +383,19 @@ public class ModelVurpStealth extends ModelVurpVehicle {
 	}
 
 	@Override
-	public void render(EntityPlayer player, ItemStack itemstack) {
+	public void render(final EntityPlayer player, final ItemStack itemstack) {
 		TFRenderHelper.setupRenderLayers(player, itemstack, vehicleBase);
 	}
 
 	@Override
-	public void setRotationAngles(float limbSwing, float limbSwingAmount, float ticks, float rotationYaw, float rotationPitch, float scale, Entity entity) {
+	public void setRotationAngles(final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final float scale, final Entity entity) {
 		super.setRotationAngles(limbSwing, limbSwingAmount, ticks, rotationYaw, rotationPitch, scale, entity);
 		setToInitPose();
 
 		if(entity instanceof EntityPlayer) {
-			EntityPlayer player = (EntityPlayer) entity;
-			float f = TFHelper.getStealthModeTimer(player);
-			float f1 = 1 - f;
+			final EntityPlayer player = (EntityPlayer) entity;
+			final float f = TFHelper.getStealthModeTimer(player);
+			final float f1 = 1 - f;
 
 			vehicleRPlate1.rotateAngleY = f * 0.593411945678072F;
 			vehicleLPlate1.rotateAngleY = f * -0.593411945678072F;
@@ -418,14 +418,14 @@ public class ModelVurpStealth extends ModelVurpVehicle {
 			vehicleWheelBackR.setRotationPoint(-2.0F + f1, 2.0F, 2.3F - f1);
 			vehicleWheelBackL.setRotationPoint(2.0F - f1, 2.0F, 2.3F - f1);
 
-			float wheelSpinSpeed = (TFData.FORWARD_VELOCITY.get(player) < 0 ? -limbSwing : limbSwing) * 0.8F;
+			final float wheelSpinSpeed = (TFData.FORWARD_VELOCITY.get(player) < 0 ? -limbSwing : limbSwing) * 0.8F;
 
-			for(ModelRenderer modelRenderer : new ModelRenderer[]{vehicleWheelR, vehicleWheelL, vehicleWheelBackR, vehicleWheelBackL}) {
+			for(final ModelRenderer modelRenderer : new ModelRenderer[]{vehicleWheelR, vehicleWheelL, vehicleWheelBackR, vehicleWheelBackL}) {
 				modelRenderer.rotateAngleX = wheelSpinSpeed;
 			}
 
-			double vel = TFData.HORIZONTAL_VELOCITY.get(player);
-			float rot = (float) ((vel > 0 ? vel <= 8 ? vel : 8 : vel >= -8 ? vel : -8) / 10);
+			final double vel = TFData.HORIZONTAL_VELOCITY.get(player);
+			final float rot = (float) ((vel > 0 ? vel <= 8 ? vel : 8 : vel >= -8 ? vel : -8) / 10);
 			vehicleWheelBackR.rotateAngleZ = rot;
 			vehicleWheelBackL.rotateAngleZ = rot;
 			vehicleWheelR.rotateAngleY = rot;

@@ -15,13 +15,13 @@ public class DisplayableVurpsSniper extends Displayable {
 	public void render(final ItemStack itemstack) {
 		bindTexture(new ResourceLocation(TransformersMod.modid, "textures/models/weapons/sniper.png"));
 
-		float scale = 0.75F;
+		final float scale = 0.75F;
 		GL11.glScalef(scale, scale, scale);
 
-		float ticks = mc.thePlayer.ticksExisted + ClientTickHandler.renderTick;
+		final float ticks = mc.thePlayer.ticksExisted + ClientTickHandler.renderTick;
 		GL11.glRotatef(ticks * 0.75F, 0F, 1F, 0F);
 
-		float rotation = MathHelper.sin(ticks / 15F) * 0.1F;
+		final float rotation = MathHelper.sin(ticks / 15F) * 0.1F;
 		GL11.glTranslatef(0F, 0.95F + rotation, 0.1F);
 
 		model.render();

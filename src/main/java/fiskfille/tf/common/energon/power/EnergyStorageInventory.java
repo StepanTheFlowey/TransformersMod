@@ -8,7 +8,7 @@ public class EnergyStorageInventory extends EnergyStorage {
 	protected final TileEntity tile;
 	protected final IInventory energyInventory;
 
-	public EnergyStorageInventory(TileEntity tileentity, IInventory inventory) {
+	public EnergyStorageInventory(final TileEntity tileentity, final IInventory inventory) {
 		super(0);
 		tile = tileentity;
 		energyInventory = inventory;
@@ -16,13 +16,13 @@ public class EnergyStorageInventory extends EnergyStorage {
 
 	@Override
 	public EnergyStorageInventory copy() {
-		EnergyStorageInventory storage = new EnergyStorageInventory(tile, energyInventory);
+		final EnergyStorageInventory storage = new EnergyStorageInventory(tile, energyInventory);
 
 		return storage;
 	}
 
 	@Override
-	public float remove(float amount, boolean simulate) {
+	public float remove(final float amount, final boolean simulate) {
 		if(amount <= 0) {
 			return 0;
 		}
@@ -31,10 +31,10 @@ public class EnergyStorageInventory extends EnergyStorage {
 		float removed = 0;
 
 		for(int i = 0; i < energyInventory.getSizeInventory(); ++i) {
-			ItemStack stack = energyInventory.getStackInSlot(i);
+			final ItemStack stack = energyInventory.getStackInSlot(i);
 
 			if(stack != null && stack.getItem() instanceof IEnergyContainerItem) {
-				IEnergyContainerItem container = (IEnergyContainerItem) stack.getItem();
+				final IEnergyContainerItem container = (IEnergyContainerItem) stack.getItem();
 				float extracted = container.extractEnergy(stack, max, true);
 
 				extracted = Math.min(extracted, max);
@@ -53,7 +53,7 @@ public class EnergyStorageInventory extends EnergyStorage {
 	}
 
 	@Override
-	public float add(float amount, boolean simulate) {
+	public float add(final float amount, final boolean simulate) {
 		if(amount <= 0) {
 			return 0;
 		}
@@ -62,10 +62,10 @@ public class EnergyStorageInventory extends EnergyStorage {
 		float added = 0;
 
 		for(int i = 0; i < energyInventory.getSizeInventory(); ++i) {
-			ItemStack stack = energyInventory.getStackInSlot(i);
+			final ItemStack stack = energyInventory.getStackInSlot(i);
 
 			if(stack != null && stack.getItem() instanceof IEnergyContainerItem) {
-				IEnergyContainerItem container = (IEnergyContainerItem) stack.getItem();
+				final IEnergyContainerItem container = (IEnergyContainerItem) stack.getItem();
 				float extracted = container.receiveEnergy(stack, max, true);
 
 				extracted = Math.min(extracted, max);
@@ -88,10 +88,10 @@ public class EnergyStorageInventory extends EnergyStorage {
 		energy = 0;
 
 		for(int i = 0; i < energyInventory.getSizeInventory(); ++i) {
-			ItemStack stack = energyInventory.getStackInSlot(i);
+			final ItemStack stack = energyInventory.getStackInSlot(i);
 
 			if(stack != null && stack.getItem() instanceof IEnergyContainerItem) {
-				IEnergyContainerItem container = (IEnergyContainerItem) stack.getItem();
+				final IEnergyContainerItem container = (IEnergyContainerItem) stack.getItem();
 				energy += container.getEnergyStored(stack);
 			}
 		}
@@ -104,10 +104,10 @@ public class EnergyStorageInventory extends EnergyStorage {
 		int max = 0;
 
 		for(int i = 0; i < energyInventory.getSizeInventory(); ++i) {
-			ItemStack stack = energyInventory.getStackInSlot(i);
+			final ItemStack stack = energyInventory.getStackInSlot(i);
 
 			if(stack != null && stack.getItem() instanceof IEnergyContainerItem) {
-				IEnergyContainerItem container = (IEnergyContainerItem) stack.getItem();
+				final IEnergyContainerItem container = (IEnergyContainerItem) stack.getItem();
 				max += container.getEnergyCapacity(stack);
 			}
 		}
@@ -116,13 +116,13 @@ public class EnergyStorageInventory extends EnergyStorage {
 	}
 
 	@Override
-	public float set(float amount) {
+	public float set(final float amount) {
 		energy = Math.min(getMaxEnergy(), Math.max(0, amount));
 		return energy;
 	}
 
 	@Override
-	public void setUsage(float usage) {
+	public void setUsage(final float usage) {
 		energyUsage = usage;
 		lastEnergy = getEnergy();
 	}

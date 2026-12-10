@@ -33,7 +33,7 @@ public class TileEntityGroundBridgeTeleporter extends TileEntityTF {
 		++ticks;
 	}
 
-	public boolean isReturnPortal(int metadata) {
+	public boolean isReturnPortal(final int metadata) {
 		return BlockGroundBridgeTeleporter.isReturnPortal(metadata);
 	}
 
@@ -47,17 +47,17 @@ public class TileEntityGroundBridgeTeleporter extends TileEntityTF {
 	}
 
 	@Override
-	public void readCustomNBT(NBTTagCompound nbt) {
+	public void readCustomNBT(final NBTTagCompound nbt) {
 		if(nbt.hasKey("ControlPanel", NBT.TAG_COMPOUND)) {
-			NBTTagCompound nbttagcompound = nbt.getCompoundTag("ControlPanel");
+			final NBTTagCompound nbttagcompound = nbt.getCompoundTag("ControlPanel");
 			controlPanel = new DimensionalCoords(nbttagcompound.getInteger("x"), nbttagcompound.getInteger("y"), nbttagcompound.getInteger("z"), nbttagcompound.getInteger("dim"));
 		}
 	}
 
 	@Override
-	public void writeCustomNBT(NBTTagCompound nbt) {
+	public void writeCustomNBT(final NBTTagCompound nbt) {
 		if(controlPanel != null) {
-			NBTTagCompound nbttagcompound = new NBTTagCompound();
+			final NBTTagCompound nbttagcompound = new NBTTagCompound();
 			nbttagcompound.setInteger("x", controlPanel.posX);
 			nbttagcompound.setInteger("y", controlPanel.posY);
 			nbttagcompound.setInteger("z", controlPanel.posZ);

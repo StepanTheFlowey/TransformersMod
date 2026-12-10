@@ -22,22 +22,22 @@ public class GuiButtonIO extends GuiButtonFlat {
 	public final TileEntityMachine machine;
 	public final ForgeDirection side;
 
-	public GuiButtonIO(int id, int x, int y, TileEntityMachine tile, ForgeDirection dir) {
+	public GuiButtonIO(final int id, final int x, final int y, final TileEntityMachine tile, final ForgeDirection dir) {
 		super(id, x, y, 13, "");
 		machine = tile;
 		side = dir;
 	}
 
 	@Override
-	public void drawButton(Minecraft mc, int mouseX, int mouseY) {
+	public void drawButton(final Minecraft mc, final int mouseX, final int mouseY) {
 		if(visible) {
 			mc.getTextureManager().bindTexture(tfButtonTextures);
 			GL11.glColor4f(1, 1, 1, 1);
 			field_146123_n = new Rectangle(xPosition, yPosition, width, height).contains(mouseX, mouseY);
-			int hoverState = getHoverState(field_146123_n);
+			final int hoverState = getHoverState(field_146123_n);
 
 			drawTexturedModalRect(xPosition, yPosition, 60 + side.ordinal() * width, 65 + hoverState * height, width, height);
-			EnumIO mode = machine.io[side.ordinal()];
+			final EnumIO mode = machine.io[side.ordinal()];
 
 			if(mode.ordinal() > 0) {
 				drawTexturedModalRect(xPosition, yPosition, 138 + (mode.ordinal() - 1) * width, 65, width, height);

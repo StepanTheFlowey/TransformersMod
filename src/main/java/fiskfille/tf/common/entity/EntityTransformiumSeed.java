@@ -22,14 +22,14 @@ public class EntityTransformiumSeed extends Entity {
 	public int maxFuse;
 	private EntityLivingBase placedBye;
 
-	public EntityTransformiumSeed(World world) {
+	public EntityTransformiumSeed(final World world) {
 		super(world);
 		preventEntitySpawning = true;
 		setSize(0.98F, 0.98F);
 		yOffset = height / 2.0F;
 	}
 
-	public EntityTransformiumSeed(World world, double x, double y, double z, EntityLivingBase entity) {
+	public EntityTransformiumSeed(final World world, final double x, final double y, final double z, final EntityLivingBase entity) {
 		this(world);
 		setPosition(x, y, z);
 		motionY = 0.05D;
@@ -84,21 +84,21 @@ public class EntityTransformiumSeed extends Entity {
 				int y = worldObj.getHeightValue((int) posX, (int) posZ);
 
 				for(int depth = 0; depth < 3; ++depth) {
-					Block block = worldObj.getBlock((int) posX, y - depth, (int) posZ);
+					final Block block = worldObj.getBlock((int) posX, y - depth, (int) posZ);
 
 					if(block != TFBlocks.transformiumStone && block != Blocks.air && block != Blocks.bedrock) {
 						worldObj.setBlock((int) posX, y - depth, (int) posZ, TFBlocks.transformiumStone);
 					}
 				}
 
-				Vec3 position = Vec3.createVectorHelper(posX, posY, posZ);
+				final Vec3 position = Vec3.createVectorHelper(posX, posY, posZ);
 
 				for(float angle = 0; angle < 360; ++angle) {
-					double range = fuse * 0.9;
-					Vec3 blockPosition = position.addVector(MathHelper.sin(-angle * 0.017453292F - (float) Math.PI) * range, range, MathHelper.cos(-angle * 0.017453292F - (float) Math.PI) * range);
+					final double range = fuse * 0.9;
+					final Vec3 blockPosition = position.addVector(MathHelper.sin(-angle * 0.017453292F - (float) Math.PI) * range, range, MathHelper.cos(-angle * 0.017453292F - (float) Math.PI) * range);
 
-					double x = (int) blockPosition.xCoord;
-					double z = (int) blockPosition.zCoord;
+					final double x = (int) blockPosition.xCoord;
+					final double z = (int) blockPosition.zCoord;
 					y = worldObj.getHeightValue((int) posX, (int) posZ);
 
 					for(int depth = 0; depth < 3; ++depth) {
@@ -109,9 +109,9 @@ public class EntityTransformiumSeed extends Entity {
 							worldObj.setBlock((int) x, y - depth, (int) z, TFBlocks.transformiumStone);
 						}
 
-						List<Entity> entities = getEntitiesNear(worldObj, x, y - depth, z, 5.0F);
+						final List<Entity> entities = getEntitiesNear(worldObj, x, y - depth, z, 5.0F);
 
-						for(Entity entity : entities) {
+						for(final Entity entity : entities) {
 							if(!entity.getUniqueID().equals(getUniqueID())) {
 								if(entity instanceof EntityLivingBase) {
 									entity.attackEntityFrom(DamageSource.onFire, Float.MAX_VALUE);
@@ -125,7 +125,7 @@ public class EntityTransformiumSeed extends Entity {
 		}
 	}
 
-	public static List<Entity> getEntitiesNear(World world, double x, double y, double z, float radius) {
+	public static List<Entity> getEntitiesNear(final World world, final double x, final double y, final double z, final float radius) {
 		return world.selectEntitiesWithinAABB(EntityLivingBase.class, AxisAlignedBB.getBoundingBox(x - radius, y - radius, z - radius, x + radius, y + radius, z + radius), IEntitySelector.selectAnything);
 	}
 
@@ -136,13 +136,13 @@ public class EntityTransformiumSeed extends Entity {
 	}
 
 	@Override
-	protected void writeEntityToNBT(NBTTagCompound nbt) {
+	protected void writeEntityToNBT(final NBTTagCompound nbt) {
 		nbt.setByte("Fuse", (byte) fuse);
 		nbt.setByte("MaxFuse", (byte) maxFuse);
 	}
 
 	@Override
-	protected void readEntityFromNBT(NBTTagCompound nbt) {
+	protected void readEntityFromNBT(final NBTTagCompound nbt) {
 		fuse = nbt.getByte("Fuse");
 		maxFuse = nbt.getByte("MaxFuse");
 	}
@@ -154,7 +154,7 @@ public class EntityTransformiumSeed extends Entity {
 	}
 
 	@Override
-	public void setPositionAndRotation2(double x, double y, double z, float yaw, float pitch, int steps) {
+	public void setPositionAndRotation2(final double x, final double y, final double z, final float yaw, final float pitch, final int steps) {
 	}
 
 	public EntityLivingBase getSeedPlacedBy() {

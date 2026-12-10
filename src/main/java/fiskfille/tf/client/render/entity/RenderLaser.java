@@ -15,7 +15,7 @@ public class RenderLaser extends Render {
 	public final ResourceLocation texture = new ResourceLocation(TransformersMod.modid, "textures/models/weapons/laser.png");
 
 	@Override
-	public void doRender(Entity entity, double x, double y, double z, float par8, float par9) {
+	public void doRender(final Entity entity, final double x, final double y, final double z, final float par8, final float par9) {
 		GL11.glPushMatrix();
 		GL11.glTranslated(x, y, z);
 		GL11.glEnable(GL11.GL_BLEND);
@@ -28,7 +28,7 @@ public class RenderLaser extends Render {
 	}
 
 	@Override
-	protected ResourceLocation getEntityTexture(Entity p_110775_1_) {
+	protected ResourceLocation getEntityTexture(final Entity p_110775_1_) {
 		return texture;
 	}
 }

@@ -10,7 +10,7 @@ public final class TFParticles {
 	private static final Minecraft mc = Minecraft.getMinecraft();
 	private static final World theWorld = mc.theWorld;
 
-	public static EntityFX spawnParticle(TFParticleType particleType, double x, double y, double z, float motionX, float motionY, float motionZ) {
+	public static EntityFX spawnParticle(final TFParticleType particleType, final double x, final double y, final double z, final float motionX, final float motionY, final float motionZ) {
 		if(mc != null && mc.renderViewEntity != null && mc.effectRenderer != null) {
 			if(theWorld.isRemote) {
 				int particleSetting = mc.gameSettings.particleSetting;
@@ -19,12 +19,12 @@ public final class TFParticles {
 					particleSetting = 2;
 				}
 
-				double diffX = mc.renderViewEntity.posX - x;
-				double diffY = mc.renderViewEntity.posY - y;
-				double diffZ = mc.renderViewEntity.posZ - z;
+				final double diffX = mc.renderViewEntity.posX - x;
+				final double diffY = mc.renderViewEntity.posY - y;
+				final double diffZ = mc.renderViewEntity.posZ - z;
 
 				EntityFX particle = null;
-				double maxRenderDistance = 16.0D;
+				final double maxRenderDistance = 16.0D;
 
 				if(diffX * diffX + diffY * diffY + diffZ * diffZ > maxRenderDistance * maxRenderDistance) {
 					return null;
@@ -34,14 +34,14 @@ public final class TFParticles {
 				}
 				else {
 					try {
-						Constructor c = particleType.particleClass.getConstructor(World.class, double.class, double.class, double.class, double.class, double.class, double.class);
+						final Constructor c = particleType.particleClass.getConstructor(World.class, double.class, double.class, double.class, double.class, double.class, double.class);
 						particle = (EntityFX) c.newInstance(theWorld, x, y, z, motionX, motionY, motionZ);
 
 						mc.effectRenderer.addEffect(particle);
 
 						return particle;
 					}
-					catch(Exception e) {
+					catch(final Exception e) {
 						e.printStackTrace();
 					}
 

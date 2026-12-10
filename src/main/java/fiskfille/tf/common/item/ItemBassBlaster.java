@@ -23,7 +23,7 @@ public class ItemBassBlaster extends Item {
 	}
 
 	@Override
-	public void onPlayerStoppedUsing(ItemStack stack, World world, EntityPlayer player, int time) {
+	public void onPlayerStoppedUsing(final ItemStack stack, final World world, final EntityPlayer player, final int time) {
 		if(TFHelper.getTransformer(player) instanceof TransformerSubwoofer && !world.isRemote && (player.inventory.hasItem(TFItems.energonCrystalShard) || player.capabilities.isCreativeMode)) {
 			stack.damageItem(1, player);
 
@@ -34,19 +34,19 @@ public class ItemBassBlaster extends Item {
 	}
 
 	@Override
-	public void onUsingTick(ItemStack stack, EntityPlayer player, int count) {
-		int duration = getMaxItemUseDuration(stack) - count;
+	public void onUsingTick(final ItemStack stack, final EntityPlayer player, final int count) {
+		final int duration = getMaxItemUseDuration(stack) - count;
 
 		if(duration < 60) {
 			if(player.inventory.hasItem(TFItems.energonCrystalShard) || player.capabilities.isCreativeMode) {
-				World world = player.worldObj;
+				final World world = player.worldObj;
 
 				for(int i = 0; i < 2; ++i) {
 					world.playSoundAtEntity(player, "note.bass", 1.0F, 0.8F);
 				}
 
 				if(!world.isRemote) {
-					EntityBassCharge entity = new EntityBassCharge(world, player);
+					final EntityBassCharge entity = new EntityBassCharge(world, player);
 
 					if(TFHelper.isFullyTransformed(player)) {
 						entity.posY -= 1.;
@@ -59,7 +59,7 @@ public class ItemBassBlaster extends Item {
 	}
 
 	@Override
-	public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
+	public ItemStack onItemRightClick(final ItemStack stack, final World world, final EntityPlayer player) {
 		if(TFHelper.getTransformer(player) instanceof TransformerSubwoofer && (player.inventory.hasItem(TFItems.energonCrystalShard) || player.capabilities.isCreativeMode)) {
 			player.setItemInUse(stack, getMaxItemUseDuration(stack));
 		}
@@ -68,22 +68,22 @@ public class ItemBassBlaster extends Item {
 	}
 
 	@Override
-	public ItemStack onEaten(ItemStack stack, World world, EntityPlayer player) {
+	public ItemStack onEaten(final ItemStack stack, final World world, final EntityPlayer player) {
 		return stack;
 	}
 
 	@Override
-	public int getMaxItemUseDuration(ItemStack stack) {
+	public int getMaxItemUseDuration(final ItemStack stack) {
 		return 72000;
 	}
 
 	@Override
-	public EnumAction getItemUseAction(ItemStack stack) {
+	public EnumAction getItemUseAction(final ItemStack stack) {
 		return EnumAction.none;
 	}
 
-	public List<Entity> getEntitiesNear(World world, double x, double y, double z, float par4) {
-		List<Entity> list = world.selectEntitiesWithinAABB(EntityLivingBase.class, AxisAlignedBB.getBoundingBox(x - par4, y - par4, z - par4, x + par4, y + par4, z + par4), IEntitySelector.selectAnything);
+	public List<Entity> getEntitiesNear(final World world, final double x, final double y, final double z, final float par4) {
+		final List<Entity> list = world.selectEntitiesWithinAABB(EntityLivingBase.class, AxisAlignedBB.getBoundingBox(x - par4, y - par4, z - par4, x + par4, y + par4, z + par4), IEntitySelector.selectAnything);
 		return list;
 	}
 }

@@ -28,7 +28,7 @@ public final class TransformersAPI {
 	 *
 	 * @param transformer The Transformer registered.
 	 */
-	public static void registerTransformer(Transformer transformer) {
+	public static void registerTransformer(final Transformer transformer) {
 		if(!transformers.contains(transformer)) {
 			transformers.add(transformer);
 		}
@@ -50,8 +50,8 @@ public final class TransformersAPI {
 	 * @param name The name of the Transformer
 	 * @return the Transformer with the specified name, or null if there is none.
 	 */
-	public static Transformer getTransformerByName(String name) {
-		for(Transformer transformer : transformers) {
+	public static Transformer getTransformerByName(final String name) {
+		for(final Transformer transformer : transformers) {
 			if(transformer.getName().equals(name)) {
 				return transformer;
 			}
@@ -65,7 +65,7 @@ public final class TransformersAPI {
 	 *
 	 * @param energon The energon type being registered.
 	 */
-	public static void registerEnergonType(Energon energon) {
+	public static void registerEnergonType(final Energon energon) {
 		if(!energonTypes.contains(energon)) {
 			energonTypes.add(energon);
 		}
@@ -85,8 +85,8 @@ public final class TransformersAPI {
 	 * @param name The name of the energon type
 	 * @return an instance of an energon type with the specified name
 	 */
-	public static Energon getEnergonTypeByName(String name) {
-		for(Energon energon : energonTypes) {
+	public static Energon getEnergonTypeByName(final String name) {
+		for(final Energon energon : energonTypes) {
 			if(energon.getId().equals(name)) {
 				return energon;
 			}
@@ -101,15 +101,15 @@ public final class TransformersAPI {
 	 * @param item The item to be assigned to.
 	 * @param displayableClass The Displayable registered.
 	 */
-	public static void registerDisplayable(Item item, Class<? extends Displayable> displayableClass) {
-		Side side = FMLCommonHandler.instance().getSide();
+	public static void registerDisplayable(final Item item, final Class<? extends Displayable> displayableClass) {
+		final Side side = FMLCommonHandler.instance().getSide();
 
 		if(side == Side.CLIENT) {
 			try {
-				Displayable displayable = displayableClass.newInstance();
+				final Displayable displayable = displayableClass.newInstance();
 				displayables.put(item, displayable);
 			}
-			catch(Exception e) {
+			catch(final Exception e) {
 				e.printStackTrace();
 			}
 		}
@@ -129,8 +129,8 @@ public final class TransformersAPI {
 	 * @param item The item to get the Displayable for.
 	 * @return the Displayable for the specific item.
 	 */
-	public static Displayable getDisplayableFor(Item item) {
-		for(Map.Entry<Item, Displayable> e : displayables.entrySet()) {
+	public static Displayable getDisplayableFor(final Item item) {
+		for(final Map.Entry<Item, Displayable> e : displayables.entrySet()) {
 			if(e.getKey() == item) {
 				return e.getValue();
 			}
@@ -143,8 +143,8 @@ public final class TransformersAPI {
 	 * @param item The item to query
 	 * @return if the specific item has a Displayable on the client side.
 	 */
-	public static boolean hasDisplayable(Item item) {
-		Side side = FMLCommonHandler.instance().getSide();
+	public static boolean hasDisplayable(final Item item) {
+		final Side side = FMLCommonHandler.instance().getSide();
 
 		if(side == Side.CLIENT) {
 			return getDisplayableFor(item) != null;

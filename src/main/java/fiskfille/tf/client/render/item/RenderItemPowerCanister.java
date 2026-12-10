@@ -24,28 +24,28 @@ public class RenderItemPowerCanister implements IItemRenderer {
 	private static final RenderItem renderItem = new RenderItem();
 
 	@Override
-	public boolean handleRenderType(ItemStack item, ItemRenderType type) {
+	public boolean handleRenderType(final ItemStack item, final ItemRenderType type) {
 		return true;
 	}
 
 	@Override
-	public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack item, ItemRendererHelper helper) {
+	public boolean shouldUseRenderHelper(final ItemRenderType type, final ItemStack item, final ItemRendererHelper helper) {
 		return type != ItemRenderType.INVENTORY;
 	}
 
 	@Override
-	public void renderItem(ItemRenderType type, ItemStack itemstack, Object... data) {
+	public void renderItem(final ItemRenderType type, final ItemStack itemstack, final Object... data) {
 		if(type == ItemRenderType.INVENTORY) {
 			renderItem.renderItemIntoGUI(mc.fontRenderer, mc.getTextureManager(), itemstack, 0, 0, true);
 
 			if(itemstack.getItem() instanceof IEnergyContainerItem) {
-				IEnergyContainerItem container = (IEnergyContainerItem) itemstack.getItem();
-				float energy = container.getEnergyStored(itemstack);
-				float max = container.getEnergyCapacity(itemstack);
-				float filled = energy / max;
+				final IEnergyContainerItem container = (IEnergyContainerItem) itemstack.getItem();
+				final float energy = container.getEnergyStored(itemstack);
+				final float max = container.getEnergyCapacity(itemstack);
+				final float filled = energy / max;
 
 				if(energy > 0) {
-					boolean flag = renderItem.renderWithColor;
+					final boolean flag = renderItem.renderWithColor;
 					TFRenderHelper.setLighting(TFRenderHelper.LIGHTING_LUMINOUS);
 					GL11.glDisable(GL11.GL_LIGHTING);
 					GL11.glEnable(GL11.GL_BLEND);
@@ -59,14 +59,14 @@ public class RenderItemPowerCanister implements IItemRenderer {
 					TFRenderHelper.resetLighting();
 				}
 
-				int shade = Math.round(255);
+				final int shade = Math.round(255);
 
 				GL11.glDisable(GL11.GL_LIGHTING);
 				GL11.glDisable(GL11.GL_DEPTH_TEST);
 				GL11.glDisable(GL11.GL_TEXTURE_2D);
 				GL11.glDisable(GL11.GL_ALPHA_TEST);
 				GL11.glShadeModel(GL11.GL_SMOOTH);
-				Tessellator tessellator = Tessellator.instance;
+				final Tessellator tessellator = Tessellator.instance;
 				renderQuad(tessellator, 2, 13, 13, 2, 0);
 				renderQuad(tessellator, 2, 13, 12, 1, 0x003838);
 				renderQuad(tessellator, 2, 13, filled * 12, 1, 0x005151, shade << 8 | shade);
@@ -95,13 +95,13 @@ public class RenderItemPowerCanister implements IItemRenderer {
 		}
 	}
 
-	public static void renderCanister(ItemStack itemstack) {
-		ItemPowerCanister container = (ItemPowerCanister) itemstack.getItem();
-		float energy = container.getEnergyStored(itemstack);
-		float max = container.getEnergyCapacity(itemstack);
+	public static void renderCanister(final ItemStack itemstack) {
+		final ItemPowerCanister container = (ItemPowerCanister) itemstack.getItem();
+		final float energy = container.getEnergyStored(itemstack);
+		final float max = container.getEnergyCapacity(itemstack);
 
 		if(energy > 0) {
-			Vec3 vec3 = Vec3.createVectorHelper(0, 0.0625F * 8.5F, 0);
+			final Vec3 vec3 = Vec3.createVectorHelper(0, 0.0625F * 8.5F, 0);
 			TFRenderHelper.renderEnergyStatic(vec3, vec3.addVector(0, -0.0625F * 7, 0), 1F / (128 + 256 * (1 - energy / max)), energy / max, 16, itemstack.hashCode());
 		}
 
@@ -111,7 +111,7 @@ public class RenderItemPowerCanister implements IItemRenderer {
 		GL11.glEnable(GL11.GL_CULL_FACE);
 	}
 
-	private void renderQuad(Tessellator tessellator, float x, float y, float width, float height, int color1, int color2) {
+	private void renderQuad(final Tessellator tessellator, final float x, final float y, final float width, final float height, final int color1, final int color2) {
 		tessellator.startDrawingQuads();
 		tessellator.setColorOpaque_I(color1);
 		tessellator.addVertex(x, y, 0);
@@ -122,7 +122,7 @@ public class RenderItemPowerCanister implements IItemRenderer {
 		tessellator.draw();
 	}
 
-	private void renderQuad(Tessellator tessellator, float x, float y, float width, float height, int color) {
+	private void renderQuad(final Tessellator tessellator, final float x, final float y, final float width, final float height, final int color) {
 		renderQuad(tessellator, x, y, width, height, color, color);
 	}
 }

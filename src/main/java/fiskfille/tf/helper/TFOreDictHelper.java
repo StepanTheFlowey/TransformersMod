@@ -8,12 +8,12 @@ import net.minecraftforge.oredict.OreDictionary;
 import com.google.common.collect.Lists;
 
 public final class TFOreDictHelper {
-	public static List<String> getAliases(ItemStack itemstack) {
-		List<String> list = Lists.newArrayList();
-		int[] ids = OreDictionary.getOreIDs(itemstack);
+	public static List<String> getAliases(final ItemStack itemstack) {
+		final List<String> list = Lists.newArrayList();
+		final int[] ids = OreDictionary.getOreIDs(itemstack);
 
 		for(int i = 0; i < ids.length; ++i) {
-			int id = ids[i];
+			final int id = ids[i];
 			list.add(OreDictionary.getOreName(id));
 		}
 

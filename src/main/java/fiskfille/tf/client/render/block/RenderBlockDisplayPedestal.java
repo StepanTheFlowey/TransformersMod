@@ -18,16 +18,16 @@ public class RenderBlockDisplayPedestal implements ISimpleBlockRenderingHandler 
 	public static final int renderId = RenderingRegistry.getNextAvailableRenderId();
 
 	@Override
-	public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId, RenderBlocks renderer) {
-		boolean flag = !renderer.hasOverrideBlockTexture();
+	public boolean renderWorldBlock(final IBlockAccess world, final int x, final int y, final int z, final Block block, final int modelId, final RenderBlocks renderer) {
+		final boolean flag = !renderer.hasOverrideBlockTexture();
 		boolean flag1 = false;
 
-		BlockIcon[] icons = BlockDisplayPedestal.getTexture(world.getBlockMetadata(x, y, z));
-		AxisAlignedBB[] bounds = BlockDisplayPedestal.getBounds();
+		final BlockIcon[] icons = BlockDisplayPedestal.getTexture(world.getBlockMetadata(x, y, z));
+		final AxisAlignedBB[] bounds = BlockDisplayPedestal.getBounds();
 		renderer.setRenderAllFaces(true);
 
 		for(int i = 0; i < Math.min(icons.length, bounds.length); ++i) {
-			AxisAlignedBB aabb = bounds[i];
+			final AxisAlignedBB aabb = bounds[i];
 
 			if(flag) {
 				renderer.setOverrideBlockTexture(icons[i].block.getIcon(icons[i].side, icons[i].metadata));
@@ -45,15 +45,15 @@ public class RenderBlockDisplayPedestal implements ISimpleBlockRenderingHandler 
 	}
 
 	@Override
-	public void renderInventoryBlock(Block block, int metadata, int modelID, RenderBlocks renderer) {
-		BlockIcon[] icons = BlockDisplayPedestal.getTexture(metadata);
-		AxisAlignedBB[] bounds = BlockDisplayPedestal.getBounds();
+	public void renderInventoryBlock(final Block block, final int metadata, final int modelID, final RenderBlocks renderer) {
+		final BlockIcon[] icons = BlockDisplayPedestal.getTexture(metadata);
+		final AxisAlignedBB[] bounds = BlockDisplayPedestal.getBounds();
 
 		GL11.glRotatef(90.0F, 0.0F, 1.0F, 0.0F);
 		GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
 
 		for(int i = 0; i < Math.min(icons.length, bounds.length); ++i) {
-			AxisAlignedBB aabb = bounds[i];
+			final AxisAlignedBB aabb = bounds[i];
 
 			renderer.setOverrideBlockTexture(icons[i].block.getIcon(icons[i].side, icons[i].metadata));
 			renderer.setRenderBounds(aabb.minX, aabb.minY, aabb.minZ, aabb.maxX, aabb.maxY, aabb.maxZ);
@@ -65,7 +65,7 @@ public class RenderBlockDisplayPedestal implements ISimpleBlockRenderingHandler 
 	}
 
 	@Override
-	public boolean shouldRender3DInInventory(int modelId) {
+	public boolean shouldRender3DInInventory(final int modelId) {
 		return true;
 	}
 

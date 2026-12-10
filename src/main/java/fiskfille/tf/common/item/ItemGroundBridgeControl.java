@@ -9,12 +9,12 @@ import fiskfille.tf.common.block.BlockControlPanel;
 import fiskfille.tf.common.block.TFBlocks;
 
 public class ItemGroundBridgeControl extends ItemMachine {
-	public ItemGroundBridgeControl(Block block) {
+	public ItemGroundBridgeControl(final Block block) {
 		super(block);
 	}
 
 	@Override
-	public boolean onItemUse(ItemStack itemstack, EntityPlayer player, World world, int x, int y, int z, int side, float hitX, float hitY, float hitZ) {
+	public boolean onItemUse(final ItemStack itemstack, final EntityPlayer player, final World world, int x, int y, int z, final int side, final float hitX, final float hitY, final float hitZ) {
 		if(world.isRemote) {
 			return true;
 		}
@@ -43,8 +43,8 @@ public class ItemGroundBridgeControl extends ItemMachine {
 				++x;
 			}
 
-			BlockControlPanel block = (BlockControlPanel) TFBlocks.groundBridgeControlPanel;
-			int direction = MathHelper.floor_double(player.rotationYaw * 4.0F / 360.0F + 0.5D) & 3;
+			final BlockControlPanel block = (BlockControlPanel) TFBlocks.groundBridgeControlPanel;
+			final int direction = MathHelper.floor_double(player.rotationYaw * 4.0F / 360.0F + 0.5D) & 3;
 			byte x1 = 0;
 			byte z1 = 0;
 

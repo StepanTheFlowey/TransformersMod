@@ -12,17 +12,17 @@ public class RenderItemBassBlaster implements IItemRenderer {
 	private final ModelBassBlaster model = new ModelBassBlaster();
 
 	@Override
-	public boolean handleRenderType(ItemStack item, ItemRenderType type) {
+	public boolean handleRenderType(final ItemStack item, final ItemRenderType type) {
 		return type == ItemRenderType.EQUIPPED || type == ItemRenderType.EQUIPPED_FIRST_PERSON;
 	}
 
 	@Override
-	public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack item, ItemRendererHelper helper) {
+	public boolean shouldUseRenderHelper(final ItemRenderType type, final ItemStack item, final ItemRendererHelper helper) {
 		return false;
 	}
 
 	@Override
-	public void renderItem(ItemRenderType type, ItemStack item, Object... data) {
+	public void renderItem(final ItemRenderType type, final ItemStack item, final Object... data) {
 		Minecraft.getMinecraft().renderEngine.bindTexture(new ResourceLocation(TransformersMod.modid, "textures/models/weapons/bass_blaster.png"));
 
 		if(type == ItemRenderType.EQUIPPED_FIRST_PERSON) {
@@ -32,7 +32,7 @@ public class RenderItemBassBlaster implements IItemRenderer {
 			GL11.glRotatef(210, 0, 0, 1);
 			GL11.glRotatef(90, 0, 1, 0);
 
-			float f = 1.8F;
+			final float f = 1.8F;
 			GL11.glScalef(f, f, f);
 			model.render();
 			GL11.glPopMatrix();
@@ -44,7 +44,7 @@ public class RenderItemBassBlaster implements IItemRenderer {
 			GL11.glRotatef(-95, 0, 1, 0);
 			GL11.glRotatef(30, 1, 0, 0);
 
-			float f = 1.0F;
+			final float f = 1.0F;
 			GL11.glScalef(f, f, f);
 			model.render();
 			GL11.glPopMatrix();

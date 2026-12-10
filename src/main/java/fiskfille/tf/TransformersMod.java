@@ -47,7 +47,7 @@ public final class TransformersMod {
 	public static final CreativeTabs tabTransformers = new CreativeTabTransformers();
 
 	@EventHandler
-	public void preInit(FMLPreInitializationEvent event) {
+	public void preInit(final FMLPreInitializationEvent event) {
 		if(!TFLoadingPlugin.loaded) {
 			System.out.println("TransformersMod coremod not added! -Dfml.coreMods.load=fiskfille.tf.asm.TFLoadingPlugin");
 			FMLCommonHandler.instance().exitJava(0, false);
@@ -55,7 +55,7 @@ public final class TransformersMod {
 
 		TransformerManager.register();
 
-		Configuration config = new Configuration(event.getSuggestedConfigurationFile());
+		final Configuration config = new Configuration(event.getSuggestedConfigurationFile());
 		config.load();
 		TFConfig.load(config);
 
@@ -68,7 +68,7 @@ public final class TransformersMod {
 	}
 
 	@EventHandler
-	public void init(FMLInitializationEvent event) {
+	public void init(final FMLInitializationEvent event) {
 		proxy.init();
 
 		if(Loader.isModLoaded("Waila")) {
@@ -77,13 +77,13 @@ public final class TransformersMod {
 	}
 
 	@EventHandler
-	public void postInit(FMLPostInitializationEvent event) {
+	public void postInit(final FMLPostInitializationEvent event) {
 		ForgeChunkManager.setForcedChunkLoadingCallback(this, new TFLoadingCallback());
 	}
 
 	@EventHandler
-	public void missingMappings(FMLMissingMappingsEvent event) {
-		for(MissingMapping mapping : event.get()) {
+	public void missingMappings(final FMLMissingMappingsEvent event) {
+		for(final MissingMapping mapping : event.get()) {
 			remap(mapping, "transformium", TFItems.transformiumFragment);
 			remap(mapping, "energon_crystal_piece", TFItems.energonCrystalShard);
 			remap(mapping, "red_energon_crystal_piece", TFItems.redEnergonCrystalShard);
@@ -92,13 +92,13 @@ public final class TransformersMod {
 		}
 	}
 
-	private void remap(MissingMapping mapping, String name, Item item) {
+	private void remap(final MissingMapping mapping, final String name, final Item item) {
 		if(mapping.type == GameRegistry.Type.ITEM && mapping.name.equals(modid + ":" + name)) {
 			mapping.remap(item);
 		}
 	}
 
-	private void remap(MissingMapping mapping, String name, Block block) {
+	private void remap(final MissingMapping mapping, final String name, final Block block) {
 		remap(mapping, name, Item.getItemFromBlock(block));
 
 		if(mapping.type == GameRegistry.Type.BLOCK && mapping.name.equals(modid + ":" + name)) {

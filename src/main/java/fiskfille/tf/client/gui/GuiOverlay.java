@@ -44,15 +44,15 @@ public class GuiOverlay extends Gui {
 
 	@SubscribeEvent
 	@SideOnly(Side.CLIENT)
-	public void onRender(RenderGameOverlayEvent.Pre event) {
+	public void onRender(final RenderGameOverlayEvent.Pre event) {
 		if(!event.isCanceled()) {
-			int width = event.resolution.getScaledWidth();
-			int height = event.resolution.getScaledHeight();
-			EntityPlayer player = mc.thePlayer;
+			final int width = event.resolution.getScaledWidth();
+			final int height = event.resolution.getScaledHeight();
+			final EntityPlayer player = mc.thePlayer;
 
 			if(event.type == ElementType.HOTBAR) {
-				Transformer transformer = TFHelper.getTransformer(player);
-				boolean flag = transformer == null || transformer.renderSpeedAndNitro(player, TFData.ALT_MODE.get(player));
+				final Transformer transformer = TFHelper.getTransformer(player);
+				final boolean flag = transformer == null || transformer.renderSpeedAndNitro(player, TFData.ALT_MODE.get(player));
 
 				if(flag) {
 					renderNitroAndSpeed(event, width, height, player);
@@ -65,22 +65,22 @@ public class GuiOverlay extends Gui {
 		}
 	}
 
-	public void renderLaserCharge(RenderGameOverlayEvent.Pre event, int width, int height, EntityPlayer player) {
-		int altMode = TFData.ALT_MODE.get(player);
+	public void renderLaserCharge(final RenderGameOverlayEvent.Pre event, final int width, final int height, final EntityPlayer player) {
+		final int altMode = TFData.ALT_MODE.get(player);
 
-		ItemStack heldItem = player.getHeldItem();
-		Transformer transformer = TFHelper.getTransformer(player);
-		boolean hasSniper = heldItem != null && heldItem.getItem() instanceof ItemVurpsSniper && TFHelper.isInRobotMode(player);
+		final ItemStack heldItem = player.getHeldItem();
+		final Transformer transformer = TFHelper.getTransformer(player);
+		final boolean hasSniper = heldItem != null && heldItem.getItem() instanceof ItemVurpsSniper && TFHelper.isInRobotMode(player);
 
 		if(transformer instanceof TransformerVurp && (hasSniper || transformer.canShoot(player, altMode))) {
-			float stealthModeTimer = TFHelper.getStealthModeTimer(player);
+			final float stealthModeTimer = TFHelper.getStealthModeTimer(player);
 
 			GL11.glDisable(GL11.GL_TEXTURE_2D);
 			GL11.glEnable(GL11.GL_BLEND);
 			GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
 			GL11.glColor4f(0F, 0F, 0F, 0.3F);
 
-			int offset = Math.round((1 - Math.min(TFHelper.getTransformationTimer(player), stealthModeTimer)) * 210);
+			final int offset = Math.round((1 - Math.min(TFHelper.getTransformationTimer(player), stealthModeTimer)) * 210);
 			int x = 6 - offset;
 
 			if(hasSniper) {
@@ -123,7 +123,7 @@ public class GuiOverlay extends Gui {
 			GL11.glDepthMask(true);
 			GL11.glEnable(GL11.GL_DEPTH_TEST);
 
-			float scale = 0.5F;
+			final float scale = 0.5F;
 			GL11.glPushMatrix();
 			GL11.glScalef(scale, scale, scale);
 			drawString(mc.fontRenderer, I18n.format("stats.ammo.name", I18n.format(transformer.getShootItem(altMode).getUnlocalizedName() + ".name")), (int) ((x - 1) / scale), (int) ((y + 17) / scale), 0xffffff);
@@ -131,13 +131,13 @@ public class GuiOverlay extends Gui {
 		}
 	}
 
-	public void renderNitroAndSpeed(RenderGameOverlayEvent.Pre event, int width, int height, EntityPlayer player) {
-		float transformationTimer = TFHelper.getTransformationTimer(player);
+	public void renderNitroAndSpeed(final RenderGameOverlayEvent.Pre event, final int width, final int height, final EntityPlayer player) {
+		final float transformationTimer = TFHelper.getTransformationTimer(player);
 
 		if(transformationTimer > 0) {
-			float nitro = TFHelper.median(TFData.NITRO.get(player), TFData.PREV_NITRO.get(player), event.partialTicks);
-			double speed = TFHelper.median(GuiOverlay.speed, GuiOverlay.prevSpeed, event.partialTicks);
-			int offset = Math.round((1 - transformationTimer) * 210);
+			final float nitro = TFHelper.median(TFData.NITRO.get(player), TFData.PREV_NITRO.get(player), event.partialTicks);
+			final double speed = TFHelper.median(GuiOverlay.speed, GuiOverlay.prevSpeed, event.partialTicks);
+			final int offset = Math.round((1 - transformationTimer) * 210);
 
 			GL11.glDisable(GL11.GL_TEXTURE_2D);
 			GL11.glEnable(GL11.GL_BLEND);
@@ -161,13 +161,13 @@ public class GuiOverlay extends Gui {
 		}
 	}
 
-	public void renderShotsLeft(RenderGameOverlayEvent.Pre event, int width, int height, EntityPlayer player) {
-		Transformer transformer = TFHelper.getTransformer(player);
-		int altMode = TFData.ALT_MODE.get(player);
+	public void renderShotsLeft(final RenderGameOverlayEvent.Pre event, final int width, final int height, final EntityPlayer player) {
+		final Transformer transformer = TFHelper.getTransformer(player);
+		final int altMode = TFData.ALT_MODE.get(player);
 
 		if(transformer != null && !(transformer instanceof TransformerVurp)) {
-			float transformationTimer = TFHelper.getTransformationTimer(player);
-			float stealthModeTimer = TFHelper.getStealthModeTimer(player);
+			final float transformationTimer = TFHelper.getTransformationTimer(player);
+			final float stealthModeTimer = TFHelper.getStealthModeTimer(player);
 
 			if(transformationTimer > 0 && transformer.canShoot(player, altMode)) {
 				float f = transformationTimer;
@@ -176,11 +176,11 @@ public class GuiOverlay extends Gui {
 					f = stealthModeTimer;
 				}
 
-				int offset = Math.round((1 - Math.min(transformationTimer, f)) * 210);
-				int y = 30;
-				int x = 6;
-				int j = 20 - TFShootManager.shootCooldown;
-				double d = j * 2.5;
+				final int offset = Math.round((1 - Math.min(transformationTimer, f)) * 210);
+				final int y = 30;
+				final int x = 6;
+				final int j = 20 - TFShootManager.shootCooldown;
+				final double d = j * 2.5;
 				String shotsLeft = "" + TFShootManager.shotsLeft;
 
 				if(TFShootManager.shotsLeft <= 0) {
@@ -210,7 +210,7 @@ public class GuiOverlay extends Gui {
 				GL11.glDepthMask(true);
 				GL11.glEnable(GL11.GL_DEPTH_TEST);
 
-				float scale = 0.5F;
+				final float scale = 0.5F;
 				GL11.glPushMatrix();
 				GL11.glTranslatef(x - 1 - offset, y + 16, 0);
 				GL11.glScalef(scale, scale, scale);
@@ -219,10 +219,10 @@ public class GuiOverlay extends Gui {
 			}
 		}
 		else if(transformer instanceof TransformerVurp) {
-			ItemStack heldItem = player.getHeldItem();
+			final ItemStack heldItem = player.getHeldItem();
 
 			if(heldItem != null) {
-				float transformationTimer = TFHelper.getTransformationTimer(player);
+				final float transformationTimer = TFHelper.getTransformationTimer(player);
 
 				if(transformationTimer == 0 && heldItem.getItem() == TFItems.vurpsSniper) {
 					GL11.glEnable(GL11.GL_BLEND);
@@ -236,7 +236,7 @@ public class GuiOverlay extends Gui {
 						GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 						GL11.glDisable(GL11.GL_ALPHA_TEST);
 						mc.getTextureManager().bindTexture(new ResourceLocation(TransformersMod.modid, "textures/misc/sniper_scope.png"));
-						Tessellator tessellator = Tessellator.instance;
+						final Tessellator tessellator = Tessellator.instance;
 						tessellator.startDrawingQuads();
 						tessellator.addVertexWithUV(0.0D, height, -90.0D, 0.0D, 1.0D);
 						tessellator.addVertexWithUV(width, height, -90.0D, 1.0D, 1.0D);
@@ -253,11 +253,11 @@ public class GuiOverlay extends Gui {
 		}
 	}
 
-	public void renderKatanaDash(RenderGameOverlayEvent.Pre event, int width, int height, EntityPlayer player) {
+	public void renderKatanaDash(final RenderGameOverlayEvent.Pre event, final int width, final int height, final EntityPlayer player) {
 		if(player.getHeldItem() != null && player.getHeldItem().getItem() == TFItems.purgesKatana && !TFHelper.isFullyTransformed(player) && TFHelper.getTransformer(player) instanceof TransformerPurge) {
 			if(player.isUsingItem()) {
-				int x = width / 2 - 26;
-				int j = TFItems.purgesKatana.getMaxItemUseDuration(player.getHeldItem()) - player.getItemInUseCount();
+				final int x = width / 2 - 26;
+				final int j = TFItems.purgesKatana.getMaxItemUseDuration(player.getHeldItem()) - player.getItemInUseCount();
 				double d = (double) j / 10;
 
 				if(d > 2.0D) {
@@ -287,7 +287,7 @@ public class GuiOverlay extends Gui {
 		}
 	}
 
-	public void renderCrossbowAmmo(RenderGameOverlayEvent.Pre event, int width, int height, EntityPlayer player) {
+	public void renderCrossbowAmmo(final RenderGameOverlayEvent.Pre event, final int width, final int height, final EntityPlayer player) {
 
 	}
 }

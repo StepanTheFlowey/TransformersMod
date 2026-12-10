@@ -20,7 +20,7 @@ public class NEITransformersModConfig implements IConfigureNEI {
 		API.hideItem(new ItemStack(TFBlocks.groundBridgeTeleporter, 1, OreDictionary.WILDCARD_VALUE));
 	}
 
-	public void registerHandler(Object obj) {
+	public void registerHandler(final Object obj) {
 		if(obj instanceof ICraftingHandler) {
 			API.registerRecipeHandler((ICraftingHandler) obj);
 		}

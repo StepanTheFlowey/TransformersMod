@@ -62,7 +62,7 @@ public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 	public final DimensionalCoords tileCoords;
 	public TileDataControlPanel data;
 
-	public GuiGroundBridge(InventoryPlayer inventoryPlayer, InventoryGroundBridge inventoryGroundBridge, DimensionalCoords coords) {
+	public GuiGroundBridge(final InventoryPlayer inventoryPlayer, final InventoryGroundBridge inventoryGroundBridge, final DimensionalCoords coords) {
 		super(new ContainerGroundBridge(inventoryPlayer, inventoryGroundBridge));
 		inventory = inventoryGroundBridge;
 		tileCoords = coords;
@@ -72,8 +72,8 @@ public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 	@Override
 	public void initGui() {
 		super.initGui();
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
 
 		if(data == null) {
 			return;
@@ -87,7 +87,7 @@ public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 		buttonList.add(buttonDirection = new GuiButtonFlat(4, x + 156, y + 49, 13, ""));
 
 		Keyboard.enableRepeatEvents(true);
-		int[] destination = data.destination.toArray();
+		final int[] destination = data.destination.toArray();
 
 		for(int i = 0; i < coordinateFields.length; ++i) {
 			coordinateFields[i] = new GuiTextFieldFlat(fontRendererObj, x + 7 + 55 * i, y + 7, 52);
@@ -103,7 +103,7 @@ public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 	@Override
 	public void updateScreen() {
 		super.updateScreen();
-		TileData newData = TFTileHelper.getTileData(tileCoords);
+		final TileData newData = TFTileHelper.getTileData(tileCoords);
 
 		if(newData instanceof TileDataControlPanel) {
 			data = (TileDataControlPanel) newData;
@@ -113,7 +113,7 @@ public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 			return;
 		}
 
-		int[] newDestination = data.destination.toArray();
+		final int[] newDestination = data.destination.toArray();
 
 		for(int i = 0; i < coordinateFields.length; ++i) {
 			coordinateFields[i].updateCursorCounter();
@@ -121,19 +121,19 @@ public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 			try {
 				newDestination[i] = Integer.valueOf(coordinateFields[i].getText());
 			}
-			catch(Exception e) {
+			catch(final Exception e) {
 			}
 		}
 
 		if(inventory.getStackInSlot(0) != null) {
-			int[] originalDestination = data.destination.toArray();
+			final int[] originalDestination = data.destination.toArray();
 
 			for(int i = 0; i < coordinateFields.length; ++i) {
 				coordinateFields[i].setText(originalDestination[i] + "");
 			}
 		}
 		else if(!data.activationLeverState) {
-			DimensionalCoords coords = DimensionalCoords.fromArray(newDestination);
+			final DimensionalCoords coords = DimensionalCoords.fromArray(newDestination);
 
 			if(!data.destination.equals(coords)) {
 				coords.set(newDestination[0], newDestination[1], newDestination[2], newDestination[3]);
@@ -152,10 +152,10 @@ public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 	}
 
 	public void updateButtons() {
-		boolean activationLeverState = data.activationLeverState;
-		boolean canEditCoords = data != null && !activationLeverState && inventory.getStackInSlot(0) == null;
+		final boolean activationLeverState = data.activationLeverState;
+		final boolean canEditCoords = data != null && !activationLeverState && inventory.getStackInSlot(0) == null;
 
-		for(GuiTextField coordinateField : coordinateFields) {
+		for(final GuiTextField coordinateField : coordinateFields) {
 			coordinateField.setEnabled(canEditCoords);
 		}
 
@@ -166,7 +166,7 @@ public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 		dimensionField.setEnabled(canEditCoords && data.hasUpgrade(DataCore.spaceBridge));
 
 		if(data != null) {
-			String[] directions = {"north", "east", "south", "west"};
+			final String[] directions = {"north", "east", "south", "west"};
 			buttonDirection.displayString = I18n.format("direction." + directions[data.direction % directions.length] + ".short");
 
 			dimensionField.setText(TFDimensionHelper.getDimensionName(data.destination.dimension));
@@ -175,8 +175,8 @@ public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 	}
 
 	@Override
-	protected void actionPerformed(GuiButton button) {
-		int id = button.id;
+	protected void actionPerformed(final GuiButton button) {
+		final int id = button.id;
 
 		if(id == 0 || id == 1) {
 			TFNetworkManager.networkWrapper.sendToServer(new MessageTileTrigger(tileCoords, mc.thePlayer, 14));
@@ -192,15 +192,15 @@ public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 	}
 
 	@Override
-	protected void keyTyped(char c, int key) {
+	protected void keyTyped(final char c, final int key) {
 		super.keyTyped(c, key);
 
-		for(GuiTextField coordinateField : coordinateFields) {
+		for(final GuiTextField coordinateField : coordinateFields) {
 			coordinateField.textboxKeyTyped(c, key);
 			String s = "";
 
 			for(int k = 0; k < coordinateField.getText().length(); ++k) {
-				char c1 = coordinateField.getText().charAt(k);
+				final char c1 = coordinateField.getText().charAt(k);
 
 				if(Character.isDigit(c1) || k == 0 && c1 == '-') {
 					s += c1;
@@ -214,35 +214,35 @@ public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 	}
 
 	@Override
-	protected void mouseClicked(int mouseX, int mouseY, int button) {
+	protected void mouseClicked(final int mouseX, final int mouseY, final int button) {
 		super.mouseClicked(mouseX, mouseY, button);
 
-		for(GuiTextField coordinateField : coordinateFields) {
+		for(final GuiTextField coordinateField : coordinateFields) {
 			coordinateField.mouseClicked(mouseX, mouseY, button);
 		}
 	}
 
 	@Override
-	protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
+	protected void drawGuiContainerForegroundLayer(final int mouseX, final int mouseY) {
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
 
 		if(data == null) {
 			return;
 		}
 
-		String destDimension = String.valueOf(data.destination.dimension);
+		final String destDimension = String.valueOf(data.destination.dimension);
 		fontRendererObj.drawString(destDimension, (buttonDimLeft.xPosition + buttonDimRight.xPosition + buttonDimRight.width - fontRendererObj.getStringWidth(destDimension)) / 2 - x, (buttonDimLeft.yPosition + buttonDimLeft.height / 2 + buttonDimRight.yPosition + buttonDimRight.height / 2 - fontRendererObj.FONT_HEIGHT + 1) / 2 + 1 - y, -1);
 
 		if(data.hasUpgrade(DataCore.leveler)) {
-			String modifiedY = "(-> " + data.modifiedDestY + ")";
+			final String modifiedY = "(-> " + data.modifiedDestY + ")";
 			fontRendererObj.drawString(modifiedY, coordinateFields[1].xPosition + (coordinateFields[1].width - fontRendererObj.getStringWidth(modifiedY)) / 2 - x, coordinateFields[1].yPosition + coordinateFields[1].height + fontRendererObj.FONT_HEIGHT / 2 - y, 0x7F7F7F);
 		}
 
 		TFRenderHelper.setupRenderItemIntoGUI();
 
 		for(int i = 0; i < data.upgrades.size(); ++i) {
-			DataCore core = data.upgrades.get(i);
+			final DataCore core = data.upgrades.get(i);
 
 			if(core != null) {
 				TFRenderHelper.renderItemIntoGUI(116 + i * 18, 28, new ItemStack(TFItems.dataCore, 1, core.index));
@@ -253,28 +253,28 @@ public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 	}
 
 	@Override
-	protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
+	protected void drawGuiContainerBackgroundLayer(final float partialTicks, final int mouseX, final int mouseY) {
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
 
 		GL11.glColor4f(1, 1, 1, 1);
 		mc.getTextureManager().bindTexture(guiTextures);
 		drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
 
 		drawTexturedModalRect(x + xSize + 2, y + 2, 192, 0, 16, 86);
-		float energy = data.getEnergy();
+		final float energy = data.getEnergy();
 
 		if(energy > 0) {
-			float f = energy / data.getMaxEnergy();
+			final float f = energy / data.getMaxEnergy();
 			drawTexturedModalRect(x + xSize + 6, y + 6 + Math.round(78 * (1 - f)), 208, Math.round(78 * (1 - f)), 8, Math.round(78 * f));
 		}
 
 		for(int i = 0; i < data.errors.size(); ++i) {
-			boolean flag = new Rectangle(x + xSize + 20, y + 10 + i * 17, 16, 16).contains(mouseX, mouseY);
+			final boolean flag = new Rectangle(x + xSize + 20, y + 10 + i * 17, 16, 16).contains(mouseX, mouseY);
 			drawTexturedModalRect(x + xSize + 20, y + 10 + i * 17, 176, flag ? 16 : 0, 16, 16);
 		}
 
-		for(GuiTextField coordinateField : coordinateFields) {
+		for(final GuiTextField coordinateField : coordinateFields) {
 			coordinateField.drawTextBox();
 		}
 
@@ -282,13 +282,13 @@ public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 	}
 
 	@Override
-	public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+	public void drawScreen(final int mouseX, final int mouseY, final float partialTicks) {
 		super.drawScreen(mouseX, mouseY, partialTicks);
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
 
 		for(int i = 0; i < data.upgrades.size(); ++i) {
-			DataCore core = data.upgrades.get(i);
+			final DataCore core = data.upgrades.get(i);
 
 			if(core != null && new Rectangle(x + 115 + i * 18, y + 27, 18, 18).contains(mouseX, mouseY)) {
 				drawHoveringText(Arrays.asList(core.getTranslatedName()), mouseX, mouseY, fontRendererObj);
@@ -296,10 +296,10 @@ public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 		}
 
 		for(int i = 0; i < data.errors.size(); ++i) {
-			ErrorContainer container = data.errors.get(i);
+			final ErrorContainer container = data.errors.get(i);
 
 			if(new Rectangle(x + xSize + 20, y + 10 + i * 17, 16, 16).contains(mouseX, mouseY)) {
-				List<String> list = fontRendererObj.listFormattedStringToWidth(container.translate(), 200);
+				final List<String> list = fontRendererObj.listFormattedStringToWidth(container.translate(), 200);
 
 				for(int j = 0; j < list.size(); ++j) {
 					list.set(j, EnumChatFormatting.RED + list.get(j));
@@ -311,7 +311,7 @@ public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 	}
 
 	@Override
-	public VisiblityData modifyVisiblity(GuiContainer gui, VisiblityData currentVisibility) {
+	public VisiblityData modifyVisiblity(final GuiContainer gui, final VisiblityData currentVisibility) {
 		if(width - xSize < 107) {
 			currentVisibility.showWidgets = false;
 		}
@@ -327,24 +327,24 @@ public class GuiGroundBridge extends GuiContainerTF implements INEIGuiHandler {
 	}
 
 	@Override
-	public Iterable<Integer> getItemSpawnSlots(GuiContainer gui, ItemStack item) {
+	public Iterable<Integer> getItemSpawnSlots(final GuiContainer gui, final ItemStack item) {
 		return null;
 	}
 
 	@Override
-	public List<TaggedInventoryArea> getInventoryAreas(GuiContainer gui) {
+	public List<TaggedInventoryArea> getInventoryAreas(final GuiContainer gui) {
 		return Collections.emptyList();
 	}
 
 	@Override
-	public boolean handleDragNDrop(GuiContainer gui, int mousex, int mousey, ItemStack draggedStack, int button) {
+	public boolean handleDragNDrop(final GuiContainer gui, final int mousex, final int mousey, final ItemStack draggedStack, final int button) {
 		return false;
 	}
 
 	@Override
-	public boolean hideItemPanelSlot(GuiContainer gui, int x, int y, int w, int h) {
-		Rectangle slot = new Rectangle(x, y, w, h);
-		Rectangle bounds = new Rectangle(guiLeft + xSize, guiTop, 18, 88);
+	public boolean hideItemPanelSlot(final GuiContainer gui, final int x, final int y, final int w, final int h) {
+		final Rectangle slot = new Rectangle(x, y, w, h);
+		final Rectangle bounds = new Rectangle(guiLeft + xSize, guiTop, 18, 88);
 
 		slot.grow(4, 4);
 

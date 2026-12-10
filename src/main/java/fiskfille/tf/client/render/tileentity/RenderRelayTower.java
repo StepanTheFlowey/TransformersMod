@@ -20,8 +20,8 @@ public class RenderRelayTower extends TileEntitySpecialRenderer {
 	private final ModelRelayTower modelTower = new ModelRelayTower();
 	private final ModelRelayTower modelTorch = new ModelRelayTorch();
 
-	public void render(TileEntityRelayTower tower, double x, double y, double z, float partialTicks) {
-		World world = tower.getWorldObj();
+	public void render(final TileEntityRelayTower tower, final double x, final double y, final double z, final float partialTicks) {
+		final World world = tower.getWorldObj();
 		int metadata = 0;
 
 		if(world != null) {
@@ -29,14 +29,14 @@ public class RenderRelayTower extends TileEntitySpecialRenderer {
 		}
 
 		if(tower.isValid(metadata)) {
-			ModelRelayTower model = getModel(tower);
+			final ModelRelayTower model = getModel(tower);
 
 			GL11.glPushMatrix();
 			GL11.glTranslatef((float) x + 0.5F, (float) y + 0.5F, (float) z + 0.5F);
 			GL11.glScalef(1, -1F, -1F);
 
 			if(tower instanceof TileEntityRelayTorch && world != null) {
-				ForgeDirection dir = ForgeDirection.getOrientation(metadata);
+				final ForgeDirection dir = ForgeDirection.getOrientation(metadata);
 
 				if(dir == ForgeDirection.UP) {
 					GL11.glTranslatef(0, 1, 0);
@@ -46,7 +46,7 @@ public class RenderRelayTower extends TileEntitySpecialRenderer {
 					GL11.glTranslatef(0, -1, 0);
 				}
 				else {
-					int[] rotations = {0, 2, 3, 1};
+					final int[] rotations = {0, 2, 3, 1};
 
 					GL11.glRotatef(90 * rotations[(metadata - 2) % 4], 0, 1, 0);
 					GL11.glRotatef(90, 1, 0, 0);
@@ -72,7 +72,7 @@ public class RenderRelayTower extends TileEntitySpecialRenderer {
 			GL11.glEnable(GL11.GL_LIGHTING);
 
 			if(world != null) {
-				int progress = TFRenderHelper.getBlockDestroyProgress(world, tower.xCoord, tower.yCoord, tower.zCoord);
+				final int progress = TFRenderHelper.getBlockDestroyProgress(world, tower.xCoord, tower.yCoord, tower.zCoord);
 
 				if(progress >= 0) {
 					OpenGlHelper.glBlendFunc(774, 768, 1, 0);
@@ -101,7 +101,7 @@ public class RenderRelayTower extends TileEntitySpecialRenderer {
 		}
 	}
 
-	public ModelRelayTower getModel(TileEntityRelayTower tower) {
+	public ModelRelayTower getModel(final TileEntityRelayTower tower) {
 		if(tower instanceof TileEntityRelayTorch) {
 			return modelTorch;
 		}
@@ -110,7 +110,7 @@ public class RenderRelayTower extends TileEntitySpecialRenderer {
 	}
 
 	@Override
-	public void renderTileEntityAt(TileEntity tileentity, double d, double d1, double d2, float f) {
+	public void renderTileEntityAt(final TileEntity tileentity, final double d, final double d1, final double d2, final float f) {
 		render((TileEntityRelayTower) tileentity, d, d1, d2, f);
 	}
 }

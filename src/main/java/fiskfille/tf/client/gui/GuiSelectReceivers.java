@@ -45,7 +45,7 @@ public class GuiSelectReceivers extends GuiScreen {
 	public final int spacing = 1;
 	public final int size = 3;
 
-	public GuiSelectReceivers(TileEntity tile) {
+	public GuiSelectReceivers(final TileEntity tile) {
 		owner = tile;
 		transmitter = (IEnergyTransmitter) owner;
 	}
@@ -53,11 +53,11 @@ public class GuiSelectReceivers extends GuiScreen {
 	@Override
 	public void initGui() {
 		super.initGui();
-		float range = transmitter.getRange();
-		float boardWidth = 1 + range * 2;
-		int boardWidthFl = MathHelper.floor_float(boardWidth);
-		int baseX = MathHelper.floor_double(width / 2 - (spacing + size) * boardWidth / 2);
-		int baseY = MathHelper.floor_double(height / 2 - (spacing + size) * boardWidth / 2);
+		final float range = transmitter.getRange();
+		final float boardWidth = 1 + range * 2;
+		final int boardWidthFl = MathHelper.floor_float(boardWidth);
+		final int baseX = MathHelper.floor_double(width / 2 - (spacing + size) * boardWidth / 2);
+		final int baseY = MathHelper.floor_double(height / 2 - (spacing + size) * boardWidth / 2);
 
 		buttonList.add(new GuiButton(0, width / 2 - 100, height - height / 7, I18n.format("gui.done")));
 		buttonList.add(heightSlider = new GuiVerticalHeightSlider(1, this, baseX + boardWidthFl * (spacing + size), baseY - 1, boardWidthFl * (spacing + size) + 1, new Runnable() {
@@ -71,9 +71,9 @@ public class GuiSelectReceivers extends GuiScreen {
 		layers.clear();
 		layers.add(owner.yCoord);
 
-		List<TileEntity> tiles = mc.theWorld.loadedTileEntityList;
+		final List<TileEntity> tiles = mc.theWorld.loadedTileEntityList;
 
-		for(TileEntity loadedTile : tiles) {
+		for(final TileEntity loadedTile : tiles) {
 			if(loadedTile instanceof IEnergyReceiver && ((IEnergyReceiver) loadedTile).canReceiveEnergy(owner) && TFEnergyHelper.isInRange(owner, loadedTile)) {
 				if(!layers.contains(loadedTile.yCoord)) {
 					layers.add(loadedTile.yCoord);
@@ -95,19 +95,19 @@ public class GuiSelectReceivers extends GuiScreen {
 	}
 
 	protected void updateBlocks() {
-		float range = transmitter.getRange();
-		float boardWidth = 1 + range * 2;
-		int boardWidthFl = MathHelper.floor_float(boardWidth);
-		int dimension = owner.getWorldObj().provider.dimensionId;
+		final float range = transmitter.getRange();
+		final float boardWidth = 1 + range * 2;
+		final int boardWidthFl = MathHelper.floor_float(boardWidth);
+		final int dimension = owner.getWorldObj().provider.dimensionId;
 
 		coordArray = new DimensionalCoords[boardWidthFl * boardWidthFl];
 
 		for(int i = 0; i < boardWidthFl; ++i) {
 			for(int j = 0; j < boardWidthFl; ++j) {
-				int x = MathHelper.floor_double(owner.xCoord - boardWidthFl / 2 + i);
-				int z = MathHelper.floor_double(owner.zCoord - boardWidthFl / 2 + j);
+				final int x = MathHelper.floor_double(owner.xCoord - boardWidthFl / 2 + i);
+				final int z = MathHelper.floor_double(owner.zCoord - boardWidthFl / 2 + j);
 
-				DimensionalCoords coords = new DimensionalCoords(x, getLayer(), z, dimension);
+				final DimensionalCoords coords = new DimensionalCoords(x, getLayer(), z, dimension);
 
 				if(TFEnergyHelper.isInRange(owner, coords)) {
 					coordArray[i + j * boardWidthFl] = coords;
@@ -115,10 +115,10 @@ public class GuiSelectReceivers extends GuiScreen {
 			}
 		}
 
-		int direction = MathHelper.floor_double(mc.thePlayer.rotationYaw * 4F / 360F + 2.5D) & 3;
+		final int direction = MathHelper.floor_double(mc.thePlayer.rotationYaw * 4F / 360F + 2.5D) & 3;
 
 		if(direction > 0) {
-			DimensionalCoords[] coordArray1 = coordArray.clone();
+			final DimensionalCoords[] coordArray1 = coordArray.clone();
 
 			for(int i = 0; i < boardWidthFl; ++i) {
 				for(int j = 0; j < boardWidthFl; ++j) {
@@ -143,8 +143,8 @@ public class GuiSelectReceivers extends GuiScreen {
 	}
 
 	@Override
-	protected void actionPerformed(GuiButton button) {
-		int id = button.id;
+	protected void actionPerformed(final GuiButton button) {
+		final int id = button.id;
 
 		if(id == 0) {
 			mc.thePlayer.closeScreen();
@@ -152,7 +152,7 @@ public class GuiSelectReceivers extends GuiScreen {
 	}
 
 	@Override
-	protected void keyTyped(char c, int key) {
+	protected void keyTyped(final char c, final int key) {
 		if(key == 1 || key == mc.gameSettings.keyBindInventory.getKeyCode()) {
 			mc.thePlayer.closeScreen();
 		}
@@ -164,26 +164,26 @@ public class GuiSelectReceivers extends GuiScreen {
 	}
 
 	@Override
-	protected void mouseClicked(int mouseX, int mouseY, int button) {
+	protected void mouseClicked(final int mouseX, final int mouseY, final int button) {
 		super.mouseClicked(mouseX, mouseY, button);
 
 		if(button == 0) {
-			int boardWidth = 1 + getRange() * 2;
-			int baseX = MathHelper.floor_double(width / 2 - (spacing + size) * boardWidth / 2);
-			int baseY = MathHelper.floor_double(height / 2 - (spacing + size) * boardWidth / 2);
+			final int boardWidth = 1 + getRange() * 2;
+			final int baseX = MathHelper.floor_double(width / 2 - (spacing + size) * boardWidth / 2);
+			final int baseY = MathHelper.floor_double(height / 2 - (spacing + size) * boardWidth / 2);
 
 			if(coordArray != null) {
 				for(int i = 0; i < boardWidth; ++i) {
 					for(int j = 0; j < boardWidth; ++j) {
-						int x = baseX + (spacing + size) * i;
-						int y = baseY + (spacing + size) * j;
+						final int x = baseX + (spacing + size) * i;
+						final int y = baseY + (spacing + size) * j;
 
 //                        if (mouseX >= x && mouseX < x + size && mouseY >= y && mouseY < y + size)
 						if(new Rectangle(x, y, size, size).contains(mouseX, mouseY)) {
-							DimensionalCoords coords = coordArray[i + j * boardWidth];
+							final DimensionalCoords coords = coordArray[i + j * boardWidth];
 
 							if(coords != null && !coords.equals(new DimensionalCoords(owner))) {
-								TileEntity tile = mc.theWorld.getTileEntity(coords.posX, coords.posY, coords.posZ);
+								final TileEntity tile = mc.theWorld.getTileEntity(coords.posX, coords.posY, coords.posZ);
 
 								if(tile instanceof IEnergyReceiver && ((IEnergyReceiver) tile).canReceiveEnergy(owner) && !(tile instanceof IEnergyTransmitter && TFEnergyHelper.getDescendants((IEnergyTransmitter) tile).contains(new DimensionalCoords(owner)))) {
 //                                    ReceiverHandler receiverHandler = TFEnergyHelper.getReceiverHandler(tile);
@@ -217,8 +217,8 @@ public class GuiSelectReceivers extends GuiScreen {
 //    }
 
 	public int getLayer() {
-		float f = 1 - heightSlider.percentage;
-		int amount = layers.size() - 1;
+		final float f = 1 - heightSlider.percentage;
+		final int amount = layers.size() - 1;
 
 		for(int i = 0; i < layers.size(); ++i) {
 			if(f >= (i - 0.5F) / amount && f < (i + 0.5F) / amount) {
@@ -239,7 +239,7 @@ public class GuiSelectReceivers extends GuiScreen {
 	}
 
 	@Override
-	public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+	public void drawScreen(final int mouseX, final int mouseY, final float partialTicks) {
 		drawDefaultBackground();
 		drawCenteredString(fontRendererObj, I18n.format("gui.transmitter.select_receivers"), width / 2, 15, 16777215);
 
@@ -247,9 +247,9 @@ public class GuiSelectReceivers extends GuiScreen {
 			updateBlocks();
 		}
 
-		int boardWidth = 1 + getRange() * 2;
-		int baseX = MathHelper.floor_double(width / 2 - (spacing + size) * boardWidth / 2);
-		int baseY = MathHelper.floor_double(height / 2 - (spacing + size) * boardWidth / 2);
+		final int boardWidth = 1 + getRange() * 2;
+		final int baseX = MathHelper.floor_double(width / 2 - (spacing + size) * boardWidth / 2);
+		final int baseY = MathHelper.floor_double(height / 2 - (spacing + size) * boardWidth / 2);
 
 		if(coordArray != null) {
 			GL11.glDisable(GL11.GL_TEXTURE_2D);
@@ -259,17 +259,17 @@ public class GuiSelectReceivers extends GuiScreen {
 
 			GL11.glColor4f(0.1F, 0.1F, 0.1F, 1);
 			drawTexturedModalRect(baseX - spacing, baseY - spacing, 0, 0, MathHelper.floor_float((spacing + size) * boardWidth) + spacing, MathHelper.floor_float((spacing + size) * boardWidth) + spacing);
-			Vec3 src = Vec3.createVectorHelper(size * getRange() - 0.5F, size * getRange() - 0.5F, 0);
+			final Vec3 src = Vec3.createVectorHelper(size * getRange() - 0.5F, size * getRange() - 0.5F, 0);
 
 			int maxWidth = 0;
 
 			for(int i = 0; i < boardWidth; ++i) {
 				for(int j = 0; j < boardWidth; ++j) {
-					DimensionalCoords coords = coordArray[i + j * boardWidth];
+					final DimensionalCoords coords = coordArray[i + j * boardWidth];
 
 					if(coords != null) {
-						Vec3 src1 = Vec3.createVectorHelper(owner.xCoord + 0.5F, 0, owner.zCoord + 0.5F);
-						Vec3 dst = Vec3.createVectorHelper(coords.posX + 0.5F, 0, coords.posZ + 0.5F);
+						final Vec3 src1 = Vec3.createVectorHelper(owner.xCoord + 0.5F, 0, owner.zCoord + 0.5F);
+						final Vec3 dst = Vec3.createVectorHelper(coords.posX + 0.5F, 0, coords.posZ + 0.5F);
 						maxWidth = Math.max(maxWidth, MathHelper.floor_double(src1.distanceTo(dst)));
 					}
 				}
@@ -279,19 +279,19 @@ public class GuiSelectReceivers extends GuiScreen {
 
 			for(int i = 0; i < boardWidth; ++i) {
 				for(int j = 0; j < boardWidth; ++j) {
-					Vec3 dst = Vec3.createVectorHelper(size * i, size * j, 0);
-					float opacity = MathHelper.clamp_float((1 - (float) src.distanceTo(dst) / maxWidth * 2 / size) * 2.5F, 0, 1);
-					int x = baseX + (spacing + size) * i;
-					int y = baseY + (spacing + size) * j;
+					final Vec3 dst = Vec3.createVectorHelper(size * i, size * j, 0);
+					final float opacity = MathHelper.clamp_float((1 - (float) src.distanceTo(dst) / maxWidth * 2 / size) * 2.5F, 0, 1);
+					final int x = baseX + (spacing + size) * i;
+					final int y = baseY + (spacing + size) * j;
 
 					GL11.glColor4f(0.075F, 0.075F, 0.075F, 1);
 					drawTexturedModalRect(x, y, 0, 0, size, size);
 
-					DimensionalCoords coords = coordArray[i + j * boardWidth];
+					final DimensionalCoords coords = coordArray[i + j * boardWidth];
 
 					if(coords != null) {
 						if(!mc.theWorld.isAirBlock(coords.posX, coords.posY, coords.posZ)) {
-							float[] afloat = TFRenderHelper.hexToRGB(0x707070);
+							final float[] afloat = TFRenderHelper.hexToRGB(0x707070);
 
 							GL11.glColor4f(afloat[0], afloat[1], afloat[2], opacity);
 							drawTexturedModalRect(x, y, 0, 0, size, size);
@@ -300,42 +300,42 @@ public class GuiSelectReceivers extends GuiScreen {
 				}
 			}
 
-			Set<DimensionalCoords> receiverCoords = new HashSet<DimensionalCoords>();
+			final Set<DimensionalCoords> receiverCoords = new HashSet<DimensionalCoords>();
 
-			for(ReceiverEntry entry : transmitter.getTransmissionHandler().getReceivers()) {
+			for(final ReceiverEntry entry : transmitter.getTransmissionHandler().getReceivers()) {
 				receiverCoords.add(entry.getCoords());
 			}
 
-			Tessellator tessellator = Tessellator.instance;
-			float prevWidth = GL11.glGetFloat(GL11.GL_LINE_WIDTH);
+			final Tessellator tessellator = Tessellator.instance;
+			final float prevWidth = GL11.glGetFloat(GL11.GL_LINE_WIDTH);
 			GL11.glLineWidth(size);
 			GL11.glColor4f(0, 1, 1, 1);
 
-			List<DimensionalCoords> coordList = Lists.newArrayList(coordArray);
+			final List<DimensionalCoords> coordList = Lists.newArrayList(coordArray);
 //            float f = 1 - ((mc.thePlayer.ticksExisted + partialTicks) / 30) % 1;
-			float f = 0.5F;
-			float angle = 35;
-			float length = 4;
+			final float f = 0.5F;
+			final float angle = 35;
+			final float length = 4;
 
 			for(int i = 0; i < boardWidth; ++i) {
 				for(int j = 0; j < boardWidth; ++j) {
-					DimensionalCoords coords = coordArray[i + j * boardWidth];
-					int x = baseX + (spacing + size) * i;
-					int y = baseY + (spacing + size) * j;
+					final DimensionalCoords coords = coordArray[i + j * boardWidth];
+					final int x = baseX + (spacing + size) * i;
+					final int y = baseY + (spacing + size) * j;
 
 					if(coords != null) {
-						TileEntity tile = mc.theWorld.getTileEntity(coords.posX, coords.posY, coords.posZ);
+						final TileEntity tile = mc.theWorld.getTileEntity(coords.posX, coords.posY, coords.posZ);
 
 						if(tile instanceof IEnergyTransmitter && tile != owner) {
-							IEnergyTransmitter transmitter1 = (IEnergyTransmitter) tile;
+							final IEnergyTransmitter transmitter1 = (IEnergyTransmitter) tile;
 							int color = 0x00FFFF;
 
 							if(tile instanceof IEnergyReceiver) {
 								color = ((IEnergyReceiver) tile).getMapColor();
 							}
 
-							for(ReceiverEntry entry : transmitter1.getTransmissionHandler().getReceivers()) {
-								int index = coordList.indexOf(entry.getCoords());
+							for(final ReceiverEntry entry : transmitter1.getTransmissionHandler().getReceivers()) {
+								final int index = coordList.indexOf(entry.getCoords());
 
 								if(index >= 0 && entry.getCoords().posY == getLayer()) {
 									int k = index;
@@ -345,8 +345,8 @@ public class GuiSelectReceivers extends GuiScreen {
 										k -= boardWidth;
 									}
 
-									Vec3 vec3 = Vec3.createVectorHelper(x + (float) size / 2, y + (float) size / 2, 0);
-									Vec3 vec31 = Vec3.createVectorHelper(baseX + (spacing + size) * k + (float) size / 2, baseY + (spacing + size) * l + (float) size / 2, 0);
+									final Vec3 vec3 = Vec3.createVectorHelper(x + (float) size / 2, y + (float) size / 2, 0);
+									final Vec3 vec31 = Vec3.createVectorHelper(baseX + (spacing + size) * k + (float) size / 2, baseY + (spacing + size) * l + (float) size / 2, 0);
 									Vec3 vec32 = vec31.subtract(vec3);
 									Vec3 vec33 = vec31.subtract(vec3);
 									Vec3 vec34 = vec31.subtract(vec3);
@@ -383,8 +383,8 @@ public class GuiSelectReceivers extends GuiScreen {
 				}
 			}
 
-			for(DimensionalCoords coords : receiverCoords) {
-				int index = coordList.indexOf(coords);
+			for(final DimensionalCoords coords : receiverCoords) {
+				final int index = coordList.indexOf(coords);
 
 				if(index >= 0 && coords.posY == getLayer()) {
 					int k = index;
@@ -394,8 +394,8 @@ public class GuiSelectReceivers extends GuiScreen {
 						k -= boardWidth;
 					}
 
-					Vec3 vec3 = Vec3.createVectorHelper(baseX + (spacing + size) * boardWidth / 2 - 0.5F, baseY + (spacing + size) * boardWidth / 2 - 0.5F, 0);
-					Vec3 vec31 = Vec3.createVectorHelper(baseX + (spacing + size) * k + (float) size / 2, baseY + (spacing + size) * l + (float) size / 2, 0);
+					final Vec3 vec3 = Vec3.createVectorHelper(baseX + (spacing + size) * boardWidth / 2 - 0.5F, baseY + (spacing + size) * boardWidth / 2 - 0.5F, 0);
+					final Vec3 vec31 = Vec3.createVectorHelper(baseX + (spacing + size) * k + (float) size / 2, baseY + (spacing + size) * l + (float) size / 2, 0);
 					Vec3 vec32 = vec31.subtract(vec3);
 					Vec3 vec33 = vec31.subtract(vec3);
 					Vec3 vec34 = vec31.subtract(vec3);
@@ -430,15 +430,15 @@ public class GuiSelectReceivers extends GuiScreen {
 
 			for(int i = 0; i < boardWidth; ++i) {
 				for(int j = 0; j < boardWidth; ++j) {
-					Vec3 dst = Vec3.createVectorHelper(size * i, size * j, 0);
-					float opacity = MathHelper.clamp_float((1 - (float) src.distanceTo(dst) / boardWidth * 2 / size) * 2.5F, 0, 1);
-					int x = baseX + (spacing + size) * i;
-					int y = baseY + (spacing + size) * j;
+					final Vec3 dst = Vec3.createVectorHelper(size * i, size * j, 0);
+					final float opacity = MathHelper.clamp_float((1 - (float) src.distanceTo(dst) / boardWidth * 2 / size) * 2.5F, 0, 1);
+					final int x = baseX + (spacing + size) * i;
+					final int y = baseY + (spacing + size) * j;
 
-					DimensionalCoords coords = coordArray[i + j * boardWidth];
+					final DimensionalCoords coords = coordArray[i + j * boardWidth];
 
 					if(coords != null) {
-						TileEntity tile = mc.theWorld.getTileEntity(coords.posX, coords.posY, coords.posZ);
+						final TileEntity tile = mc.theWorld.getTileEntity(coords.posX, coords.posY, coords.posZ);
 
 						if(receiverCoords.contains(coords) && spacing > 0) {
 							GL11.glColor4f(0, 1, 1, opacity);
@@ -450,7 +450,7 @@ public class GuiSelectReceivers extends GuiScreen {
 						}
 						else {
 							if(tile instanceof IEnergyReceiver && ((IEnergyReceiver) tile).canReceiveEnergy(owner)) {
-								float[] afloat = TFRenderHelper.hexToRGB(((IEnergyReceiver) tile).getMapColor());
+								final float[] afloat = TFRenderHelper.hexToRGB(((IEnergyReceiver) tile).getMapColor());
 
 								if(tile instanceof IEnergyTransmitter && TFEnergyHelper.isPowering((IEnergyTransmitter) tile, owner)) {
 									for(int k = 0; k < afloat.length; ++k) {
@@ -481,16 +481,16 @@ public class GuiSelectReceivers extends GuiScreen {
 
 		if(layers.size() > 1) {
 			for(int i = 0; i < layers.size(); i += layers.size() - 1) {
-				float f = (float) i / (layers.size() - 1);
+				final float f = (float) i / (layers.size() - 1);
 				drawString(mc.fontRenderer, layers.get(i) + "", heightSlider.xPosition + heightSlider.width + 3, heightSlider.yPosition + (int) ((1 - f) * (heightSlider.height - 8)), 0x4C4C4C);
 			}
 		}
 
 		super.drawScreen(mouseX, mouseY, partialTicks);
 
-		int direction = MathHelper.floor_double(mc.thePlayer.rotationYaw * 4F / 360F + 2.5D) & 3;
-		String[] dirs = {"north", "east", "south", "west"};
-		String[] astring = new String[dirs.length];
+		final int direction = MathHelper.floor_double(mc.thePlayer.rotationYaw * 4F / 360F + 2.5D) & 3;
+		final String[] dirs = {"north", "east", "south", "west"};
+		final String[] astring = new String[dirs.length];
 
 		for(int i = 0; i < dirs.length; ++i) {
 			astring[i] = I18n.format("direction." + dirs[(i + direction) % dirs.length] + ".short");

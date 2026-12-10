@@ -16,20 +16,20 @@ public class ClassTransformerEntity extends ClassTransformerBase {
 	}
 
 	@Override
-	public boolean processMethods(List<MethodNode> methods) {
+	public boolean processMethods(final List<MethodNode> methods) {
 		boolean flag = false;
 
-		for(MethodNode method : methods) {
+		for(final MethodNode method : methods) {
 			if(method.name.equals(TFTranslator.getMappedName("c", "getBrightnessForRender")) && method.desc.equals("(F)I")) {
-				InsnList list = new InsnList();
+				final InsnList list = new InsnList();
 				int startIndex = -1;
 				int endIndex = -1;
 
 				for(int i = 0; i < method.instructions.size(); ++i) {
-					AbstractInsnNode node = method.instructions.get(i);
+					final AbstractInsnNode node = method.instructions.get(i);
 
 					if(i + 9 < method.instructions.size()) {
-						AbstractInsnNode endNode = method.instructions.get(i + 9);
+						final AbstractInsnNode endNode = method.instructions.get(i + 9);
 
 						if(endNode instanceof VarInsnNode && ((VarInsnNode) endNode).var == 6 && endNode.getOpcode() == ISTORE) {
 							startIndex = i;
@@ -55,7 +55,7 @@ public class ClassTransformerEntity extends ClassTransformerBase {
 	}
 
 	@Override
-	public boolean processFields(List<FieldNode> fields) {
+	public boolean processFields(final List<FieldNode> fields) {
 		return true;
 	}
 

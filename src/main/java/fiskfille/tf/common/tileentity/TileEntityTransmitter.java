@@ -58,10 +58,10 @@ public class TileEntityTransmitter extends TileEntityMachineContainer implements
 		if(getBlockMetadata() < 4) {
 			if(!worldObj.isRemote) {
 				if(chunkTicket == null) {
-					Ticket ticket = TFChunkManager.getTicketForChunk(ForcedChunk.fromTile(this));
+					final Ticket ticket = TFChunkManager.getTicketForChunk(ForcedChunk.fromTile(this));
 
 					if(ticket != null) {
-						SubTicket subTicket = SubTicket.fromTile(this);
+						final SubTicket subTicket = SubTicket.fromTile(this);
 						forceChunks(subTicket.assign(ticket));
 					}
 				}
@@ -69,11 +69,11 @@ public class TileEntityTransmitter extends TileEntityMachineContainer implements
 				data.serverTickPre();
 
 				if(getEnergy() > 0 && canActivate()) {
-					List<ReceiverEntry> receiversToPower = TFEnergyHelper.getReceiversToPower(this);
-					float f = Math.min(getEnergy(), getTransmissionRate()) / receiversToPower.size();
+					final List<ReceiverEntry> receiversToPower = TFEnergyHelper.getReceiversToPower(this);
+					final float f = Math.min(getEnergy(), getTransmissionRate()) / receiversToPower.size();
 
-					for(ReceiverEntry entry : receiversToPower) {
-						IEnergyReceiver receiver = entry.getReceiver();
+					for(final ReceiverEntry entry : receiversToPower) {
+						final IEnergyReceiver receiver = entry.getReceiver();
 
 						if(receiver.canReceiveEnergy(this)) {
 							TFEnergyHelper.transferEnergy(receiver, this, f, false);
@@ -81,31 +81,31 @@ public class TileEntityTransmitter extends TileEntityMachineContainer implements
 					}
 				}
 
-				ItemStack fluidContainer = getStackInSlot(0);
-				FluidStack fluidStack = data.tank.getFluid();
+				final ItemStack fluidContainer = getStackInSlot(0);
+				final FluidStack fluidStack = data.tank.getFluid();
 
 				if(fluidStack != null && fluidStack.amount > 0) {
-					Map<String, Float> ratios = FluidEnergon.getRatios(fluidStack);
-					int max = Math.min(10, fluidStack.amount);
+					final Map<String, Float> ratios = FluidEnergon.getRatios(fluidStack);
+					final int max = Math.min(10, fluidStack.amount);
 
-					for(Map.Entry<String, Float> e : ratios.entrySet()) {
-						Energon energon = TransformersAPI.getEnergonTypeByName(e.getKey());
+					for(final Map.Entry<String, Float> e : ratios.entrySet()) {
+						final Energon energon = TransformersAPI.getEnergonTypeByName(e.getKey());
 
 						if(energon != null) {
-							float factor = energon.getEnergyValue();
-							float receivedEnergy = receiveEnergy(e.getValue() * factor * max, false);
+							final float factor = energon.getEnergyValue();
+							final float receivedEnergy = receiveEnergy(e.getValue() * factor * max, false);
 							drain(ForgeDirection.UNKNOWN, Math.round(receivedEnergy / factor), true);
 						}
 					}
 				}
 
 				if(fluidContainer != null && fluidContainer.getItem() instanceof IFluidContainerItem) {
-					IFluidContainerItem container = (IFluidContainerItem) fluidContainer.getItem();
-					FluidStack fluid = container.getFluid(fluidContainer);
+					final IFluidContainerItem container = (IFluidContainerItem) fluidContainer.getItem();
+					final FluidStack fluid = container.getFluid(fluidContainer);
 
 					if(fluid != null && fluid.amount > 0 && fluid.getFluid() == TFFluids.energon) {
-						int amount = Math.min(100, Math.min(ItemFuelCanister.getFluidAmount(fluidContainer), data.getCapacity() - data.getFluidAmount()));
-						int success = fill(ForgeDirection.UNKNOWN, container.drain(fluidContainer, amount, false), true);
+						final int amount = Math.min(100, Math.min(ItemFuelCanister.getFluidAmount(fluidContainer), data.getCapacity() - data.getFluidAmount()));
+						final int success = fill(ForgeDirection.UNKNOWN, container.drain(fluidContainer, amount, false), true);
 
 						if(success > 0) {
 							container.drain(fluidContainer, success, true);
@@ -116,7 +116,7 @@ public class TileEntityTransmitter extends TileEntityMachineContainer implements
 				data.serverTick();
 			}
 
-			TileData prevData = TFTileHelper.getTileData(new DimensionalCoords(this));
+			final TileData prevData = TFTileHelper.getTileData(new DimensionalCoords(this));
 
 			if(prevData instanceof TileDataTransmitter) {
 				data = new TileDataTransmitter((TileDataTransmitter) prevData);
@@ -139,10 +139,10 @@ public class TileEntityTransmitter extends TileEntityMachineContainer implements
 		AxisAlignedBB bounds = AxisAlignedBB.getBoundingBox(xCoord, yCoord, zCoord, xCoord + 1, yCoord + 1, zCoord + 1).expand(0.35D, 0, 0.35D).addCoord(0, 2, 0);
 
 		if(getBlockMetadata() < 4) {
-			Set<ReceiverEntry> receivers = data.transmissionHandler.getReceivers();
+			final Set<ReceiverEntry> receivers = data.transmissionHandler.getReceivers();
 
-			for(ReceiverEntry entry : receivers) {
-				TileEntity tile = entry.getTile();
+			for(final ReceiverEntry entry : receivers) {
+				final TileEntity tile = entry.getTile();
 
 				if(tile != null) {
 					bounds = bounds.func_111270_a(tile.getRenderBoundingBox());
@@ -154,12 +154,12 @@ public class TileEntityTransmitter extends TileEntityMachineContainer implements
 	}
 
 	@Override
-	public void readCustomNBT(NBTTagCompound nbt) {
+	public void readCustomNBT(final NBTTagCompound nbt) {
 		super.readCustomNBT(nbt);
 
 		if(nbt.getBoolean("Base")) {
 			if(nbt.hasKey("ConfigDataTF", NBT.TAG_COMPOUND)) {
-				NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
+				final NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
 				data.transmissionHandler.readFromNBT(config);
 				data.storage.readFromNBT(config);
 				data.tank.readFromNBT(config);
@@ -168,15 +168,15 @@ public class TileEntityTransmitter extends TileEntityMachineContainer implements
 	}
 
 	@Override
-	public void writeCustomNBT(NBTTagCompound nbt) {
+	public void writeCustomNBT(final NBTTagCompound nbt) {
 		super.writeCustomNBT(nbt);
 
-		boolean base = getBlockMetadata() < 4;
+		final boolean base = getBlockMetadata() < 4;
 		nbt.setBoolean("Base", base);
 
 		if(base) {
 			if(data.getEnergy() > 0 || data.getFluidAmount() > 0 || !data.transmissionHandler.getReceivers().isEmpty()) {
-				NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
+				final NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
 				data.transmissionHandler.writeToNBT(config);
 				data.storage.writeToNBT(config);
 				data.tank.writeToNBT(config);
@@ -207,17 +207,17 @@ public class TileEntityTransmitter extends TileEntityMachineContainer implements
 
 	@Override
 	public Vec3 getRenderOutputOffset() {
-		float f = animationTimer + TransformersMod.proxy.getRenderTick();
+		final float f = animationTimer + TransformersMod.proxy.getRenderTick();
 		return Vec3.createVectorHelper(0, 2 + (Math.cos(f / 10) * 2 + 2) / 16, 0);
 	}
 
 	@Override
-	public float receiveEnergy(float amount, boolean simulate) {
+	public float receiveEnergy(final float amount, final boolean simulate) {
 		return data.storage.add(amount, simulate);
 	}
 
 	@Override
-	public float extractEnergy(float amount, boolean simulate) {
+	public float extractEnergy(final float amount, final boolean simulate) {
 		return data.storage.remove(amount, simulate);
 	}
 
@@ -237,17 +237,17 @@ public class TileEntityTransmitter extends TileEntityMachineContainer implements
 	}
 
 	@Override
-	public int fill(ForgeDirection from, FluidStack resource, boolean doFill) {
-		FluidStack stack = data.tank.getFluid();
+	public int fill(final ForgeDirection from, final FluidStack resource, final boolean doFill) {
+		final FluidStack stack = data.tank.getFluid();
 
 		if(stack == null || stack.amount <= 0 || FluidStack.areFluidStackTagsEqual(stack, resource)) {
 			return data.tank.fill(resource, doFill);
 		}
 		else if(stack.getFluid() == TFFluids.energon) {
-			NBTTagCompound prevNBT = resource.tag;
+			final NBTTagCompound prevNBT = resource.tag;
 
 			resource.tag = stack.tag;
-			int amount = data.tank.fill(resource, doFill);
+			final int amount = data.tank.fill(resource, doFill);
 			resource.tag = prevNBT;
 
 			FluidEnergon.merge(stack, resource, amount);
@@ -259,7 +259,7 @@ public class TileEntityTransmitter extends TileEntityMachineContainer implements
 	}
 
 	@Override
-	public FluidStack drain(ForgeDirection from, FluidStack resource, boolean doDrain) {
+	public FluidStack drain(final ForgeDirection from, final FluidStack resource, final boolean doDrain) {
 		if(resource == null || !resource.isFluidEqual(data.tank.getFluid())) {
 			return null;
 		}
@@ -268,43 +268,43 @@ public class TileEntityTransmitter extends TileEntityMachineContainer implements
 	}
 
 	@Override
-	public FluidStack drain(ForgeDirection from, int maxDrain, boolean doDrain) {
+	public FluidStack drain(final ForgeDirection from, final int maxDrain, final boolean doDrain) {
 		return data.tank.drain(maxDrain, doDrain);
 	}
 
 	@Override
-	public boolean canFill(ForgeDirection from, Fluid fluid) {
+	public boolean canFill(final ForgeDirection from, final Fluid fluid) {
 		return getBlockMetadata() < 4 && fluid == TFFluids.energon;
 	}
 
 	@Override
-	public boolean canDrain(ForgeDirection from, Fluid fluid) {
+	public boolean canDrain(final ForgeDirection from, final Fluid fluid) {
 		return getBlockMetadata() < 4;
 	}
 
 	@Override
-	public FluidTankInfo[] getTankInfo(ForgeDirection from) {
+	public FluidTankInfo[] getTankInfo(final ForgeDirection from) {
 		return new FluidTankInfo[]{data.tank.getInfo()};
 	}
 
 	@Override
-	public int[] getAccessibleSlotsFromSide(int side) {
+	public int[] getAccessibleSlotsFromSide(final int side) {
 		return new int[]{0};
 	}
 
 	@Override
-	public boolean canInsertItem(int slot, ItemStack itemstack, int side) {
+	public boolean canInsertItem(final int slot, final ItemStack itemstack, final int side) {
 		worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
 		return isItemValidForSlot(slot, itemstack);
 	}
 
 	@Override
-	public boolean canExtractItem(int slot, ItemStack itemstack, int side) {
+	public boolean canExtractItem(final int slot, final ItemStack itemstack, final int side) {
 		return ItemFuelCanister.isEmpty(itemstack);
 	}
 
 	@Override
-	public boolean isItemValidForSlot(int slot, ItemStack itemstack) {
+	public boolean isItemValidForSlot(final int slot, final ItemStack itemstack) {
 		return itemstack.getItem() instanceof IFluidContainerItem && !ItemFuelCanister.isEmpty(itemstack) && ItemFuelCanister.getContainerFluid(itemstack).getFluid() == TFFluids.energon;
 	}
 
@@ -319,7 +319,7 @@ public class TileEntityTransmitter extends TileEntityMachineContainer implements
 	}
 
 	@Override
-	public void forceChunks(SubTicket subTicket) {
+	public void forceChunks(final SubTicket subTicket) {
 		releaseChunks();
 		chunkTicket = subTicket.owner;
 		TFChunkManager.forceChunk(subTicket.owner, ForcedChunk.fromTile(this));
@@ -338,7 +338,7 @@ public class TileEntityTransmitter extends TileEntityMachineContainer implements
 	}
 
 	@Override
-	public int[] getBaseOffsets(int metadata) {
+	public int[] getBaseOffsets(final int metadata) {
 		return new int[]{0, -metadata / 4, 0};
 	}
 }

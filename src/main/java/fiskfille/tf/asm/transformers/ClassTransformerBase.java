@@ -15,13 +15,13 @@ public abstract class ClassTransformerBase implements IClassTransformer, Opcodes
 	protected final String classPath;
 	protected final String unobfClass;
 
-	public ClassTransformerBase(String classPath) {
+	public ClassTransformerBase(final String classPath) {
 		this.classPath = classPath;
 		this.unobfClass = classPath.substring(classPath.lastIndexOf('.') + 1);
 	}
 
 	@Override
-	public byte[] transform(String name, String transformedName, byte[] bytes) {
+	public byte[] transform(final String name, final String transformedName, final byte[] bytes) {
 		try {
 			if(transformedName.equals(classPath)) {
 				TFLog.info("Patching class %s (%s)", unobfClass, name);
@@ -46,7 +46,7 @@ public abstract class ClassTransformerBase implements IClassTransformer, Opcodes
 				return classWriter.toByteArray();
 			}
 		}
-		catch(Exception e) {
+		catch(final Exception e) {
 			e.printStackTrace();
 		}
 

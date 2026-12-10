@@ -145,13 +145,13 @@ public class ModelEnergonProcessor extends MowzieModelBase {
 		setInitPose();
 	}
 
-	public void render(TileEntityEnergonProcessor tileentity) {
+	public void render(final TileEntityEnergonProcessor tileentity) {
 		if(tileentity.burnTime == 0) {
 			setToInitPose();
 		}
 
-		float animationTimer = TFHelper.median(tileentity.animationTimer, tileentity.prevAnimationTimer, ClientTickHandler.renderTick);
-		float animationBurnTime = tileentity.burnTime > 0 ? tileentity.animationBurnTime + ClientTickHandler.renderTick : 0;
+		final float animationTimer = TFHelper.median(tileentity.animationTimer, tileentity.prevAnimationTimer, ClientTickHandler.renderTick);
+		final float animationBurnTime = tileentity.burnTime > 0 ? tileentity.animationBurnTime + ClientTickHandler.renderTick : 0;
 
 		rotatingrod_top.rotateAngleY = animationBurnTime * animationTimer * 2 + animationTimer * 10;
 		rotatingrod_top.rotationPointY = 11 + animationTimer * 4;
@@ -182,7 +182,7 @@ public class ModelEnergonProcessor extends MowzieModelBase {
 		shape2_3.render(0.0625F);
 	}
 
-	public void setRotateAngle(MowzieModelRenderer MowzieModelRenderer, float x, float y, float z) {
+	public void setRotateAngle(final MowzieModelRenderer MowzieModelRenderer, final float x, final float y, final float z) {
 		MowzieModelRenderer.rotateAngleX = x;
 		MowzieModelRenderer.rotateAngleY = y;
 		MowzieModelRenderer.rotateAngleZ = z;

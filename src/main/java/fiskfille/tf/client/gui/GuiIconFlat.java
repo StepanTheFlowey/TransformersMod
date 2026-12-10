@@ -12,20 +12,20 @@ import org.lwjgl.opengl.GL11;
 public class GuiIconFlat extends GuiButtonFlat {
 	public final IButtonRenderCallback callback;
 
-	public GuiIconFlat(int id, int x, int y, IButtonRenderCallback renderCallback) {
+	public GuiIconFlat(final int id, final int x, final int y, final IButtonRenderCallback renderCallback) {
 		super(id, x, y, 20, "");
 		callback = renderCallback;
 		height = 20;
 	}
 
 	@Override
-	public void drawButton(Minecraft mc, int mouseX, int mouseY) {
+	public void drawButton(final Minecraft mc, final int mouseX, final int mouseY) {
 		if(visible) {
 			mc.getTextureManager().bindTexture(GuiButtonFlat.tfButtonTextures);
 
 			GL11.glColor4f(1, 1, 1, 1);
 			field_146123_n = new Rectangle(xPosition, yPosition, width, height).contains(mouseX, mouseY);
-			int hoverState = getHoverState(field_146123_n);
+			final int hoverState = getHoverState(field_146123_n);
 
 			GL11.glEnable(GL11.GL_BLEND);
 			OpenGlHelper.glBlendFunc(770, 771, 1, 0);

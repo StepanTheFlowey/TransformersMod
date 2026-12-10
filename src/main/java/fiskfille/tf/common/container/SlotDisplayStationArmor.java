@@ -17,7 +17,7 @@ public class SlotDisplayStationArmor extends Slot {
 	private final TileEntityDisplayStation tile;
 	private final boolean type;
 
-	public SlotDisplayStationArmor(ContainerDisplayStationArmor parent, IInventory inventory, TileEntityDisplayStation tile, int id, int x, int y) {
+	public SlotDisplayStationArmor(final ContainerDisplayStationArmor parent, final IInventory inventory, final TileEntityDisplayStation tile, final int id, final int x, final int y) {
 		super(inventory, id, x, y);
 		this.parent = parent;
 		this.tile = tile;
@@ -30,8 +30,8 @@ public class SlotDisplayStationArmor extends Slot {
 	}
 
 	@Override
-	public boolean isItemValid(ItemStack itemstack) {
-		boolean flag = itemstack.getItem() instanceof ItemTransformerArmor;
+	public boolean isItemValid(final ItemStack itemstack) {
+		final boolean flag = itemstack.getItem() instanceof ItemTransformerArmor;
 		return type ? flag : !flag && tile.getStackInSlot(slotNumber % 4) != null;
 	}
 
@@ -42,10 +42,10 @@ public class SlotDisplayStationArmor extends Slot {
 	}
 
 	@Override
-	public void onPickupFromSlot(EntityPlayer player, ItemStack itemstack) {
+	public void onPickupFromSlot(final EntityPlayer player, final ItemStack itemstack) {
 		super.onPickupFromSlot(player, itemstack);
-		int piece = slotNumber % 4;
-		ItemStack transformer = tile.getStackInSlot(piece);
+		final int piece = slotNumber % 4;
+		final ItemStack transformer = tile.getStackInSlot(piece);
 		parent.craftMatrix.getStackInSlot(piece);
 
 		if(type) {
@@ -59,11 +59,11 @@ public class SlotDisplayStationArmor extends Slot {
 	}
 
 	@Override
-	public void putStack(ItemStack itemstack) {
+	public void putStack(final ItemStack itemstack) {
 		super.putStack(itemstack);
-		int piece = slotNumber % 4;
-		ItemStack transformer = tile.getStackInSlot(piece);
-		ItemStack shell = parent.craftMatrix.getStackInSlot(piece);
+		final int piece = slotNumber % 4;
+		final ItemStack transformer = tile.getStackInSlot(piece);
+		final ItemStack shell = parent.craftMatrix.getStackInSlot(piece);
 
 		if(transformer != null) {
 			if(type) {

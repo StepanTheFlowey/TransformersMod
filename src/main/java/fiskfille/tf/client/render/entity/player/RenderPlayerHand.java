@@ -25,15 +25,15 @@ public class RenderPlayerHand extends RenderPlayer {
 	public Render parent;
 
 	@Override
-	public void renderFirstPersonArm(EntityPlayer player) {
-		float partialTicks = ClientTickHandler.renderTick;
+	public void renderFirstPersonArm(final EntityPlayer player) {
+		final float partialTicks = ClientTickHandler.renderTick;
 
 		if(TFHelper.getTransformationTimer(player) == 0) {
-			Transformer transformer = TFHelper.getTransformerFromArmor(player, 2);
+			final Transformer transformer = TFHelper.getTransformerFromArmor(player, 2);
 
 			if(transformer != null) {
-				TransformerModel model = TFModelRegistry.getModel(transformer);
-				ModelTransformerBase mainModel = model.getMainModel();
+				final TransformerModel model = TFModelRegistry.getModel(transformer);
+				final ModelTransformerBase mainModel = model.getMainModel();
 				ModelRenderer upperArm = model.getUpperArm();
 
 				if(upperArm == null) {
@@ -43,9 +43,9 @@ public class RenderPlayerHand extends RenderPlayer {
 				mainModel.onGround = 0.0F;
 				mainModel.setToInitPose();
 
-				int pass = shouldRenderPass(player, 1, partialTicks);
-				float ticks = player.ticksExisted + partialTicks;
-				float scale = 1.2F;
+				final int pass = shouldRenderPass(player, 1, partialTicks);
+				final float ticks = player.ticksExisted + partialTicks;
+				final float scale = 1.2F;
 				GL11.glScalef(scale, scale, scale);
 
 				model.renderFirstPersonArm(player);
@@ -68,9 +68,9 @@ public class RenderPlayerHand extends RenderPlayer {
 						GL11.glDepthMask(false);
 
 						for(int i = 0; i < 2; ++i) {
-							float f = 0.76F;
-							float f1 = ticks * (0.001F + i * 0.003F) * 20;
-							float f2 = 0.33333334F;
+							final float f = 0.76F;
+							final float f1 = ticks * (0.001F + i * 0.003F) * 20;
+							final float f2 = 0.33333334F;
 
 							GL11.glDisable(GL11.GL_LIGHTING);
 							GL11.glColor4f(0.5F * f, 0.25F * f, 0.8F * f, 1);
@@ -105,7 +105,7 @@ public class RenderPlayerHand extends RenderPlayer {
 		}
 	}
 
-	public void setParent(Render render) {
+	public void setParent(final Render render) {
 		parent = render;
 	}
 }

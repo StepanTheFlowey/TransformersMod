@@ -18,51 +18,51 @@ import fiskfille.tf.helper.TFVectorHelper;
  * @author gegy1000
  */
 public abstract class TransformerTank extends Transformer {
-	public TransformerTank(String name) {
+	public TransformerTank(final String name) {
 		super(name);
 	}
 
 	@Override
-	public boolean canZoom(EntityPlayer player) {
+	public boolean canZoom(final EntityPlayer player) {
 		return true;
 	}
 
 	@Override
-	public String getShootSound(int altMode) {
+	public String getShootSound(final int altMode) {
 		return TransformersMod.modid + ":tankfire";
 	}
 
 	@Override
-	public float fall(EntityPlayer player, float distance, int altMode) {
+	public float fall(final EntityPlayer player, final float distance, final int altMode) {
 		return TFHelper.isFullyTransformed(player) ? 0 : super.fall(player, distance, altMode);
 	}
 
 	@Override
-	public void updateMovement(EntityPlayer player, int altMode) {
+	public void updateMovement(final EntityPlayer player, final int altMode) {
 		TFMotionManager.motion(player, 20, 30, 0, 20, false, true, false);
 	}
 
 	@Override
-	public boolean canShoot(EntityPlayer player, int altMode) {
+	public boolean canShoot(final EntityPlayer player, final int altMode) {
 		return true;
 	}
 
 	@Override
-	public Item getShootItem(int altMode) {
+	public Item getShootItem(final int altMode) {
 		return TFItems.tankShell;
 	}
 
 	@Override
-	public Entity getShootEntity(EntityPlayer player, int altMode) {
+	public Entity getShootEntity(final EntityPlayer player, final int altMode) {
 		return new EntityTankShell(player.worldObj, player, TFConfig.allowTankShellExplosions);
 	}
 
 	@Override
-	public void doNitroParticles(EntityPlayer player, int altMode) {
-		Random rand = new Random();
+	public void doNitroParticles(final EntityPlayer player, final int altMode) {
+		final Random rand = new Random();
 
 		for(int i = 0; i < 4; ++i) {
-			Vec3 side = TFVectorHelper.getBackSideCoords(player, 0.15F, i < 2, -0.6, false);
+			final Vec3 side = TFVectorHelper.getBackSideCoords(player, 0.15F, i < 2, -0.6, false);
 			player.worldObj.spawnParticle("smoke", side.xCoord, side.yCoord, side.zCoord, rand.nextFloat() / 20, rand.nextFloat() / 20, rand.nextFloat() / 20);
 		}
 	}

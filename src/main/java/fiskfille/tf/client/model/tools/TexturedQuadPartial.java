@@ -20,7 +20,7 @@ public class TexturedQuadPartial {
 	}
 
 	public void flipFace() {
-		PositionTextureVertex[] vertex = new PositionTextureVertex[vertexPositions.length];
+		final PositionTextureVertex[] vertex = new PositionTextureVertex[vertexPositions.length];
 
 		for(int i = 0; i < vertexPositions.length; ++i) {
 			vertex[i] = vertexPositions[vertexPositions.length - i - 1];

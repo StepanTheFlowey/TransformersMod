@@ -26,31 +26,31 @@ public class MessageLaserShoot implements IMessage {
 
 	}
 
-	public MessageLaserShoot(EntityPlayer player, boolean consumeItems) {
+	public MessageLaserShoot(final EntityPlayer player, final boolean consumeItems) {
 		id = player.getEntityId();
 		consume = consumeItems;
 	}
 
 	@Override
-	public void fromBytes(ByteBuf buf) {
+	public void fromBytes(final ByteBuf buf) {
 		id = buf.readInt();
 		consume = buf.readBoolean();
 	}
 
 	@Override
-	public void toBytes(ByteBuf buf) {
+	public void toBytes(final ByteBuf buf) {
 		buf.writeInt(id);
 		buf.writeBoolean(consume);
 	}
 
 	public static class Handler implements IMessageHandler<MessageLaserShoot, IMessage> {
 		@Override
-		public IMessage onMessage(MessageLaserShoot message, MessageContext ctx) {
+		public IMessage onMessage(final MessageLaserShoot message, final MessageContext ctx) {
 			if(!ctx.side.isClient()) {
 				EntityPlayer from = null;
 
-				for(World world : MinecraftServer.getServer().worldServers) {
-					Entity entity = world.getEntityByID(message.id);
+				for(final World world : MinecraftServer.getServer().worldServers) {
+					final Entity entity = world.getEntityByID(message.id);
 
 					if(entity instanceof EntityPlayer) {
 						from = (EntityPlayer) entity;
@@ -59,20 +59,20 @@ public class MessageLaserShoot implements IMessage {
 				}
 
 				if(from != null) {
-					Transformer transformer = TFHelper.getTransformer(from);
-					ItemStack heldItem = from.getHeldItem();
-					boolean hasSniper = heldItem != null && heldItem.getItem() instanceof ItemVurpsSniper && TFHelper.getTransformationTimer(from) == 0;
+					final Transformer transformer = TFHelper.getTransformer(from);
+					final ItemStack heldItem = from.getHeldItem();
+					final boolean hasSniper = heldItem != null && heldItem.getItem() instanceof ItemVurpsSniper && TFHelper.getTransformationTimer(from) == 0;
 
-					int altMode = TFData.ALT_MODE.get(from);
+					final int altMode = TFData.ALT_MODE.get(from);
 
 					if(transformer instanceof TransformerVurp && (hasSniper || transformer.canShoot(from, altMode))) {
-						Item shootItem = Item.getItemFromBlock(TFBlocks.energonCube);
-						boolean isCreative = from.capabilities.isCreativeMode;
-						boolean consumeItems = !isCreative || from.inventory.hasItem(shootItem) && message.consume;
+						final Item shootItem = Item.getItemFromBlock(TFBlocks.energonCube);
+						final boolean isCreative = from.capabilities.isCreativeMode;
+						final boolean consumeItems = !isCreative || from.inventory.hasItem(shootItem) && message.consume;
 
 						if(!message.consume) {
-							World world = from.worldObj;
-							Entity entity = new EntityLaser(world, from);
+							final World world = from.worldObj;
+							final Entity entity = new EntityLaser(world, from);
 							world.spawnEntityInWorld(entity);
 						}
 						else if(consumeItems && !isCreative) {

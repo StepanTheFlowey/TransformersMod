@@ -65,10 +65,10 @@ public class ModelTransformiumSeed extends ModelBase {
 		setRotation(wingD, 0.0F, 0.0F, 0.06981317007977318F);
 	}
 
-	public void render(EntityTransformiumSeed seed) {
+	public void render(final EntityTransformiumSeed seed) {
 		setRotationAngles(seed);
-		float f5 = 0.0625F;
-		float scale = 1.3F;
+		final float f5 = 0.0625F;
+		final float scale = 1.3F;
 		GL11.glPushMatrix();
 		GL11.glTranslatef(0.0F, -0.85F, 0.0F);
 		GL11.glScalef(scale, scale, scale);
@@ -87,17 +87,17 @@ public class ModelTransformiumSeed extends ModelBase {
 		GL11.glPopMatrix();
 	}
 
-	public void setRotation(ModelRenderer modelRenderer, float x, float y, float z) {
+	public void setRotation(final ModelRenderer modelRenderer, final float x, final float y, final float z) {
 		modelRenderer.rotateAngleX = x;
 		modelRenderer.rotateAngleY = y;
 		modelRenderer.rotateAngleZ = z;
 	}
 
-	public void setRotationAngles(EntityTransformiumSeed seed) {
+	public void setRotationAngles(final EntityTransformiumSeed seed) {
 		super.setRotationAngles(0, 0, 0, 0, 0, 0, seed);
 
-		float t = (float) (seed.ticksExisted <= 50 ? seed.ticksExisted : 50) / 50;
-		float i = 1.0F - t;
+		final float t = (float) (seed.ticksExisted <= 50 ? seed.ticksExisted : 50) / 50;
+		final float i = 1.0F - t;
 
 		setRotation(wingA, 0.06981317007977318F * i + (float) Math.PI / 2 * t, 0.0F, 0.0F);
 		setRotation(wingB, 0.0F, 0.0F, -(0.06981317007977318F * i + (float) Math.PI / 2 * t));

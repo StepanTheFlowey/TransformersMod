@@ -35,7 +35,7 @@ public class MessageClosePortal implements IMessage {
 
 	public static class Handler implements IMessageHandler<MessageClosePortal, IMessage> {
 		@Override
-		public IMessage onMessage(MessageClosePortal message, MessageContext ctx) {
+		public IMessage onMessage(final MessageClosePortal message, final MessageContext ctx) {
 			if(ctx.side.isClient()) {
 				final TileEntity tile = TransformersMod.proxy.getPlayer().worldObj.getTileEntity(message.x, message.y, message.z);
 

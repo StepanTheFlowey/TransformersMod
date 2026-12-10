@@ -17,17 +17,17 @@ public class RenderItemDataCore implements IItemRenderer {
 	public final RenderBlocks renderBlocks = RenderBlocks.getInstance();
 
 	@Override
-	public boolean handleRenderType(ItemStack item, ItemRenderType type) {
+	public boolean handleRenderType(final ItemStack item, final ItemRenderType type) {
 		return true;
 	}
 
 	@Override
-	public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack item, ItemRendererHelper helper) {
+	public boolean shouldUseRenderHelper(final ItemRenderType type, final ItemStack item, final ItemRendererHelper helper) {
 		return true;
 	}
 
 	@Override
-	public void renderItem(ItemRenderType type, ItemStack item, Object... data) {
+	public void renderItem(final ItemRenderType type, final ItemStack item, final Object... data) {
 		GL11.glColor4f(1, 1, 1, 1);
 		GL11.glPushMatrix();
 		float scale = type != ItemRenderType.INVENTORY ? 0.5F : 1;
@@ -44,21 +44,21 @@ public class RenderItemDataCore implements IItemRenderer {
 		GL11.glPopMatrix();
 	}
 
-	public void render(ItemStack itemstack) {
-		Block block = TFBlocks.groundBridgeControlPanel;
-		Tessellator tessellator = Tessellator.instance;
-		float colorMultiplier = 1;
+	public void render(final ItemStack itemstack) {
+		final Block block = TFBlocks.groundBridgeControlPanel;
+		final Tessellator tessellator = Tessellator.instance;
+		final float colorMultiplier = 1;
 
 		GL11.glEnable(GL11.GL_BLEND);
 		GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
 		GL11.glDisable(GL11.GL_ALPHA_TEST);
 
 		for(int i = 0; i < 2; ++i) {
-			IIcon icon = itemstack.getItem().getIcon(itemstack, i);
-			int color = itemstack.getItem().getColorFromItemStack(itemstack, i);
-			float f1 = (float) (color >> 16 & 255) / 255;
-			float f2 = (float) (color >> 8 & 255) / 255;
-			float f3 = (float) (color & 255) / 255;
+			final IIcon icon = itemstack.getItem().getIcon(itemstack, i);
+			final int color = itemstack.getItem().getColorFromItemStack(itemstack, i);
+			final float f1 = (float) (color >> 16 & 255) / 255;
+			final float f2 = (float) (color >> 8 & 255) / 255;
+			final float f3 = (float) (color & 255) / 255;
 
 			if(i == 1) {
 				GL11.glDisable(GL11.GL_LIGHTING);

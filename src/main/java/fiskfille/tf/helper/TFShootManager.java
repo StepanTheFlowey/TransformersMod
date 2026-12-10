@@ -87,7 +87,7 @@ public final class TFShootManager {
 	}
 
 	private static int getShotsLeft(final EntityPlayer player, final Transformer transformer, final Item shootItem, final int altMode) {
-		int maxAmmo = transformer.getShots(altMode);
+		final int maxAmmo = transformer.getShots(altMode);
 		int ammoCount;
 
 		if(player.capabilities.isCreativeMode) {

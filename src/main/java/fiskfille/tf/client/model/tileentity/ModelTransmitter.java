@@ -891,10 +891,10 @@ public class ModelTransmitter extends MowzieModelBase {
 		setInitPose();
 	}
 
-	public void render(TileEntityTransmitter tile, float partialTicks) {
+	public void render(final TileEntityTransmitter tile, final float partialTicks) {
 		setToInitPose();
 
-		float f = tile.animationTimer + partialTicks;
+		final float f = tile.animationTimer + partialTicks;
 		towerrotatdiskbase1.rotateAngleY = f / 5;
 		towerenergyorbbase1.rotationPointY -= Math.cos(f / 10) * 2 + 2;
 		towerenergyorbbase1.rotateAngleX += f / 40;

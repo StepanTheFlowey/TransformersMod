@@ -11,11 +11,11 @@ public class ClassTransformerGuiContainer extends ClassTransformerMethodProcess 
 	}
 
 	@Override
-	public void processMethod(MethodNode method) {
-		InsnList list = new InsnList();
+	public void processMethod(final MethodNode method) {
+		final InsnList list = new InsnList();
 
 		for(int i = 0; i < method.instructions.size(); ++i) {
-			AbstractInsnNode node = method.instructions.get(i);
+			final AbstractInsnNode node = method.instructions.get(i);
 
 			if(node.getOpcode() == RETURN) {
 				list.add(new VarInsnNode(ALOAD, 0));

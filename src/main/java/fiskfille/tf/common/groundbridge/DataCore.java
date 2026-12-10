@@ -15,7 +15,7 @@ public class DataCore {
 	private final int color;
 	public final int index;
 
-	public DataCore(String s, int i) {
+	public DataCore(final String s, final int i) {
 		id = s;
 		color = i;
 
@@ -34,7 +34,7 @@ public class DataCore {
 		return color;
 	}
 
-	public static DataCore get(int index) {
+	public static DataCore get(final int index) {
 		return dataCores[MathHelper.clamp_int(index, 0, indexes)];
 	}
 }

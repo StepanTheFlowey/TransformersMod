@@ -16,24 +16,24 @@ public class RenderItemVurpsSniper implements IItemRenderer {
 	private final ModelVurpsSniper model = new ModelVurpsSniper();
 
 	@Override
-	public boolean handleRenderType(ItemStack item, ItemRenderType type) {
+	public boolean handleRenderType(final ItemStack item, final ItemRenderType type) {
 		return type == ItemRenderType.EQUIPPED || type == ItemRenderType.EQUIPPED_FIRST_PERSON;
 	}
 
 	@Override
-	public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack item, ItemRendererHelper helper) {
+	public boolean shouldUseRenderHelper(final ItemRenderType type, final ItemStack item, final ItemRendererHelper helper) {
 		return false;
 	}
 
 	@Override
-	public void renderItem(ItemRenderType type, ItemStack item, Object... data) {
+	public void renderItem(final ItemRenderType type, final ItemStack item, final Object... data) {
 		Minecraft.getMinecraft().renderEngine.bindTexture(new ResourceLocation(TransformersMod.modid, "textures/models/weapons/sniper.png"));
 
 		if(type == ItemRenderType.EQUIPPED_FIRST_PERSON) {
 			GL11.glPushMatrix();
 
 			if((Entity) data[1] instanceof EntityPlayer) {
-				int i = TFDataManager.getZoomTimer((EntityPlayer) data[1]);
+				final int i = TFDataManager.getZoomTimer((EntityPlayer) data[1]);
 
 				if(i == 7) {
 					GL11.glTranslatef(0.1F, 0.45F, -1.0F);
@@ -84,7 +84,7 @@ public class RenderItemVurpsSniper implements IItemRenderer {
 					GL11.glRotatef(90, 0, 1, 0);
 				}
 
-				float f = 2.0F;
+				final float f = 2.0F;
 				GL11.glScalef(f, f, f);
 				model.render();
 			}
@@ -97,7 +97,7 @@ public class RenderItemVurpsSniper implements IItemRenderer {
 			GL11.glRotatef(0, 0, 0, 1);
 			GL11.glRotatef(95, 0, 1, 0);
 
-			float f = 0.9F;
+			final float f = 0.9F;
 			GL11.glScalef(f, f, f);
 			model.render();
 			GL11.glPopMatrix();

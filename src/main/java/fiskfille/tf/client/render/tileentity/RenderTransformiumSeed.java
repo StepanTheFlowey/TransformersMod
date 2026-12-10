@@ -23,7 +23,7 @@ public class RenderTransformiumSeed extends TileEntitySpecialRenderer {
 		new ItemRenderer(Minecraft.getMinecraft());
 	}
 
-	public void renderModelAt(TileEntityTransformiumSeed seed, double x, double y, double z, float partialTicks) {
+	public void renderModelAt(final TileEntityTransformiumSeed seed, final double x, final double y, final double z, final float partialTicks) {
 		GL11.glPushMatrix();
 		GL11.glTranslatef((float) x + 0.5F, (float) y + 0.5F, (float) z + 0.5F);
 		GL11.glScalef(1.0F, -1F, -1F);
@@ -42,7 +42,7 @@ public class RenderTransformiumSeed extends TileEntitySpecialRenderer {
 	}
 
 	@Override
-	public void renderTileEntityAt(TileEntity tileentity, double x, double y, double z, float partialTicks) {
+	public void renderTileEntityAt(final TileEntity tileentity, final double x, final double y, final double z, final float partialTicks) {
 		renderModelAt((TileEntityTransformiumSeed) tileentity, x, y, z, partialTicks);
 	}
 }

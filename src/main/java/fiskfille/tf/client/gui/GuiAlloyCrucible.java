@@ -35,7 +35,7 @@ public class GuiAlloyCrucible extends GuiContainerTF implements IButtonRenderCal
 
 	private GuiHoverFieldEnergy fieldEnergy;
 
-	public GuiAlloyCrucible(InventoryPlayer inventoryPlayer, TileEntityAlloyCrucible tile) {
+	public GuiAlloyCrucible(final InventoryPlayer inventoryPlayer, final TileEntityAlloyCrucible tile) {
 		super(new ContainerAlloyCrucible(inventoryPlayer, tile));
 		tileentity = tile;
 		ySize = 170;
@@ -44,8 +44,8 @@ public class GuiAlloyCrucible extends GuiContainerTF implements IButtonRenderCal
 	@Override
 	public void initGui() {
 		super.initGui();
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
 
 		buttonList.add(fieldEnergy = new GuiHoverFieldEnergy(x + 49, y + 19, 16, 52, tileentity.data.storage));
 		buttonList.add(new GuiIconFlat(0, x + 151, y + 5, this));
@@ -60,8 +60,8 @@ public class GuiAlloyCrucible extends GuiContainerTF implements IButtonRenderCal
 	}
 
 	@Override
-	protected void actionPerformed(GuiButton button) {
-		int id = button.id;
+	protected void actionPerformed(final GuiButton button) {
+		final int id = button.id;
 
 		if(id == 0) {
 			TFNetworkManager.networkWrapper.sendToServer(new MessageTileTrigger(new DimensionalCoords(tileentity), mc.thePlayer, 0));
@@ -76,13 +76,13 @@ public class GuiAlloyCrucible extends GuiContainerTF implements IButtonRenderCal
 	}
 
 	@Override
-	public void render(GuiButton button, int mouseX, int mouseY) {
-		int id = button.id;
+	public void render(final GuiButton button, final int mouseX, final int mouseY) {
+		final int id = button.id;
 
 		if(id == 0) {
-			EnumSmeltingMode mode = tileentity.smeltingMode;
-			IIcon alloyIcon = TFBlocks.alloyCrucible.getIcon(2, 2);
-			IIcon furnaceIcon = Blocks.furnace.getIcon(2, 2);
+			final EnumSmeltingMode mode = tileentity.smeltingMode;
+			final IIcon alloyIcon = TFBlocks.alloyCrucible.getIcon(2, 2);
+			final IIcon furnaceIcon = Blocks.furnace.getIcon(2, 2);
 
 			mc.getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
 
@@ -94,7 +94,7 @@ public class GuiAlloyCrucible extends GuiContainerTF implements IButtonRenderCal
 					drawTexturedModelRectFromIcon(2, 2, furnaceIcon, 16, 16);
 					break;
 				default:
-					Tessellator tessellator = Tessellator.instance;
+					final Tessellator tessellator = Tessellator.instance;
 					IIcon icon = alloyIcon;
 
 					tessellator.startDrawingQuads();
@@ -114,35 +114,35 @@ public class GuiAlloyCrucible extends GuiContainerTF implements IButtonRenderCal
 	}
 
 	@Override
-	public List<String> getHoverText(GuiButton button) {
+	public List<String> getHoverText(final GuiButton button) {
 		return Arrays.asList(I18n.format("gui.alloy_crucible.mode"), EnumChatFormatting.GRAY + I18n.format(String.format("gui.alloy_crucible.mode.%s", tileentity.smeltingMode.name().toLowerCase(Locale.ENGLISH))));
 	}
 
 	@Override
-	protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
+	protected void drawGuiContainerForegroundLayer(final int mouseX, final int mouseY) {
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
 
-		String s = I18n.format(tileentity.getInventoryName());
+		final String s = I18n.format(tileentity.getInventoryName());
 		fontRendererObj.drawString(s, xSize / 2 - fontRendererObj.getStringWidth(s) / 2, 6, 4210752);
 		fontRendererObj.drawString(I18n.format("container.inventory"), 8, ySize - 94, 4210752);
 	}
 
 	@Override
-	protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
+	protected void drawGuiContainerBackgroundLayer(final float partialTicks, final int mouseX, final int mouseY) {
 		GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 		mc.getTextureManager().bindTexture(guiTextures);
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
 		drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
 
 		if(tileentity.getEnergy() > 0) {
-			float f = tileentity.getEnergy() / tileentity.getMaxEnergy();
+			final float f = tileentity.getEnergy() / tileentity.getMaxEnergy();
 			drawTexturedModalRect(x + 49, y + 19 + Math.round(52 * (1 - f)), 176, Math.round(52 * (1 - f)), 16, Math.round(52 * f));
 		}
 
 		if(tileentity.smeltTime > 0) {
-			int progress = tileentity.getSmeltProgressScaled(14);
+			final int progress = tileentity.getSmeltProgressScaled(14);
 			drawTexturedModalRect(x + 107, y + 49 - progress + 15, 192, 12 - progress, 14, progress);
 		}
 	}

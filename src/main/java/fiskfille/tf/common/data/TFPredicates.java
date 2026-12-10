@@ -11,8 +11,8 @@ public final class TFPredicates {
 	public static Predicate<EntityPlayer> and(final Predicate... predicates) {
 		return new Predicate<EntityPlayer>() {
 			@Override
-			public boolean apply(EntityPlayer input) {
-				for(Predicate p : predicates) {
+			public boolean apply(final EntityPlayer input) {
+				for(final Predicate p : predicates) {
 					if(!p.apply(input)) {
 						return false;
 					}
@@ -26,8 +26,8 @@ public final class TFPredicates {
 	public static Predicate<EntityPlayer> or(final Predicate... predicates) {
 		return new Predicate<EntityPlayer>() {
 			@Override
-			public boolean apply(EntityPlayer input) {
-				for(Predicate p : predicates) {
+			public boolean apply(final EntityPlayer input) {
+				for(final Predicate p : predicates) {
 					if(p.apply(input)) {
 						return true;
 					}
@@ -41,7 +41,7 @@ public final class TFPredicates {
 	public static Predicate<EntityPlayer> not(final Predicate p) {
 		return new Predicate<EntityPlayer>() {
 			@Override
-			public boolean apply(EntityPlayer input) {
+			public boolean apply(final EntityPlayer input) {
 				return !p.apply(input);
 			}
 		};
@@ -50,7 +50,7 @@ public final class TFPredicates {
 	public static Predicate<EntityPlayer> isTransformer() {
 		return new Predicate<EntityPlayer>() {
 			@Override
-			public boolean apply(EntityPlayer input) {
+			public boolean apply(final EntityPlayer input) {
 				return TFHelper.isTransformer(input);
 			}
 		};
@@ -59,7 +59,7 @@ public final class TFPredicates {
 	public static Predicate<EntityPlayer> isTransformer(final Transformer transformer) {
 		return new Predicate<EntityPlayer>() {
 			@Override
-			public boolean apply(EntityPlayer input) {
+			public boolean apply(final EntityPlayer input) {
 				return TFHelper.getTransformer(input) == transformer;
 			}
 		};
@@ -68,7 +68,7 @@ public final class TFPredicates {
 	public static Predicate<EntityPlayer> isInVehicleMode() {
 		return new Predicate<EntityPlayer>() {
 			@Override
-			public boolean apply(EntityPlayer input) {
+			public boolean apply(final EntityPlayer input) {
 				return TFHelper.isFullyTransformed(input);
 			}
 		};
@@ -77,8 +77,8 @@ public final class TFPredicates {
 	public static Predicate<EntityPlayer> hasStealthForce() {
 		return new Predicate<EntityPlayer>() {
 			@Override
-			public boolean apply(EntityPlayer input) {
-				Transformer transformer = TFHelper.getTransformer(input);
+			public boolean apply(final EntityPlayer input) {
+				final Transformer transformer = TFHelper.getTransformer(input);
 				return transformer != null && transformer.hasStealthForce(input, TFData.ALT_MODE.get(input));
 			}
 		};
@@ -87,7 +87,7 @@ public final class TFPredicates {
 	public static Predicate<EntityPlayer> isSneaking() {
 		return new Predicate<EntityPlayer>() {
 			@Override
-			public boolean apply(EntityPlayer input) {
+			public boolean apply(final EntityPlayer input) {
 				return input.isSneaking();
 			}
 		};
@@ -96,7 +96,7 @@ public final class TFPredicates {
 	public static Predicate<EntityPlayer> isBacking() {
 		return new Predicate<EntityPlayer>() {
 			@Override
-			public boolean apply(EntityPlayer input) {
+			public boolean apply(final EntityPlayer input) {
 				return input.moveForward < 0;
 			}
 		};
@@ -105,7 +105,7 @@ public final class TFPredicates {
 	public static Predicate<EntityPlayer> isFlying() {
 		return new Predicate<EntityPlayer>() {
 			@Override
-			public boolean apply(EntityPlayer input) {
+			public boolean apply(final EntityPlayer input) {
 				return input.capabilities.isFlying;
 			}
 		};

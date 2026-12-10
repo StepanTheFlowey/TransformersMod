@@ -14,17 +14,17 @@ import fiskfille.tf.TransformersMod;
 public class GuiVerticalSlider extends GuiSliderBase {
 	protected static final ResourceLocation buttonTextures = new ResourceLocation(TransformersMod.modid, "textures/gui/widgets.png");
 
-	public GuiVerticalSlider(int id, int x, int y, int height) {
+	public GuiVerticalSlider(final int id, final int x, final int y, final int height) {
 		super(id, x, y, 20, height, "");
 	}
 
 	@Override
-	public void drawButton(Minecraft mc, int mouseX, int mouseY) {
+	public void drawButton(final Minecraft mc, final int mouseX, final int mouseY) {
 		if(visible) {
 			mc.getTextureManager().bindTexture(buttonTextures);
 			GL11.glColor4f(1, 1, 1, 1);
 			field_146123_n = mouseX >= xPosition && mouseY >= yPosition && mouseX < xPosition + width && mouseY < yPosition + height;
-			int k = getHoverState(field_146123_n);
+			final int k = getHoverState(field_146123_n);
 			GL11.glEnable(GL11.GL_BLEND);
 			OpenGlHelper.glBlendFunc(770, 771, 1, 0);
 			GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
@@ -36,7 +36,7 @@ public class GuiVerticalSlider extends GuiSliderBase {
 	}
 
 	@Override
-	public boolean mousePressed(Minecraft mc, int mouseX, int mouseY) {
+	public boolean mousePressed(final Minecraft mc, final int mouseX, final int mouseY) {
 		if(enabled && visible && mouseX >= xPosition && mouseY >= yPosition && mouseX < xPosition + width && mouseY < yPosition + height) {
 			percentage = (float) (mouseY - (yPosition + 4)) / (float) (height - 8);
 
@@ -57,7 +57,7 @@ public class GuiVerticalSlider extends GuiSliderBase {
 	}
 
 	@Override
-	protected void mouseDragged(Minecraft mc, int mouseX, int mouseY) {
+	protected void mouseDragged(final Minecraft mc, final int mouseX, final int mouseY) {
 		if(visible) {
 			if(dragging) {
 				percentage = (float) (mouseY - (yPosition + 4)) / (float) (height - 8);

@@ -35,7 +35,7 @@ public class GuiIsoCondenser extends GuiContainerTF {
 
 	private GuiHoverFieldEnergy fieldEnergy;
 
-	public GuiIsoCondenser(InventoryPlayer inventoryPlayer, TileEntityIsoCondenser tile) {
+	public GuiIsoCondenser(final InventoryPlayer inventoryPlayer, final TileEntityIsoCondenser tile) {
 		super(new ContainerEmpty(inventoryPlayer));
 		tileentity = tile;
 	}
@@ -43,8 +43,8 @@ public class GuiIsoCondenser extends GuiContainerTF {
 	@Override
 	public void initGui() {
 		super.initGui();
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
 
 		buttonList.add(fieldEnergy = new GuiHoverFieldEnergy(x + 17, y + 17, 16, 52, tileentity.data.storage));
 		buttonList.add(new GuiButtonConfigSides(0, x + xSize - 18, y + 5));
@@ -58,8 +58,8 @@ public class GuiIsoCondenser extends GuiContainerTF {
 	}
 
 	@Override
-	protected void actionPerformed(GuiButton button) {
-		int id = button.id;
+	protected void actionPerformed(final GuiButton button) {
+		final int id = button.id;
 
 		if(id == 0) {
 			mc.displayGuiScreen(new GuiConfigSides(mc.thePlayer.inventory, this, tileentity));
@@ -71,19 +71,19 @@ public class GuiIsoCondenser extends GuiContainerTF {
 	}
 
 	@Override
-	protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
-		int[][] aint = {{37, 35}, {37, 53}, {88, 35}, {88, 53}};
+	protected void drawGuiContainerForegroundLayer(final int mouseX, final int mouseY) {
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
+		final int[][] aint = {{37, 35}, {37, 53}, {88, 35}, {88, 53}};
 
-		String s = I18n.format("gui.isotopic_condenser");
+		final String s = I18n.format("gui.isotopic_condenser");
 		fontRendererObj.drawString(s, xSize / 2 - fontRendererObj.getStringWidth(s) / 2, 6, 4210752);
 		fontRendererObj.drawString(I18n.format("container.inventory"), 8, ySize - 94, 4210752);
 
-		Map<Block, Integer> map = Maps.newHashMap();
-		List<Block> blocks = Lists.newArrayList();
+		final Map<Block, Integer> map = Maps.newHashMap();
+		final List<Block> blocks = Lists.newArrayList();
 
-		for(Map.Entry<ForgeDirection, Block> e : tileentity.providers.entrySet()) {
+		for(final Map.Entry<ForgeDirection, Block> e : tileentity.providers.entrySet()) {
 			if(!map.containsKey(e.getValue())) {
 				map.put(e.getValue(), 1);
 				blocks.add(e.getValue());
@@ -97,9 +97,9 @@ public class GuiIsoCondenser extends GuiContainerTF {
 		TFRenderHelper.setupRenderItemIntoGUI();
 
 		for(int i = 0; i < Math.min(aint.length, blocks.size()); ++i) {
-			Block block = blocks.get(i);
-			int[] pos = aint[i];
-			int amount = map.get(block);
+			final Block block = blocks.get(i);
+			final int[] pos = aint[i];
+			final int amount = map.get(block);
 
 			TFRenderHelper.renderItemIntoGUI(pos[0], pos[1], new ItemStack(block, amount));
 			totalMass += ((IEnergon) block).getMass() * amount;
@@ -108,9 +108,9 @@ public class GuiIsoCondenser extends GuiContainerTF {
 		TFRenderHelper.finishRenderItemIntoGUI();
 
 		for(int i = 0; i < Math.min(aint.length, blocks.size()); ++i) {
-			Block block = blocks.get(i);
-			int[] pos = aint[i];
-			int percent = Math.round((float) ((IEnergon) block).getMass() * map.get(block) / totalMass * 100);
+			final Block block = blocks.get(i);
+			final int[] pos = aint[i];
+			final int percent = Math.round((float) ((IEnergon) block).getMass() * map.get(block) / totalMass * 100);
 
 			drawString(fontRendererObj, I18n.format("gui.tf.percent", percent), pos[0] + 21, pos[1] + 4, -1);
 		}
@@ -119,15 +119,15 @@ public class GuiIsoCondenser extends GuiContainerTF {
 	}
 
 	@Override
-	protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
+	protected void drawGuiContainerBackgroundLayer(final float partialTicks, final int mouseX, final int mouseY) {
 		GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 		mc.getTextureManager().bindTexture(guiTextures);
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
 		drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
 
 		if(tileentity.getEnergy() > 0) {
-			float f = tileentity.getEnergy() / tileentity.getMaxEnergy();
+			final float f = tileentity.getEnergy() / tileentity.getMaxEnergy();
 			drawTexturedModalRect(x + 17, y + 17 + Math.round(52 * (1 - f)), 176, Math.round(52 * (1 - f)), 16, Math.round(52 * f));
 		}
 	}

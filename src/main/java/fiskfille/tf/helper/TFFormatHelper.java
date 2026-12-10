@@ -8,8 +8,8 @@ import net.minecraft.util.IChatComponent;
 import com.google.common.collect.Lists;
 
 public final class TFFormatHelper {
-	public static String formatNumber(float f) {
-		String s = (long) f + "";
+	public static String formatNumber(final float f) {
+		final String s = (long) f + "";
 
 		if(!s.contains("E")) {
 			String s1 = "";
@@ -28,9 +28,9 @@ public final class TFFormatHelper {
 		return s;
 	}
 
-	public static String formatNumberPrecise(float f) {
+	public static String formatNumberPrecise(final float f) {
 		String s = formatNumber(f);
-		String s1 = ItemStack.field_111284_a.format(f);
+		final String s1 = ItemStack.field_111284_a.format(f);
 
 		if(s1.contains(".")) {
 			s += s1.substring(s1.lastIndexOf("."));
@@ -39,8 +39,8 @@ public final class TFFormatHelper {
 		return s;
 	}
 
-	public static String getConventionalName(String s) {
-		String s1 = s.replace(" ", "").replace("'", "").replace("/", "").replace("\\", "").replace("_", "").replace("-", "").replace("(", "").replace(")", "");
+	public static String getConventionalName(final String s) {
+		final String s1 = s.replace(" ", "").replace("'", "").replace("/", "").replace("\\", "").replace("_", "").replace("-", "").replace("(", "").replace(")", "");
 		return s1.substring(0, 1).toLowerCase() + s1.substring(1);
 	}
 
@@ -57,10 +57,10 @@ public final class TFFormatHelper {
 		return s.substring(0, 1).toUpperCase() + s.substring(1);
 	}
 
-	public static List<String> toString(List<IChatComponent> list) {
-		List<String> list1 = Lists.newArrayList();
+	public static List<String> toString(final List<IChatComponent> list) {
+		final List<String> list1 = Lists.newArrayList();
 
-		for(IChatComponent component : list) {
+		for(final IChatComponent component : list) {
 			list1.add(component == null ? "" : component.getFormattedText());
 		}
 

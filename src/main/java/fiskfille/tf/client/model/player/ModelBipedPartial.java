@@ -8,11 +8,11 @@ public class ModelBipedPartial extends ModelBiped {
 		this(0.0F);
 	}
 
-	public ModelBipedPartial(float scale) {
+	public ModelBipedPartial(final float scale) {
 		this(scale, 0.0F, 64, 32);
 	}
 
-	public ModelBipedPartial(float scale, float offset, int texWidth, int texHeight) {
+	public ModelBipedPartial(final float scale, final float offset, final int texWidth, final int texHeight) {
 		super(scale, offset, texWidth, texHeight);
 		bipedCloak = new ModelRendererPartial(this, 0, 0);
 		bipedCloak.addBox(-5.0F, 0.0F, -1.0F, 10, 16, 1, scale);

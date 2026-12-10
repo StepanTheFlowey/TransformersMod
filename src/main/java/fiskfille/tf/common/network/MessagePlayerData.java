@@ -22,18 +22,18 @@ public class MessagePlayerData implements IMessage {
 
 	}
 
-	public MessagePlayerData(EntityPlayer player, TFData<?> data, Object obj) {
+	public MessagePlayerData(final EntityPlayer player, final TFData<?> data, final Object obj) {
 		id = player.getEntityId();
 		type = data;
 		value = obj;
 	}
 
 	@Override
-	public void fromBytes(ByteBuf buf) {
+	public void fromBytes(final ByteBuf buf) {
 		id = buf.readInt();
-		String id = ByteBufUtils.readUTF8String(buf);
+		final String id = ByteBufUtils.readUTF8String(buf);
 
-		for(TFData<?> data : TFData.VALUES) {
+		for(final TFData<?> data : TFData.VALUES) {
 			if(data.id.equals(id)) {
 				type = data;
 				break;
@@ -44,7 +44,7 @@ public class MessagePlayerData implements IMessage {
 	}
 
 	@Override
-	public void toBytes(ByteBuf buf) {
+	public void toBytes(final ByteBuf buf) {
 		buf.writeInt(id);
 		ByteBufUtils.writeUTF8String(buf, type.id);
 		ByteBufUtils.writeTag(buf, type.writeDataToNBT(new NBTTagCompound(), value));
@@ -52,19 +52,19 @@ public class MessagePlayerData implements IMessage {
 
 	public static class Handler implements IMessageHandler<MessagePlayerData, IMessage> {
 		@Override
-		public IMessage onMessage(MessagePlayerData message, MessageContext ctx) {
-			TFData type = message.type;
-			Object value = message.value;
+		public IMessage onMessage(final MessagePlayerData message, final MessageContext ctx) {
+			final TFData type = message.type;
+			final Object value = message.value;
 
 			if(ctx.side.isClient()) {
-				EntityPlayer player = TransformersMod.proxy.getPlayer();
-				Entity entity = player.worldObj.getEntityByID(message.id);
+				final EntityPlayer player = TransformersMod.proxy.getPlayer();
+				final Entity entity = player.worldObj.getEntityByID(message.id);
 
 				if(entity instanceof EntityPlayer) {
 					type.setWithoutNotify((EntityPlayer) entity, value);
 
 					if(type == TFData.ALT_MODE) {
-						Transformer transformer = TFHelper.getTransformer((EntityPlayer) entity);
+						final Transformer transformer = TFHelper.getTransformer((EntityPlayer) entity);
 
 						if(transformer != null) {
 							entity.worldObj.playSound(entity.posX, entity.posY - entity.yOffset, entity.posZ, transformer.getTransformationSound((Integer) value), 1, 1, false);
@@ -76,10 +76,10 @@ public class MessagePlayerData implements IMessage {
 				}
 			}
 			else {
-				EntityPlayer player = ctx.getServerHandler().playerEntity;
+				final EntityPlayer player = ctx.getServerHandler().playerEntity;
 
 				if(player != null) {
-					Entity entity = player.worldObj.getEntityByID(message.id);
+					final Entity entity = player.worldObj.getEntityByID(message.id);
 
 					if(entity instanceof EntityPlayer) {
 						type.set((EntityPlayer) entity, value);

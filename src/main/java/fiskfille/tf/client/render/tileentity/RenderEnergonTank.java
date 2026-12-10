@@ -18,16 +18,16 @@ import fiskfille.tf.helper.TFTileHelper;
 public class RenderEnergonTank extends TileEntitySpecialRenderer {
 	private RenderBlocks renderBlocks = RenderBlocks.getInstance();
 
-	public void render(TileEntityEnergonTank tile, double x, double y, double z, float partialTicks) {
-		World world = tile.getWorldObj();
-		FluidStack stack = tile.data.getFluid();
+	public void render(final TileEntityEnergonTank tile, final double x, final double y, final double z, final float partialTicks) {
+		final World world = tile.getWorldObj();
+		final FluidStack stack = tile.data.getFluid();
 
 		if(stack == null || stack.getFluid() == null || stack.amount <= 0) {
 			return;
 		}
 
-		int color = stack.getFluid().getColor(stack);
-		int[] displayList = TFFluidRenderHelper.getFluidDisplayLists(renderBlocks, stack, tile.getWorldObj(), false);
+		final int color = stack.getFluid().getColor(stack);
+		final int[] displayList = TFFluidRenderHelper.getFluidDisplayLists(renderBlocks, stack, tile.getWorldObj(), false);
 
 		if(displayList == null) {
 			return;
@@ -41,15 +41,15 @@ public class RenderEnergonTank extends TileEntitySpecialRenderer {
 		GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
 
 		bindTexture(TextureMap.locationBlocksTexture);
-		float[] afloat = TFRenderHelper.hexToRGB(color);
+		final float[] afloat = TFRenderHelper.hexToRGB(color);
 		GL11.glColor4f(afloat[0], afloat[1], afloat[2], 1);
 
-		float scale = 0.99F;
+		final float scale = 0.99F;
 		float scaleY = scale;
 		float scaleOffset = 0;
 
 		if(world != null) {
-			TileEntityEnergonTank tileBase = TFTileHelper.getTileBase(tile);
+			final TileEntityEnergonTank tileBase = TFTileHelper.getTileBase(tile);
 			boolean connectAbove = false;
 			boolean connectBelow = false;
 
@@ -65,12 +65,12 @@ public class RenderEnergonTank extends TileEntitySpecialRenderer {
 				scaleY = 1;
 			}
 			else if(connectAbove) {
-				float diff = (1 - scaleY) / 2;
+				final float diff = (1 - scaleY) / 2;
 				scaleY += diff;
 				scaleOffset = 0.5F;
 			}
 			else if(connectBelow) {
-				float diff = (1 - scaleY) / 2;
+				final float diff = (1 - scaleY) / 2;
 				scaleY += diff;
 				scaleOffset = -0.5F;
 			}
@@ -81,19 +81,19 @@ public class RenderEnergonTank extends TileEntitySpecialRenderer {
 		GL11.glScalef(scale, scaleY, scale);
 		GL11.glTranslatef(-0.5F, -0.5F - scaleOffset, -0.5F);
 
-		int dl = (int) ((float) stack.amount / tile.data.getCapacity() * (TFFluidRenderHelper.DISPLAY_STAGES - 1));
+		final int dl = (int) ((float) stack.amount / tile.data.getCapacity() * (TFFluidRenderHelper.DISPLAY_STAGES - 1));
 		GL11.glCallList(displayList[MathHelper.clamp_int(dl, 0, TFFluidRenderHelper.DISPLAY_STAGES - 1)]);
 		GL11.glPopAttrib();
 		GL11.glPopMatrix();
 	}
 
 	@Override
-	public void func_147496_a(World world) {
+	public void func_147496_a(final World world) {
 		renderBlocks = new RenderBlocks(world);
 	}
 
 	@Override
-	public void renderTileEntityAt(TileEntity tileentity, double d, double d1, double d2, float f) {
+	public void renderTileEntityAt(final TileEntity tileentity, final double d, final double d1, final double d2, final float f) {
 		render((TileEntityEnergonTank) tileentity, d, d1, d2, f);
 	}
 }

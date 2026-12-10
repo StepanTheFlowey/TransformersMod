@@ -18,30 +18,30 @@ public class MessageCloudtrapJetpack implements IMessage {
 
 	}
 
-	public MessageCloudtrapJetpack(EntityPlayer player, boolean j) {
+	public MessageCloudtrapJetpack(final EntityPlayer player, final boolean j) {
 		id = player.getEntityId();
 		jetpacking = j;
 	}
 
 	@Override
-	public void fromBytes(ByteBuf buf) {
+	public void fromBytes(final ByteBuf buf) {
 		id = buf.readInt();
 		jetpacking = buf.readBoolean();
 	}
 
 	@Override
-	public void toBytes(ByteBuf buf) {
+	public void toBytes(final ByteBuf buf) {
 		buf.writeInt(id);
 		buf.writeBoolean(jetpacking);
 	}
 
 	public static class Handler implements IMessageHandler<MessageCloudtrapJetpack, IMessage> {
 		@Override
-		public IMessage onMessage(MessageCloudtrapJetpack message, MessageContext ctx) {
+		public IMessage onMessage(final MessageCloudtrapJetpack message, final MessageContext ctx) {
 			if(ctx.side.isClient()) {
-				EntityPlayer player = TransformersMod.proxy.getPlayer();
+				final EntityPlayer player = TransformersMod.proxy.getPlayer();
 				EntityPlayer from = null;
-				Entity entity = player.worldObj.getEntityByID(message.id);
+				final Entity entity = player.worldObj.getEntityByID(message.id);
 
 				if(entity instanceof EntityPlayer) {
 					from = (EntityPlayer) entity;
@@ -52,7 +52,7 @@ public class MessageCloudtrapJetpack implements IMessage {
 				}
 			}
 			else {
-				EntityPlayer player = ctx.getServerHandler().playerEntity;
+				final EntityPlayer player = ctx.getServerHandler().playerEntity;
 
 				TFNetworkManager.networkWrapper.sendToDimension(new MessageCloudtrapJetpack(player, message.jetpacking), player.dimension);
 			}

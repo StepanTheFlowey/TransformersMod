@@ -8,35 +8,35 @@ import fiskfille.tf.common.item.ItemCSD.DimensionalCoords;
 public class ReceiverEntry extends NetworkEntry {
 	private boolean canReach;
 
-	public ReceiverEntry(DimensionalCoords coordinates) {
+	public ReceiverEntry(final DimensionalCoords coordinates) {
 		super(coordinates, null);
 	}
 
-	public ReceiverEntry(TileEntity tile) {
+	public ReceiverEntry(final TileEntity tile) {
 		super(tile);
 	}
 
 	@Override
-	public void writeToNBT(NBTTagCompound compound) {
+	public void writeToNBT(final NBTTagCompound compound) {
 		super.writeToNBT(compound);
 		compound.setBoolean("CanReach", canReach);
 	}
 
-	public static ReceiverEntry readFromNBT(NBTTagCompound compound) {
-		ReceiverEntry entry = new ReceiverEntry(new DimensionalCoords(compound.getInteger("X"), compound.getInteger("Y"), compound.getInteger("Z"), compound.getInteger("Dim")));
+	public static ReceiverEntry readFromNBT(final NBTTagCompound compound) {
+		final ReceiverEntry entry = new ReceiverEntry(new DimensionalCoords(compound.getInteger("X"), compound.getInteger("Y"), compound.getInteger("Z"), compound.getInteger("Dim")));
 		entry.setCanReach(compound.getBoolean("CanReach"));
 
 		return entry;
 	}
 
 	@Override
-	public void toBytes(ByteBuf buf) {
+	public void toBytes(final ByteBuf buf) {
 		super.toBytes(buf);
 		buf.writeBoolean(canReach);
 	}
 
-	public static ReceiverEntry fromBytes(ByteBuf buf) {
-		ReceiverEntry entry = new ReceiverEntry(new DimensionalCoords().fromBytes(buf));
+	public static ReceiverEntry fromBytes(final ByteBuf buf) {
+		final ReceiverEntry entry = new ReceiverEntry(new DimensionalCoords().fromBytes(buf));
 		entry.setCanReach(buf.readBoolean());
 
 		return entry;
@@ -46,7 +46,7 @@ public class ReceiverEntry extends NetworkEntry {
 		return canReach;
 	}
 
-	public void setCanReach(boolean canReach) {
+	public void setCanReach(final boolean canReach) {
 		this.canReach = canReach;
 	}
 }

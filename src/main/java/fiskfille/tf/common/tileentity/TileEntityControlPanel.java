@@ -80,18 +80,18 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 			}
 
 			if(!data.activationLeverState) {
-				List<TileEntity> list = new ArrayList<TileEntity>(worldObj.loadedTileEntityList);
+				final List<TileEntity> list = new ArrayList<TileEntity>(worldObj.loadedTileEntityList);
 				Collections.sort(list, new Comparator<TileEntity>() {
 					@Override
-					public int compare(TileEntity tile1, TileEntity tile2) {
+					public int compare(final TileEntity tile1, final TileEntity tile2) {
 						return Double.valueOf(Math.sqrt(getDistanceFrom(tile1.xCoord, tile1.zCoord, tile1.yCoord))).compareTo(Math.sqrt(getDistanceFrom(tile2.xCoord, tile2.zCoord, tile2.yCoord)));
 					}
 				});
 
-				for(TileEntity tile : list) {
+				for(final TileEntity tile : list) {
 					if(Math.sqrt(getDistanceFrom(tile.xCoord, tile.yCoord, tile.zCoord)) <= TFConfig.controlPanelMaxRange) {
 						if(tile instanceof TileEntityGroundBridgeFrame) {
-							ForgeDirection direction = BlockGroundBridgeFrame.getFrameDirection(worldObj, tile.xCoord, tile.yCoord, tile.zCoord);
+							final ForgeDirection direction = BlockGroundBridgeFrame.getFrameDirection(worldObj, tile.xCoord, tile.yCoord, tile.zCoord);
 
 							if(direction != null) {
 								data.framePos = new DimensionalCoords(tile.xCoord, tile.yCoord, tile.zCoord, worldObj.provider.dimensionId);
@@ -103,9 +103,9 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 			}
 
 			if(data.framePos != null) {
-				int x = data.framePos.posX;
-				int y = data.framePos.posY;
-				int z = data.framePos.posZ;
+				final int x = data.framePos.posX;
+				final int y = data.framePos.posY;
+				final int z = data.framePos.posZ;
 
 				if(BlockGroundBridgeFrame.getFrameDirection(worldObj, x, y, z) == null) {
 					data.framePos = null;
@@ -124,10 +124,10 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 			if(!worldObj.isRemote) {
 				data.errors.clear();
 				data.upgrades.clear();
-				List<DataCore> upgrades = Lists.newArrayList();
+				final List<DataCore> upgrades = Lists.newArrayList();
 
 				for(int i = 0; i < getSizeInventory(); ++i) {
-					ItemStack itemstack = getStackInSlot(i);
+					final ItemStack itemstack = getStackInSlot(i);
 
 					if(itemstack != null && itemstack.getItem() == TFItems.dataCore) {
 						upgrades.add(DataCore.get(itemstack.getItemDamage()));
@@ -140,11 +140,11 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 				loadChunks();
 
 				if(data.framePos != null) {
-					int x = data.framePos.posX;
-					int y = data.framePos.posY;
-					int z = data.framePos.posZ;
+					final int x = data.framePos.posX;
+					final int y = data.framePos.posY;
+					final int z = data.framePos.posZ;
 
-					ForgeDirection direction = BlockGroundBridgeFrame.getFrameDirection(worldObj, x, y, z);
+					final ForgeDirection direction = BlockGroundBridgeFrame.getFrameDirection(worldObj, x, y, z);
 
 					if(direction == null || isPortalObstructed(x, y, z, direction)) {
 						data.errors.add(new ErrorContainer(GroundBridgeError.PORTAL_OBSTRUCTED));
@@ -154,9 +154,9 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 					data.errors.add(new ErrorContainer(GroundBridgeError.NO_PORTAL_LINKED));
 				}
 
-				int destX = data.destination.posX;
-				int destY = data.modifiedDestY;
-				int destZ = data.destination.posZ;
+				final int destX = data.destination.posX;
+				final int destY = data.modifiedDestY;
+				final int destZ = data.destination.posZ;
 
 				if(TFConfig.groundBridgeMinRange && Math.sqrt(getDistanceFrom(destX, destY, destZ)) <= 64 && getDestDimensionID() == worldObj.provider.dimensionId) {
 					data.errors.add(new ErrorContainer(GroundBridgeError.INVALID_COORDS, 64));
@@ -176,9 +176,9 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 
 				if(data.errors.isEmpty() && data.activationLeverState && data.framePos != null) {
 					try {
-						int x = data.framePos.posX;
-						int y = data.framePos.posY;
-						int z = data.framePos.posZ;
+						final int x = data.framePos.posX;
+						final int y = data.framePos.posY;
+						final int z = data.framePos.posZ;
 						BlockGroundBridgeTeleporter.spawnTeleporter(worldObj, x, y, z, this);
 
 						if(data.direction % 2 == 0) {
@@ -190,7 +190,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 
 						extractEnergy(getConsumptionRate(), false);
 					}
-					catch(Exception e) {
+					catch(final Exception e) {
 						e.printStackTrace();
 					}
 				}
@@ -229,8 +229,8 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 				activationLeverTimer = MathHelper.clamp_float(activationLeverTimer, 0, 1);
 				activationLeverCoverTimer = MathHelper.clamp_float(activationLeverCoverTimer, 0, 1);
 
-				int dir = data.direction == 0 && animPortalDirection > data.direction ? animPortalDirection == 0 ? 0 : 4 : data.direction;
-				float incr = 0.2F;
+				final int dir = data.direction == 0 && animPortalDirection > data.direction ? animPortalDirection == 0 ? 0 : 4 : data.direction;
+				final float incr = 0.2F;
 
 				if(animPortalDirection < dir) {
 					animPortalDirection += incr;
@@ -247,7 +247,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 				}
 			}
 
-			TileData prevData = TFTileHelper.getTileData(new DimensionalCoords(this));
+			final TileData prevData = TFTileHelper.getTileData(new DimensionalCoords(this));
 
 			if(prevData instanceof TileDataControlPanel) {
 				data = new TileDataControlPanel((TileDataControlPanel) prevData);
@@ -258,8 +258,8 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 	private void calculateCoords() {
 		data.destination.set(this);
 
-		int[] increments = getCoordinateIncrements();
-		int[] coordArray = data.destination.toArray();
+		final int[] increments = getCoordinateIncrements();
+		final int[] coordArray = data.destination.toArray();
 
 		for(int i = 0; i < switches.length; ++i) {
 			for(int j = 0; j < switches[i].length; ++j) {
@@ -271,12 +271,12 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 		data.destination.dimension = getDestDimensionID();
 
 		if(!worldObj.isRemote) {
-			World world = getDestWorld();
+			final World world = getDestWorld();
 
 			if(world != null) {
-				int x = data.destination.posX;
+				final int x = data.destination.posX;
 				int y = data.destination.posY;
-				int z = data.destination.posZ;
+				final int z = data.destination.posZ;
 
 				if(hasUpgrade(DataCore.leveler)) {
 					if(!data.activationLeverState) {
@@ -297,11 +297,11 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 	}
 
 	private int[] getCoordinateIncrements() {
-		int[] increments = {1, 10, 100, 1000};
+		final int[] increments = {1, 10, 100, 1000};
 
 		if(hasUpgrade(DataCore.range)) {
 			for(int i = 0; i < data.upgrades.size(); ++i) {
-				DataCore dataCore = data.upgrades.get(i);
+				final DataCore dataCore = data.upgrades.get(i);
 
 				if(dataCore == DataCore.range) {
 					for(int j = 0; j < increments.length; ++j) {
@@ -314,7 +314,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 		return increments;
 	}
 
-	private boolean isPortalObstructed(int x, int y, int z, ForgeDirection direction) {
+	private boolean isPortalObstructed(final int x, final int y, final int z, final ForgeDirection direction) {
 		if(direction == ForgeDirection.NORTH) {
 			for(int i = 0; i < 5; ++i) {
 				for(int j = 0; j < 3; ++j) {
@@ -337,9 +337,9 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 		return false;
 	}
 
-	private boolean checkForSpace(World world, int x, int y, int z) {
-		Block b = Blocks.air;
-		Block b1 = TFBlocks.groundBridgeTeleporter;
+	private boolean checkForSpace(final World world, final int x, final int y, final int z) {
+		final Block b = Blocks.air;
+		final Block b1 = TFBlocks.groundBridgeTeleporter;
 
 		if(data.direction % 2 == 0) {
 			for(int i = 0; i < 5; ++i) {
@@ -364,11 +364,11 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 	}
 
 	private WorldServer getDestWorld() {
-		MinecraftServer server = MinecraftServer.getServer();
+		final MinecraftServer server = MinecraftServer.getServer();
 		return server.worldServerForDimension(getDestDimensionID());
 	}
 
-	public void changeSwitch(int group, int id, int amount) {
+	public void changeSwitch(final int group, final int id, final int amount) {
 		if(!data.activationLeverState) {
 			if(switches[group][id] + amount <= 10 && switches[group][id] + amount >= -10) {
 				switches[group][id] += amount;
@@ -379,27 +379,27 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 		}
 	}
 
-	public void setSwitchesTo(DimensionalCoords coords) {
+	public void setSwitchesTo(final DimensionalCoords coords) {
 		if(!data.activationLeverState) {
 			int coordinateScale = 1;
 
 			for(int i = 0; i < data.upgrades.size(); ++i) {
-				DataCore dataCore = data.upgrades.get(i);
+				final DataCore dataCore = data.upgrades.get(i);
 
 				if(dataCore == DataCore.range) {
 					coordinateScale *= 2;
 				}
 			}
 
-			int[] increments = {1, 10, 100, 1000};
-			int[] target = {coords.posX, coords.posY, coords.posZ};
-			int[] current = {xCoord, yCoord, zCoord};
+			final int[] increments = {1, 10, 100, 1000};
+			final int[] target = {coords.posX, coords.posY, coords.posZ};
+			final int[] current = {xCoord, yCoord, zCoord};
 
 			switches = new Integer[][]{{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
 
 			for(int axisIndex = 0; axisIndex < target.length; ++axisIndex) {
-				int delta = (target[axisIndex] - current[axisIndex]) / coordinateScale;
-				int[] split = TFMathHelper.split(delta, increments.length, 10);
+				final int delta = (target[axisIndex] - current[axisIndex]) / coordinateScale;
+				final int[] split = TFMathHelper.split(delta, increments.length, 10);
 
 				for(int i = 0; i < split.length; ++i) {
 					switches[axisIndex][i] = MathHelper.clamp_int(split[i] / increments[i], -10, 10);
@@ -407,7 +407,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 			}
 
 			for(int i = 0; i < TFDimensionHelper.dimensionIDs.length; ++i) {
-				int id = TFDimensionHelper.dimensionIDs[i];
+				final int id = TFDimensionHelper.dimensionIDs[i];
 
 				if(coords.dimension == id) {
 					destDimIndex = i;
@@ -419,7 +419,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 		}
 	}
 
-	public void cycleDimensionID(int amount) {
+	public void cycleDimensionID(final int amount) {
 		if(!data.activationLeverState) {
 			destDimIndex += amount;
 
@@ -439,7 +439,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 		return data.upgrades;
 	}
 
-	public boolean hasUpgrade(DataCore dataCore) {
+	public boolean hasUpgrade(final DataCore dataCore) {
 		return data.hasUpgrade(dataCore);
 	}
 
@@ -455,7 +455,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 		float base = 10;
 
 		for(int i = 0; i < data.upgrades.size(); ++i) {
-			DataCore dataCore = data.upgrades.get(i);
+			final DataCore dataCore = data.upgrades.get(i);
 
 			if(dataCore == DataCore.range) {
 				base *= 1.25F;
@@ -474,13 +474,13 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 //        super.markBlockForUpdate(); TODO: Uncomment, or remove...?
 
 		if(!worldObj.isRemote) {
-			Ticket ticket = chunkTickets.get(1);
+			final Ticket ticket = chunkTickets.get(1);
 
 			if(ticket != null) {
-				SubTicket subTicket = getSubTicket(ticket, 1);
+				final SubTicket subTicket = getSubTicket(ticket, 1);
 
 				if(subTicket != null) {
-					NBTTagCompound nbt = subTicket.getTag();
+					final NBTTagCompound nbt = subTicket.getTag();
 					boolean updateTicket = true;
 
 					if(data.destination.posX == nbt.getInteger("destX") && data.destination.posZ == nbt.getInteger("destZ") && getDestWorld() == subTicket.owner.world) {
@@ -512,7 +512,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 	}
 
 	@Override
-	public void readCustomNBT(NBTTagCompound nbt) {
+	public void readCustomNBT(final NBTTagCompound nbt) {
 		super.readCustomNBT(nbt);
 		data.direction = nbt.getInteger("PortalDirection");
 		data.frameDirection = nbt.getInteger("SrcPortalDirection");
@@ -528,15 +528,15 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 		}
 
 		if(nbt.hasKey("ConfigDataTF", NBT.TAG_COMPOUND)) {
-			NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
+			final NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
 			data.storage.readFromNBT(config);
 		}
 
 		if(nbt.hasKey("Switches")) {
-			NBTTagList nbttaglist = nbt.getTagList("Switches", NBT.TAG_COMPOUND);
+			final NBTTagList nbttaglist = nbt.getTagList("Switches", NBT.TAG_COMPOUND);
 
 			for(int i = 0; i < nbttaglist.tagCount(); i++) {
-				NBTTagCompound nbttagcompound = nbttaglist.getCompoundTagAt(i);
+				final NBTTagCompound nbttagcompound = nbttaglist.getCompoundTagAt(i);
 
 				for(int j = 0; j < 4; ++j) {
 					switches[i][j] = nbttagcompound.getInteger("Switch" + (j + 1));
@@ -546,7 +546,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 	}
 
 	@Override
-	public void writeCustomNBT(NBTTagCompound nbt) {
+	public void writeCustomNBT(final NBTTagCompound nbt) {
 		super.writeCustomNBT(nbt);
 		nbt.setInteger("PortalDirection", data.direction);
 		nbt.setInteger("SrcPortalDirection", data.frameDirection);
@@ -565,18 +565,18 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 		}
 
 		if(data.storage.getEnergy() > 0) {
-			NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
+			final NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
 			data.storage.writeToNBT(config);
 			nbt.setTag("ConfigDataTF", config);
 		}
 
-		NBTTagList nbttaglist = new NBTTagList();
+		final NBTTagList nbttaglist = new NBTTagList();
 
-		for(Integer[] aint : switches) {
-			NBTTagCompound nbttagcompound = new NBTTagCompound();
+		for(final Integer[] aint : switches) {
+			final NBTTagCompound nbttagcompound = new NBTTagCompound();
 
 			for(int j = 0; j < aint.length; ++j) {
-				int value = aint[j];
+				final int value = aint[j];
 				nbttagcompound.setInteger("Switch" + (j + 1), value);
 			}
 
@@ -587,22 +587,22 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 	}
 
 	@Override
-	public boolean isItemValidForSlot(int slot, ItemStack stack) {
+	public boolean isItemValidForSlot(final int slot, final ItemStack stack) {
 		return stack.getItem() == TFItems.dataCore;
 	}
 
 	@Override
-	public boolean isUseableByPlayer(EntityPlayer player) {
+	public boolean isUseableByPlayer(final EntityPlayer player) {
 		return super.isUseableByPlayer(player) || player.getHeldItem() != null && player.getHeldItem().getItem() == TFItems.groundBridgeRemote;
 	}
 
 	@Override
-	public float receiveEnergy(float amount, boolean simulate) {
+	public float receiveEnergy(final float amount, final boolean simulate) {
 		return data.storage.add(amount, simulate);
 	}
 
 	@Override
-	public float extractEnergy(float amount, boolean simulate) {
+	public float extractEnergy(final float amount, final boolean simulate) {
 		return data.storage.remove(amount, simulate);
 	}
 
@@ -627,14 +627,14 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 	}
 
 	@Override
-	public boolean canReceiveEnergy(TileEntity from) {
+	public boolean canReceiveEnergy(final TileEntity from) {
 		return BlockControlPanel.isBlockLeftSideOfPanel(getBlockMetadata());
 	}
 
 	@Override
 	public Vec3 getEnergyInputOffset() {
-		float yaw = (getBlockMetadata() + 2) * 90;
-		Vec3 vec3 = Vec3.createVectorHelper(-0.055F, 0.175F, -0.5F);
+		final float yaw = (getBlockMetadata() + 2) * 90;
+		final Vec3 vec3 = Vec3.createVectorHelper(-0.055F, 0.175F, -0.5F);
 		vec3.rotateAroundY(-yaw * (float) Math.PI / 180.0F);
 
 		return vec3;
@@ -658,7 +658,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 	}
 
 	@Override
-	public void forceChunks(SubTicket subTicket) {
+	public void forceChunks(final SubTicket subTicket) {
 		if(subTicket.getTag().hasKey("destX") && subTicket.getTag().hasKey("destZ")) {
 			forceChunk(subTicket, 1, new ForcedChunk(getDestWorld(), data.destination.posX >> 4, data.destination.posZ >> 4));
 		}
@@ -667,7 +667,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 		}
 	}
 
-	public void forceChunk(SubTicket subTicket, int index, ForcedChunk chunk) {
+	public void forceChunk(final SubTicket subTicket, final int index, final ForcedChunk chunk) {
 		releaseChunk(index);
 		chunkTickets.set(index, subTicket.owner);
 		forcedChunks.set(index, chunk);
@@ -676,7 +676,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 
 	public void loadChunks() {
 		if(chunkTickets.get(0) == null || chunkTickets.get(1) == null) {
-			SubTicket subTicket = SubTicket.fromTile(this);
+			final SubTicket subTicket = SubTicket.fromTile(this);
 			subTicket.getTag().setInteger("destX", data.destination.posX);
 			subTicket.getTag().setInteger("destZ", data.destination.posZ);
 
@@ -685,9 +685,9 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 		}
 	}
 
-	public void loadChunk(SubTicket subTicket, int index, ForcedChunk chunk) {
+	public void loadChunk(final SubTicket subTicket, final int index, final ForcedChunk chunk) {
 		if(chunkTickets.get(index) == null) {
-			Ticket ticket = TFChunkManager.getTicketForChunk(chunk);
+			final Ticket ticket = TFChunkManager.getTicketForChunk(chunk);
 
 			if(ticket != null) {
 				forceChunk(subTicket.assign(ticket), index, chunk);
@@ -695,9 +695,9 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 		}
 	}
 
-	public void releaseChunk(int index) {
+	public void releaseChunk(final int index) {
 		if(chunkTickets.get(index) != null) {
-			SubTicket subTicket = getSubTicket(chunkTickets.get(index), index);
+			final SubTicket subTicket = getSubTicket(chunkTickets.get(index), index);
 
 			if(subTicket != null) {
 				TFChunkManager.releaseChunk(subTicket, forcedChunks.get(index));
@@ -707,10 +707,10 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 		}
 	}
 
-	public SubTicket getSubTicket(Ticket ticket, int index) {
-		List<SubTicket> list = SubTicket.getChildren(chunkTickets.get(index));
+	public SubTicket getSubTicket(final Ticket ticket, final int index) {
+		final List<SubTicket> list = SubTicket.getChildren(chunkTickets.get(index));
 
-		for(SubTicket subTicket : list) {
+		for(final SubTicket subTicket : list) {
 			if(subTicket.xCoord == xCoord && subTicket.yCoord == yCoord && subTicket.zCoord == zCoord) {
 				if(index == 1 && subTicket.getTag().hasKey("destX") && subTicket.getTag().hasKey("destZ")) {
 					return subTicket;
@@ -725,20 +725,20 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 	}
 
 	@Override
-	public int[] getBaseOffsets(int metadata) {
-		int direction = BlockControlPanel.getDirection(metadata);
-		boolean isSide = !BlockControlPanel.isBlockLeftSideOfPanel(metadata);
+	public int[] getBaseOffsets(final int metadata) {
+		final int direction = BlockControlPanel.getDirection(metadata);
+		final boolean isSide = !BlockControlPanel.isBlockLeftSideOfPanel(metadata);
 
 		return new int[]{-(isSide ? directions[direction][0] : 0), -(BlockControlPanel.isBlockTopOfPanel(metadata) ? 1 : 0), -(isSide ? directions[direction][1] : 0)};
 	}
 
 	@Override
-	public void receive(EntityPlayer player, int action) {
+	public void receive(final EntityPlayer player, final int action) {
 		super.receive(player, action);
 
 		if(player != null) {
 			if(isUseableByPlayer(player) || player.getHeldItem() != null && player.getHeldItem().getItem() == TFItems.groundBridgeRemote) {
-				int increment = player.isSneaking() ? -1 : 1;
+				final int increment = player.isSneaking() ? -1 : 1;
 
 				if(action >= 1 && action <= 4) {
 					changeSwitch(0, action - 1, increment);
@@ -761,14 +761,14 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 				}
 				else if(action >= 15 && action <= 17) {
 					if(!data.activationLeverState) {
-						int slot = action - 15;
+						final int slot = action - 15;
 
 						if(getStackInSlot(slot) == null && player.getHeldItem() != null && isItemValidForSlot(slot, player.getHeldItem())) {
 							setInventorySlotContents(slot, player.getHeldItem());
 							player.setCurrentItemOrArmor(0, null);
 						}
 						else if(getStackInSlot(slot) != null && (player.getHeldItem() == null || isItemValidForSlot(slot, player.getHeldItem()))) {
-							ItemStack itemstack = getStackInSlot(slot).copy();
+							final ItemStack itemstack = getStackInSlot(slot).copy();
 
 							setInventorySlotContents(slot, player.getHeldItem());
 							player.setCurrentItemOrArmor(0, itemstack);

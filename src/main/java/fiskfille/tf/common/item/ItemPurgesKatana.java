@@ -30,9 +30,9 @@ public class ItemPurgesKatana extends ItemSword {
 	}
 
 	@Override
-	public void onPlayerStoppedUsing(ItemStack stack, World world, EntityPlayer player, int time) {
+	public void onPlayerStoppedUsing(final ItemStack stack, final World world, final EntityPlayer player, final int time) {
 		if(!TFHelper.isFullyTransformed(player) && TFHelper.getTransformer(player) instanceof TransformerPurge) {
-			int timeLeft = getMaxItemUseDuration(stack) - time;
+			final int timeLeft = getMaxItemUseDuration(stack) - time;
 			double force = (double) timeLeft / 10;
 
 			if(force > 2.0D) {
@@ -40,7 +40,7 @@ public class ItemPurgesKatana extends ItemSword {
 			}
 
 			stack.damageItem(1, player);
-			Vec3 vec3 = TFVectorHelper.getFrontCoords(player, player.onGround ? force : force * 0.75D, true);
+			final Vec3 vec3 = TFVectorHelper.getFrontCoords(player, player.onGround ? force : force * 0.75D, true);
 			player.motionX += vec3.xCoord - player.posX;
 			player.motionY += vec3.yCoord - player.boundingBox.minY;
 			player.motionZ += vec3.zCoord - player.posZ;
@@ -50,22 +50,22 @@ public class ItemPurgesKatana extends ItemSword {
 	}
 
 	@Override
-	public ItemStack onEaten(ItemStack stack, World world, EntityPlayer player) {
+	public ItemStack onEaten(final ItemStack stack, final World world, final EntityPlayer player) {
 		return stack;
 	}
 
 	@Override
-	public int getMaxItemUseDuration(ItemStack stack) {
+	public int getMaxItemUseDuration(final ItemStack stack) {
 		return 72000;
 	}
 
 	@Override
-	public EnumAction getItemUseAction(ItemStack stack) {
+	public EnumAction getItemUseAction(final ItemStack stack) {
 		return EnumAction.drink;
 	}
 
 	@Override
-	public ItemStack onItemRightClick(ItemStack stack, World world, EntityPlayer player) {
+	public ItemStack onItemRightClick(final ItemStack stack, final World world, final EntityPlayer player) {
 		if(TFHelper.getTransformer(player) instanceof TransformerPurge) {
 			if(!TFHelper.isFullyTransformed(player)) {
 				player.setItemInUse(stack, getMaxItemUseDuration(stack));
@@ -75,13 +75,13 @@ public class ItemPurgesKatana extends ItemSword {
 		return stack;
 	}
 
-	public static List<Entity> getEntitiesNear(World world, double x, double y, double z, float range) {
+	public static List<Entity> getEntitiesNear(final World world, final double x, final double y, final double z, final float range) {
 		return world.selectEntitiesWithinAABB(EntityLivingBase.class, AxisAlignedBB.getBoundingBox(x - range, y - range, z - range, x + range, y + range, z + range), IEntitySelector.selectAnything);
 	}
 
 	@Override
 	public Multimap getItemAttributeModifiers() {
-		Multimap multimap = super.getItemAttributeModifiers();
+		final Multimap multimap = super.getItemAttributeModifiers();
 		multimap.removeAll(SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName());
 		multimap.put(SharedMonsterAttributes.attackDamage.getAttributeUnlocalizedName(), new AttributeModifier(field_111210_e, "Weapon modifier", 8.0D, 0));
 		return multimap;

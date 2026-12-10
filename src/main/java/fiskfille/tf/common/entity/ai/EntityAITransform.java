@@ -17,7 +17,7 @@ public class EntityAITransform extends EntityAIBase {
 
 	private final int distance;
 
-	public EntityAITransform(EntityTransformer transformer, Class<? extends EntityLivingBase> enemy, int distance) {
+	public EntityAITransform(final EntityTransformer transformer, final Class<? extends EntityLivingBase> enemy, final int distance) {
 		this.transformer = transformer;
 		this.enemy = enemy;
 		world = transformer.worldObj;
@@ -30,11 +30,11 @@ public class EntityAITransform extends EntityAIBase {
 	}
 
 	private boolean hasEnemy() {
-		List entities = world.getEntitiesWithinAABBExcludingEntity(transformer, entityBoundingBox(transformer, distance, distance, distance));
+		final List entities = world.getEntitiesWithinAABBExcludingEntity(transformer, entityBoundingBox(transformer, distance, distance, distance));
 
 		boolean hasEnemy = false;
 
-		for(Object object : entities) {
+		for(final Object object : entities) {
 			if(enemy.isAssignableFrom(object.getClass()) && object.getClass() != transformer.getClass()) {
 				hasEnemy = true;
 				break;
@@ -44,14 +44,14 @@ public class EntityAITransform extends EntityAIBase {
 		return hasEnemy;
 	}
 
-	private AxisAlignedBB entityBoundingBox(Entity entity, double x, double y, double z) {
-		double dX = x / 2;
-		double dY = y / 2;
-		double dZ = z / 2;
+	private AxisAlignedBB entityBoundingBox(final Entity entity, final double x, final double y, final double z) {
+		final double dX = x / 2;
+		final double dY = y / 2;
+		final double dZ = z / 2;
 
-		double posX = entity.posX;
-		double posY = entity.posY;
-		double posZ = entity.posZ;
+		final double posX = entity.posX;
+		final double posY = entity.posY;
+		final double posZ = entity.posZ;
 
 		return AxisAlignedBB.getBoundingBox(posX - dX, posY - dY, posZ - dZ, posX + dX, posY + dY, posZ + dZ);
 	}
@@ -83,10 +83,10 @@ public class EntityAITransform extends EntityAIBase {
 	 */
 	@Override
 	public void updateTask() {
-		boolean hasEnemy = hasEnemy();
+		final boolean hasEnemy = hasEnemy();
 
 		if(hasEnemy != transformer.isTransformed()) {
-			String end = hasEnemy ? "vehicle" : "robot";
+			final String end = hasEnemy ? "vehicle" : "robot";
 			world.playSoundAtEntity(transformer, TransformersMod.modid + ":transform_" + end, 1.0F, 1.0F);
 		}
 

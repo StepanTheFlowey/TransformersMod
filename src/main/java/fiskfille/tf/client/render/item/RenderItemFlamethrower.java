@@ -14,17 +14,17 @@ public class RenderItemFlamethrower implements IItemRenderer {
 	private final ModelFlamethrower model = new ModelFlamethrower();
 
 	@Override
-	public boolean handleRenderType(ItemStack item, ItemRenderType type) {
+	public boolean handleRenderType(final ItemStack item, final ItemRenderType type) {
 		return type == ItemRenderType.EQUIPPED || type == ItemRenderType.EQUIPPED_FIRST_PERSON;
 	}
 
 	@Override
-	public boolean shouldUseRenderHelper(ItemRenderType type, ItemStack item, ItemRendererHelper helper) {
+	public boolean shouldUseRenderHelper(final ItemRenderType type, final ItemStack item, final ItemRendererHelper helper) {
 		return false;
 	}
 
 	@Override
-	public void renderItem(ItemRenderType type, ItemStack item, Object... data) {
+	public void renderItem(final ItemRenderType type, final ItemStack item, final Object... data) {
 		Minecraft.getMinecraft().renderEngine.bindTexture(new ResourceLocation(TransformersMod.modid, "textures/models/weapons/flame_thrower.png"));
 
 		if(type == ItemRenderType.EQUIPPED_FIRST_PERSON) {
@@ -35,7 +35,7 @@ public class RenderItemFlamethrower implements IItemRenderer {
 			GL11.glRotatef(190, 0, 1, 0);
 
 			if((Entity) data[1] instanceof EntityPlayer) {
-				EntityPlayer player = (EntityPlayer) data[1];
+				final EntityPlayer player = (EntityPlayer) data[1];
 
 				if(player.getItemInUseDuration() != 0) {
 					GL11.glRotatef(-10, 0, 0, 1);
@@ -43,7 +43,7 @@ public class RenderItemFlamethrower implements IItemRenderer {
 				}
 			}
 
-			float f = 2.0F;
+			final float f = 2.0F;
 			GL11.glScalef(f, f, f);
 			model.render();
 			GL11.glPopMatrix();
@@ -55,7 +55,7 @@ public class RenderItemFlamethrower implements IItemRenderer {
 			GL11.glRotatef(0, 0, 0, 1);
 			GL11.glRotatef(185, 0, 1, 0);
 
-			float f = 0.9F;
+			final float f = 0.9F;
 			GL11.glScalef(f, f, f);
 			model.render();
 			GL11.glPopMatrix();

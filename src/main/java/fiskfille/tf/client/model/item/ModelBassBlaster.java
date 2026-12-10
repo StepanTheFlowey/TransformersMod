@@ -101,11 +101,11 @@ public class ModelBassBlaster extends ModelBase {
 	}
 
 	public void render() {
-		float f5 = 0.0625f;
+		final float f5 = 0.0625f;
 		weaponbase.render(f5);
 	}
 
-	public void setRotateAngle(ModelRenderer modelRenderer, float x, float y, float z) {
+	public void setRotateAngle(final ModelRenderer modelRenderer, final float x, final float y, final float z) {
 		modelRenderer.rotateAngleX = x;
 		modelRenderer.rotateAngleY = y;
 		modelRenderer.rotateAngleZ = z;

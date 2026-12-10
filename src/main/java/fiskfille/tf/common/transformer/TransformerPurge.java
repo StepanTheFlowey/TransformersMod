@@ -35,17 +35,17 @@ public class TransformerPurge extends TransformerTank {
 	}
 
 	@Override
-	public float getHeightOffset(EntityPlayer player, int altMode) {
+	public float getHeightOffset(final EntityPlayer player, final int altMode) {
 		return -0.1F;
 	}
 
 	@Override
-	public float getVehicleHeightOffset(EntityPlayer player, int altMode) {
+	public float getVehicleHeightOffset(final EntityPlayer player, final int altMode) {
 		return -1.1F;
 	}
 
 	@Override
-	public void tick(EntityPlayer player, float timer) {
+	public void tick(final EntityPlayer player, final float timer) {
 		super.tick(player, timer);
 
 		player.addStat(TFAchievements.purge, 1);

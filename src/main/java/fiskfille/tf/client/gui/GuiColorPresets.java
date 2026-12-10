@@ -56,13 +56,13 @@ public class GuiColorPresets extends GuiScreen {
 						// Canon
 						new ColorPreset(0x0000ff, 0xff0000, "G1 Optimus Prime"), new ColorPreset(0xd7d7d7, 0x666868, "G1 Megatron"), new ColorPreset(0xe4160e, 0x3636e8, "G1 Starscream"), new ColorPreset(0xa0ff36, 0x9a009a, "G1 Constructicon"), new ColorPreset(0xfe3978, 0x198014, "G1 Scorponok"), new ColorPreset(0x7148d6, 0xfe6c6c, "G1 Galvatron"), new ColorPreset(0xcdcdcd, 0x0e0e0e, "G1 Prowl"), new ColorPreset(0x000083, 0xbb0000, "Movie Optimus Prime"), new ColorPreset(0xddc600, 0x101010, "Bumblebee"), new ColorPreset(0x173f17, 0x513838, "Brawl"), new ColorPreset(0x880000, 0x4f0000, "Warpath"), new ColorPreset(0x4f00b2, 0x656565, "Vehicon"), new ColorPreset(0xa51919, 0xcf6300, "Hot-Rod"), new ColorPreset(0x737a80, 0x2f3b47, "Starscream"),};
 
-		int maxPresetsPerPage = columnsPerPage * rowsPerPage;
+		final int maxPresetsPerPage = columnsPerPage * rowsPerPage;
 		int xOffset = 0;
 		int yOffset = 0;
 		maxPages = presets.length / maxPresetsPerPage;
 
 		for(int i = 0; i < presets.length; ++i) {
-			ColorPreset preset = presets[i];
+			final ColorPreset preset = presets[i];
 
 			if(i >= maxPresetsPerPage * page && i < maxPresetsPerPage * (page + 1)) {
 				preset.posX = width / 2 - 85 + xOffset;
@@ -82,7 +82,7 @@ public class GuiColorPresets extends GuiScreen {
 		((GuiButton) buttonList.get(2)).enabled = page < maxPages;
 	}
 
-	public GuiColorPresets(TileEntityDisplayStation tile, GuiColor gui) {
+	public GuiColorPresets(final TileEntityDisplayStation tile, final GuiColor gui) {
 		tileentity = tile;
 		parent = gui;
 	}
@@ -92,25 +92,25 @@ public class GuiColorPresets extends GuiScreen {
 		super.updateScreen();
 		ticks = ++GuiColor.ticks;
 
-		for(ColorPreset preset : presets) {
+		for(final ColorPreset preset : presets) {
 			preset.updateScreen();
 		}
 	}
 
 	@Override
-	protected void keyTyped(char c, int key) {
+	protected void keyTyped(final char c, final int key) {
 		if(key == 1) {
 			mc.displayGuiScreen((GuiScreen) null);
 		}
 
-		for(ColorPreset preset : presets) {
+		for(final ColorPreset preset : presets) {
 			preset.keyTyped(c, key);
 		}
 	}
 
 	@Override
-	protected void actionPerformed(GuiButton button) {
-		int id = button.id;
+	protected void actionPerformed(final GuiButton button) {
+		final int id = button.id;
 
 		if(id == 0) {
 			GuiColor.fromPresetMenu = true;
@@ -127,14 +127,14 @@ public class GuiColorPresets extends GuiScreen {
 	}
 
 	@Override
-	protected void mouseClicked(int mouseX, int mouseY, int button) {
+	protected void mouseClicked(final int mouseX, final int mouseY, final int button) {
 		super.mouseClicked(mouseX, mouseY, button);
 
-		for(ColorPreset preset : presets) {
+		for(final ColorPreset preset : presets) {
 			if(button == 0) {
 				if(mouseX >= preset.posX && mouseX < preset.posX + 50 && mouseY >= preset.posY && mouseY < preset.posY + 50) {
-					Color primary = new Color(preset.primaryColor);
-					Color secondary = new Color(preset.secondaryColor);
+					final Color primary = new Color(preset.primaryColor);
+					final Color secondary = new Color(preset.secondaryColor);
 
 					GuiColor.layerColors[0][0] = (float) primary.getRed() / 255;
 					GuiColor.layerColors[0][1] = (float) primary.getGreen() / 255;
@@ -158,11 +158,11 @@ public class GuiColorPresets extends GuiScreen {
 	}
 
 	@Override
-	public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+	public void drawScreen(final int mouseX, final int mouseY, final float partialTicks) {
 		drawDefaultBackground();
 		drawCenteredString(fontRendererObj, I18n.format("gui.display_station.color.presets"), width / 2, 15, 16777215);
 
-		int maxPresetsPerPage = columnsPerPage * rowsPerPage;
+		final int maxPresetsPerPage = columnsPerPage * rowsPerPage;
 		int xOffset = 0;
 		int yOffset = 0;
 
@@ -170,7 +170,7 @@ public class GuiColorPresets extends GuiScreen {
 		GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
 
 		for(int i = 0; i < presets.length; ++i) {
-			ColorPreset preset = presets[i];
+			final ColorPreset preset = presets[i];
 			preset.fontRendererObj = fontRendererObj;
 
 			if(i >= maxPresetsPerPage * page && i < maxPresetsPerPage * (page + 1)) {
@@ -182,7 +182,7 @@ public class GuiColorPresets extends GuiScreen {
 					GL11.glDisable(GL11.GL_TEXTURE_2D);
 					GL11.glEnable(GL11.GL_BLEND);
 					GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-					float opacityMax = 20;
+					final float opacityMax = 20;
 					float opacity = (ticks + partialTicks) % opacityMax;
 					opacity = opacity > opacityMax / 2 ? opacityMax / 2 - (opacity - opacityMax / 2) : opacity;
 					GL11.glColor4f(1, 1, 0, opacity / opacityMax + 0.1F);
@@ -192,8 +192,8 @@ public class GuiColorPresets extends GuiScreen {
 					drawTexturedModalRect(preset.posX + 50, preset.posY, 0, 0, 2, 50);
 					GL11.glEnable(GL11.GL_TEXTURE_2D);
 
-					Color color = new Color(preset.primaryColor);
-					Color color1 = new Color(preset.secondaryColor);
+					final Color color = new Color(preset.primaryColor);
+					final Color color1 = new Color(preset.secondaryColor);
 					tempLayerColors[0][0] = (float) color.getRed() / 255;
 					tempLayerColors[0][1] = (float) color.getGreen() / 255;
 					tempLayerColors[0][2] = (float) color.getBlue() / 255;
@@ -222,8 +222,8 @@ public class GuiColorPresets extends GuiScreen {
 
 		boolean flag = false;
 
-		for(float[] f : tempLayerColors) {
-			for(float f1 : f) {
+		for(final float[] f : tempLayerColors) {
+			for(final float f1 : f) {
 				if(f1 != 0) {
 					flag = true;
 				}
@@ -231,11 +231,11 @@ public class GuiColorPresets extends GuiScreen {
 		}
 
 		if(flag) {
-			EntityPlayer entity = ClientProxy.fakePlayer;
+			final EntityPlayer entity = ClientProxy.fakePlayer;
 
 			if(entity != null) {
-				Color primary = new Color(tempLayerColors[0][0], tempLayerColors[0][1], tempLayerColors[0][2]);
-				Color secondary = new Color(tempLayerColors[1][0], tempLayerColors[1][1], tempLayerColors[1][2]);
+				final Color primary = new Color(tempLayerColors[0][0], tempLayerColors[0][1], tempLayerColors[0][2]);
+				final Color secondary = new Color(tempLayerColors[1][0], tempLayerColors[1][1], tempLayerColors[1][2]);
 
 				for(int i = 0; i < 4; ++i) {
 					ItemStack armor = tileentity.getStackInSlot(i);
@@ -253,8 +253,8 @@ public class GuiColorPresets extends GuiScreen {
 				entity.rotationYawHead = 0;
 				entity.setInvisible(true);
 
-				int k = width / 2 - 200 + 50;
-				int l = height / 6 + 132;
+				final int k = width / 2 - 200 + 50;
+				final int l = height / 6 + 132;
 				GL11.glEnable(GL11.GL_COLOR_MATERIAL);
 				GL11.glPushMatrix();
 				GL11.glTranslatef(k, l, 50.0F);
@@ -308,7 +308,7 @@ public class GuiColorPresets extends GuiScreen {
 		public final int secondaryColor;
 		public final String name;
 
-		public ColorPreset(int primaryColor, int secondaryColor, String name) {
+		public ColorPreset(final int primaryColor, final int secondaryColor, final String name) {
 			this.primaryColor = primaryColor;
 			this.secondaryColor = secondaryColor;
 			this.name = name;
@@ -320,15 +320,15 @@ public class GuiColorPresets extends GuiScreen {
 		public void updateScreen() {
 		}
 
-		protected void keyTyped(char c, int key) {
+		protected void keyTyped(final char c, final int key) {
 		}
 
-		protected void mouseClicked(int mouseX, int mouseY, int button) {
+		protected void mouseClicked(final int mouseX, final int mouseY, final int button) {
 		}
 
-		public void drawScreen(int mouseX, int mouseY, float partialTicks) {
-			Color color = new Color(primaryColor);
-			Color color1 = new Color(secondaryColor);
+		public void drawScreen(final int mouseX, final int mouseY, final float partialTicks) {
+			final Color color = new Color(primaryColor);
+			final Color color1 = new Color(secondaryColor);
 
 			Minecraft.getMinecraft().getTextureManager().bindTexture(GuiButtonFlat.tfButtonTextures);
 			GL11.glColor4f((float) color.getRed() / 255, (float) color.getGreen() / 255, (float) color.getBlue() / 255, 1);

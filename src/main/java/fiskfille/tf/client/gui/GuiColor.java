@@ -54,11 +54,11 @@ public class GuiColor extends GuiScreen {
 		buttonList.add(new GuiButtonSwapColors(5, width / 2 + 108, height / 6 + 63));
 		buttonList.add(new GuiButtonAlt(6, width / 2 + 112, height / 6 + 84, 16, 16, "X"));
 
-		ItemStack head = tileentity.getStackInSlot(0).copy();
+		final ItemStack head = tileentity.getStackInSlot(0).copy();
 
 		if(TFArmorDyeHelper.isDyed(head) && !fromPresetMenu) {
-			Color primary = new Color(TFArmorDyeHelper.getPrimaryColor(head));
-			Color secondary = new Color(TFArmorDyeHelper.getSecondaryColor(head));
+			final Color primary = new Color(TFArmorDyeHelper.getPrimaryColor(head));
+			final Color secondary = new Color(TFArmorDyeHelper.getSecondaryColor(head));
 
 			layerColors[0][0] = (float) primary.getRed() / 255;
 			layerColors[0][1] = (float) primary.getGreen() / 255;
@@ -78,7 +78,7 @@ public class GuiColor extends GuiScreen {
 		inputField.setMaxStringLength(20);
 	}
 
-	public GuiColor(TileEntityDisplayStation tile) {
+	public GuiColor(final TileEntityDisplayStation tile) {
 		tileentity = tile;
 	}
 
@@ -93,19 +93,19 @@ public class GuiColor extends GuiScreen {
 		layerColors[layerSelected][2] = sliderBlue.percentage;
 
 		if(!inputField.isFocused()) {
-			Color color = new Color(sliderRed.percentage, sliderGreen.percentage, sliderBlue.percentage);
+			final Color color = new Color(sliderRed.percentage, sliderGreen.percentage, sliderBlue.percentage);
 			inputField.setText(Integer.toHexString(color.getRGB()).substring(2).toUpperCase());
 		}
 		else {
 			try {
-				String s = inputField.getText();
-				int i = (int) Long.parseLong(s, 16);
-				Color color = new Color(i);
+				final String s = inputField.getText();
+				final int i = (int) Long.parseLong(s, 16);
+				final Color color = new Color(i);
 				sliderRed.percentage = (float) color.getRed() / 255;
 				sliderGreen.percentage = (float) color.getGreen() / 255;
 				sliderBlue.percentage = (float) color.getBlue() / 255;
 			}
-			catch(Exception e) {
+			catch(final Exception e) {
 			}
 		}
 
@@ -119,7 +119,7 @@ public class GuiColor extends GuiScreen {
 	}
 
 	@Override
-	protected void keyTyped(char c, int key) {
+	protected void keyTyped(final char c, final int key) {
 		if(key == 1) {
 			mc.displayGuiScreen((GuiScreen) null);
 		}
@@ -129,12 +129,12 @@ public class GuiColor extends GuiScreen {
 	}
 
 	@Override
-	protected void actionPerformed(GuiButton button) {
-		int id = button.id;
+	protected void actionPerformed(final GuiButton button) {
+		final int id = button.id;
 
 		if(id == 0) {
-			Color primary = new Color(layerColors[0][0], layerColors[0][1], layerColors[0][2]);
-			Color secondary = new Color(layerColors[1][0], layerColors[1][1], layerColors[1][2]);
+			final Color primary = new Color(layerColors[0][0], layerColors[0][1], layerColors[0][2]);
+			final Color secondary = new Color(layerColors[1][0], layerColors[1][1], layerColors[1][2]);
 			TFNetworkManager.networkWrapper.sendToServer(new MessageColorArmor(tileentity.xCoord, tileentity.yCoord, tileentity.zCoord, primary.getRGB(), secondary.getRGB()));
 			TFNetworkManager.networkWrapper.sendToAll(new MessageColorArmor(tileentity.xCoord, tileentity.yCoord, tileentity.zCoord, primary.getRGB(), secondary.getRGB()));
 
@@ -144,7 +144,7 @@ public class GuiColor extends GuiScreen {
 			mc.displayGuiScreen(new GuiColorPresets(tileentity, this));
 		}
 		else if(id == 5) {
-			float[] afloat = layerColors[0];
+			final float[] afloat = layerColors[0];
 			layerColors[0] = layerColors[1];
 			layerColors[1] = afloat;
 			sliderRed.percentage = layerColors[layerSelected][0];
@@ -152,7 +152,7 @@ public class GuiColor extends GuiScreen {
 			sliderBlue.percentage = layerColors[layerSelected][2];
 		}
 		else if(id == 6) {
-			int i = Integer.MIN_VALUE;
+			final int i = Integer.MIN_VALUE;
 			TFNetworkManager.networkWrapper.sendToServer(new MessageColorArmor(tileentity.xCoord, tileentity.yCoord, tileentity.zCoord, i, i));
 
 			mc.displayGuiScreen(null);
@@ -160,13 +160,13 @@ public class GuiColor extends GuiScreen {
 	}
 
 	@Override
-	protected void mouseClicked(int mouseX, int mouseY, int button) {
+	protected void mouseClicked(final int mouseX, final int mouseY, final int button) {
 		super.mouseClicked(mouseX, mouseY, button);
 
 		if(button == 0) {
 			for(int i = 0; i < 2; ++i) {
-				int x = width / 2 - 21 + 67 * i;
-				int y = height / 6 + 85;
+				final int x = width / 2 - 21 + 67 * i;
+				final int y = height / 6 + 85;
 
 				if(mouseX >= x && mouseX < x + 64 && mouseY >= y && mouseY < y + 64) {
 					layerSelected = i;
@@ -181,7 +181,7 @@ public class GuiColor extends GuiScreen {
 	}
 
 	@Override
-	protected void mouseClickMove(int mouseX, int mouseY, int button, long timeSinceMouseClick) {
+	protected void mouseClickMove(final int mouseX, final int mouseY, final int button, final long timeSinceMouseClick) {
 		super.mouseClickMove(mouseX, mouseY, button, timeSinceMouseClick);
 	}
 
@@ -191,7 +191,7 @@ public class GuiColor extends GuiScreen {
 	}
 
 	@Override
-	public void drawScreen(int mouseX, int mouseY, float partialTicks) {
+	public void drawScreen(final int mouseX, final int mouseY, final float partialTicks) {
 		drawDefaultBackground();
 		inputField.drawTextBox();
 		drawCenteredString(fontRendererObj, I18n.format("gui.display_station.color"), width / 2, 15, 16777215);
@@ -203,11 +203,11 @@ public class GuiColor extends GuiScreen {
 		drawTexturedModalRect(width / 2 - 128, height / 6, 0, 0, 100, 150);
 		GL11.glEnable(GL11.GL_TEXTURE_2D);
 
-		EntityPlayer entity = ClientProxy.fakePlayer;
+		final EntityPlayer entity = ClientProxy.fakePlayer;
 
 		if(entity != null) {
-			Color primary = new Color(layerColors[0][0], layerColors[0][1], layerColors[0][2]);
-			Color secondary = new Color(layerColors[1][0], layerColors[1][1], layerColors[1][2]);
+			final Color primary = new Color(layerColors[0][0], layerColors[0][1], layerColors[0][2]);
+			final Color secondary = new Color(layerColors[1][0], layerColors[1][1], layerColors[1][2]);
 
 			for(int i = 0; i < 4; ++i) {
 				ItemStack armor = tileentity.getStackInSlot(i);
@@ -225,8 +225,8 @@ public class GuiColor extends GuiScreen {
 			entity.rotationYawHead = 0;
 			entity.setInvisible(true);
 
-			int k = width / 2 - 128 + 50;
-			int l = height / 6 + 132;
+			final int k = width / 2 - 128 + 50;
+			final int l = height / 6 + 132;
 			GL11.glEnable(GL11.GL_COLOR_MATERIAL);
 			GL11.glPushMatrix();
 			GL11.glTranslatef(k, l, 50.0F);
@@ -257,7 +257,7 @@ public class GuiColor extends GuiScreen {
 		drawTexturedModalRect(width / 2 - 22, height / 6 + 84, 0, 0, 66, 66);
 		drawTexturedModalRect(width / 2 - 22 + 67, height / 6 + 84, 0, 0, 66, 66);
 
-		float opacityMax = 20;
+		final float opacityMax = 20;
 		float opacity = (ticks + partialTicks) % opacityMax;
 		opacity = opacity > opacityMax / 2 ? opacityMax / 2 - (opacity - opacityMax / 2) : opacity;
 		GL11.glColor4f(1, 1, 0, opacity / opacityMax + 0.1F);

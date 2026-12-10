@@ -16,8 +16,8 @@ import fiskfille.tf.helper.TFRenderHelper;
 public class RenderTransmitter extends TileEntitySpecialRenderer {
 	private final ModelTransmitter model = new ModelTransmitter();
 
-	public void render(TileEntityTransmitter transmitter, double x, double y, double z, float partialTicks) {
-		World world = transmitter.getWorldObj();
+	public void render(final TileEntityTransmitter transmitter, final double x, final double y, final double z, final float partialTicks) {
+		final World world = transmitter.getWorldObj();
 		int metadata = 0;
 
 		if(world != null) {
@@ -44,7 +44,7 @@ public class RenderTransmitter extends TileEntitySpecialRenderer {
 			GL11.glEnable(GL11.GL_LIGHTING);
 
 			if(world != null) {
-				int progress = TFRenderHelper.getBlockDestroyProgress(world, transmitter.xCoord, transmitter.yCoord, transmitter.zCoord);
+				final int progress = TFRenderHelper.getBlockDestroyProgress(world, transmitter.xCoord, transmitter.yCoord, transmitter.zCoord);
 
 				if(progress >= 0) {
 					OpenGlHelper.glBlendFunc(774, 768, 1, 0);
@@ -74,7 +74,7 @@ public class RenderTransmitter extends TileEntitySpecialRenderer {
 	}
 
 	@Override
-	public void renderTileEntityAt(TileEntity tileentity, double d, double d1, double d2, float f) {
+	public void renderTileEntityAt(final TileEntity tileentity, final double d, final double d1, final double d2, final float f) {
 		render((TileEntityTransmitter) tileentity, d, d1, d2, f);
 	}
 }

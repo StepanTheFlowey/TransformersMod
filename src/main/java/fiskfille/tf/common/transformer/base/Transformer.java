@@ -29,7 +29,7 @@ public abstract class Transformer {
 	 * @param player The player trying to use nitro.
 	 * @return whether the player can use nitro.
 	 */
-	public boolean canUseNitro(EntityPlayer player, int altMode) {
+	public boolean canUseNitro(final EntityPlayer player, final int altMode) {
 		return true;
 	}
 
@@ -40,7 +40,7 @@ public abstract class Transformer {
 		return TFModelRegistry.getModel(this);
 	}
 
-	public Transformer(String name) {
+	public Transformer(final String name) {
 		this.name = name;
 	}
 
@@ -57,68 +57,68 @@ public abstract class Transformer {
 	 * @param player The player wearing the armor.
 	 * @param timer  The transformation timer.
 	 */
-	public void tick(EntityPlayer player, float timer) {
+	public void tick(final EntityPlayer player, final float timer) {
 	}
 
-	public boolean canZoom(EntityPlayer player) {
+	public boolean canZoom(final EntityPlayer player) {
 		return false;
 	}
 
-	public float getZoomAmount(EntityPlayer player, int altMode) {
+	public float getZoomAmount(final EntityPlayer player, final int altMode) {
 		return 0.1F;
 	}
 
-	public float getHeightOffset(EntityPlayer player, int altMode) {
+	public float getHeightOffset(final EntityPlayer player, final int altMode) {
 		return 0;
 	}
 
-	public float getVehicleHeightOffset(EntityPlayer player, int altMode) {
+	public float getVehicleHeightOffset(final EntityPlayer player, final int altMode) {
 		return -1.25F;
 	}
 
-	public boolean canJumpAsVehicle(EntityPlayer player, int altMode) {
+	public boolean canJumpAsVehicle(final EntityPlayer player, final int altMode) {
 		return false;
 	}
 
-	public boolean canTransform(EntityPlayer player) {
+	public boolean canTransform(final EntityPlayer player) {
 		return TFConfig.canTransform(this);
 	}
 
-	public boolean hasStealthForce(EntityPlayer player, int altMode) {
+	public boolean hasStealthForce(final EntityPlayer player, final int altMode) {
 		return false;
 	}
 
 	public abstract void updateMovement(EntityPlayer player, int altMode);
 
-	public Item getShootItem(int altMode) {
+	public Item getShootItem(final int altMode) {
 		return null;
 	}
 
-	public Entity getShootEntity(EntityPlayer playe, int altModer) {
+	public Entity getShootEntity(final EntityPlayer playe, final int altModer) {
 		return null;
 	}
 
-	public String getShootSound(int altMode) {
+	public String getShootSound(final int altMode) {
 		return null;
 	}
 
-	public float getShootVolume(int altMode) {
+	public float getShootVolume(final int altMode) {
 		return 1;
 	}
 
-	public int getShots(int altMode) {
+	public int getShots(final int altMode) {
 		return 4;
 	}
 
-	public boolean canShoot(EntityPlayer player, int altMode) {
+	public boolean canShoot(final EntityPlayer player, final int altMode) {
 		return false;
 	}
 
-	public boolean onJump(EntityPlayer player) {
+	public boolean onJump(final EntityPlayer player) {
 		return true;
 	}
 
-	public float getThirdPersonDistance(EntityPlayer player, int altMode) {
+	public float getThirdPersonDistance(final EntityPlayer player, final int altMode) {
 		return 4 - TFHelper.getTransformationTimer(player) * 2;
 	}
 
@@ -127,7 +127,7 @@ public abstract class Transformer {
 	 *
 	 * @param player The player making the particles
 	 */
-	public void doNitroParticles(EntityPlayer player, int altMode) {
+	public void doNitroParticles(final EntityPlayer player, final int altMode) {
 	}
 
 	/**
@@ -137,27 +137,27 @@ public abstract class Transformer {
 	 * @param distance The distance fell.
 	 * @return The damage to take.
 	 */
-	public float fall(EntityPlayer player, float distance, int altMode) {
+	public float fall(final EntityPlayer player, final float distance, final int altMode) {
 		return distance;
 	}
 
-	public boolean hasRapidFire(int altMode) {
+	public boolean hasRapidFire(final int altMode) {
 		return false;
 	}
 
-	public boolean disableViewBobbing(EntityPlayer player, int altMode) {
+	public boolean disableViewBobbing(final EntityPlayer player, final int altMode) {
 		return true;
 	}
 
-	public boolean disableStepSounds(EntityPlayer player, int altMode) {
+	public boolean disableStepSounds(final EntityPlayer player, final int altMode) {
 		return true;
 	}
 
-	public boolean overrideFirstPerson(EntityPlayer player, int altMode) {
+	public boolean overrideFirstPerson(final EntityPlayer player, final int altMode) {
 		return true;
 	}
 
-	public boolean renderSpeedAndNitro(EntityPlayer player, int altMode) {
+	public boolean renderSpeedAndNitro(final EntityPlayer player, final int altMode) {
 		return true;
 	}
 
@@ -165,7 +165,7 @@ public abstract class Transformer {
 	 * @param player The player
 	 * @return Whether this Transformer can interact with the world while in vehicle mode, i.e. break blocks, damage entities, etc.
 	 */
-	public boolean canInteractInVehicleMode(EntityPlayer player, int altMode) {
+	public boolean canInteractInVehicleMode(final EntityPlayer player, final int altMode) {
 		return true;
 	}
 
@@ -173,7 +173,7 @@ public abstract class Transformer {
 		return 1;
 	}
 
-	public String getTransformationSound(int altMode) {
+	public String getTransformationSound(final int altMode) {
 		return TransformersMod.modid + ":transform_" + (altMode == -1 ? "robot" : "vehicle");
 	}
 }

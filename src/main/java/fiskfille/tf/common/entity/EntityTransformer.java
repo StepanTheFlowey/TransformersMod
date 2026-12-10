@@ -24,7 +24,7 @@ public class EntityTransformer extends EntityCreature {
 	private boolean transformed;
 	private int transformationTimer;
 
-	public EntityTransformer(World world) {
+	public EntityTransformer(final World world) {
 		super(world);
 		getNavigator().setAvoidsWater(true);
 		tasks.addTask(0, new EntityAISwimming(this));
@@ -39,9 +39,9 @@ public class EntityTransformer extends EntityCreature {
 	}
 
 	@Override
-	public boolean attackEntityAsMob(Entity entity) {
+	public boolean attackEntityAsMob(final Entity entity) {
 		if(!transformed) {
-			float damage = 10;
+			final float damage = 10;
 
 			return entity.attackEntityFrom(DamageSource.causeMobDamage(this), damage);
 		}
@@ -108,7 +108,7 @@ public class EntityTransformer extends EntityCreature {
 		return transformationTimer;
 	}
 
-	public void setInVehicleMode(boolean vehicleMode) {
+	public void setInVehicleMode(final boolean vehicleMode) {
 		transformed = vehicleMode;
 	}
 
@@ -118,12 +118,12 @@ public class EntityTransformer extends EntityCreature {
 	}
 
 	@Override
-	public ItemStack getEquipmentInSlot(int slot) {
+	public ItemStack getEquipmentInSlot(final int slot) {
 		return null;
 	}
 
 	@Override
-	public void setCurrentItemOrArmor(int slot, ItemStack stack) {
+	public void setCurrentItemOrArmor(final int slot, final ItemStack stack) {
 	}
 
 	@Override
@@ -132,13 +132,13 @@ public class EntityTransformer extends EntityCreature {
 	}
 
 	@Override
-	public void readEntityFromNBT(NBTTagCompound nbt) {
+	public void readEntityFromNBT(final NBTTagCompound nbt) {
 		transformed = nbt.getBoolean("Transformed");
 		transformationTimer = transformed ? 0 : 20;
 	}
 
 	@Override
-	public void writeEntityToNBT(NBTTagCompound nbt) {
+	public void writeEntityToNBT(final NBTTagCompound nbt) {
 		nbt.setBoolean("Transformed", transformed);
 	}
 }

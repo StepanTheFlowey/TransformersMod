@@ -15,18 +15,18 @@ public class ClassTransformerRenderPlayer extends ClassTransformerBase {
 	}
 
 	@Override
-	public boolean processMethods(List<MethodNode> methods) {
+	public boolean processMethods(final List<MethodNode> methods) {
 		boolean flag = false;
 
-		for(MethodNode method : methods) {
+		for(final MethodNode method : methods) {
 			if(method.name.equals(TFTranslator.getMappedName("a", "renderLivingAt")) && method.desc.equals(TFTranslator.getMappedName("(Lsv;DDD)V", "(Lnet/minecraft/entity/EntityLivingBase;DDD)V"))) {
-				InsnList list = new InsnList();
+				final InsnList list = new InsnList();
 
 				for(int i = 0; i < method.instructions.size(); ++i) {
-					AbstractInsnNode node = method.instructions.get(i);
+					final AbstractInsnNode node = method.instructions.get(i);
 
 					if(node instanceof MethodInsnNode) {
-						MethodInsnNode methodNode = (MethodInsnNode) node;
+						final MethodInsnNode methodNode = (MethodInsnNode) node;
 
 						if(methodNode.getOpcode() == INVOKEVIRTUAL && methodNode.desc.equals(TFTranslator.getMappedName("(Lblg;DDD)V", "(Lnet/minecraft/client/entity/AbstractClientPlayer;DDD)V"))) {
 							list.add(new MethodInsnNode(INVOKESTATIC, Type.getInternalName(ASMHooksClient.class), "applyPlayerRenderTranslation", TFTranslator.getMappedName("(Lbop;Lblg;DDD)V", "(Lnet/minecraft/client/renderer/entity/RenderPlayer;Lnet/minecraft/client/entity/AbstractClientPlayer;DDD)V"), false));
@@ -46,7 +46,7 @@ public class ClassTransformerRenderPlayer extends ClassTransformerBase {
 	}
 
 	@Override
-	public boolean processFields(List<FieldNode> fields) {
+	public boolean processFields(final List<FieldNode> fields) {
 		return true;
 	}
 

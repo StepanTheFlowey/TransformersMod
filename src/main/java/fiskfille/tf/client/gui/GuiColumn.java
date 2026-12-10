@@ -25,7 +25,7 @@ public class GuiColumn extends GuiContainerTF {
 
 	private GuiHoverFieldEnergy[] fieldEnergy;
 
-	public GuiColumn(InventoryPlayer inventoryPlayer, TileEntityColumn tile) {
+	public GuiColumn(final InventoryPlayer inventoryPlayer, final TileEntityColumn tile) {
 		super(new ContainerColumn(inventoryPlayer, tile));
 		tileentity = tile;
 		ySize = 190;
@@ -34,8 +34,8 @@ public class GuiColumn extends GuiContainerTF {
 	@Override
 	public void initGui() {
 		super.initGui();
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
 
 		fieldEnergy = new GuiHoverFieldEnergy[6];
 
@@ -51,14 +51,14 @@ public class GuiColumn extends GuiContainerTF {
 	public void updateScreen() {
 		super.updateScreen();
 
-		for(GuiHoverFieldEnergy field : fieldEnergy) {
+		for(final GuiHoverFieldEnergy field : fieldEnergy) {
 			field.update(tileentity.storage);
 		}
 	}
 
 	@Override
-	protected void actionPerformed(GuiButton button) {
-		int id = button.id;
+	protected void actionPerformed(final GuiButton button) {
+		final int id = button.id;
 
 		if(id == 0) {
 			mc.displayGuiScreen(new GuiConfigSides(mc.thePlayer.inventory, this, tileentity));
@@ -70,36 +70,36 @@ public class GuiColumn extends GuiContainerTF {
 	}
 
 	@Override
-	protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
+	protected void drawGuiContainerForegroundLayer(final int mouseX, final int mouseY) {
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
 
-		String s = I18n.format(tileentity.getInventoryName());
+		final String s = I18n.format(tileentity.getInventoryName());
 		fontRendererObj.drawString(s, xSize / 2 - fontRendererObj.getStringWidth(s) / 2, 6, 4210752);
 		fontRendererObj.drawString(I18n.format("container.inventory"), 8, ySize - 94, 4210752);
 	}
 
 	@Override
-	protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
+	protected void drawGuiContainerBackgroundLayer(final float partialTicks, final int mouseX, final int mouseY) {
 		GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 		mc.getTextureManager().bindTexture(guiTextures);
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
 		drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
 
 		for(int i = 0; i < tileentity.getSizeInventory(); ++i) {
-			ItemStack itemstack = tileentity.getStackInSlot(i);
+			final ItemStack itemstack = tileentity.getStackInSlot(i);
 			float energy = 0;
 			float max = 0;
 
 			if(itemstack != null && itemstack.getItem() instanceof IEnergyContainerItem) {
-				IEnergyContainerItem container = (IEnergyContainerItem) itemstack.getItem();
+				final IEnergyContainerItem container = (IEnergyContainerItem) itemstack.getItem();
 				energy = container.getEnergyStored(itemstack);
 				max = container.getEnergyCapacity(itemstack);
 			}
 
 			if(energy > 0) {
-				float f = energy / max;
+				final float f = energy / max;
 				drawTexturedModalRect(x + 25 + i * 22, y + 19 + Math.round(52 * (1 - f)), 176, Math.round(52 * (1 - f)), 16, Math.round(52 * f));
 			}
 		}

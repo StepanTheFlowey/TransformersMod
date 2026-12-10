@@ -59,7 +59,7 @@ public class GuiConfigSides extends GuiContainerTF {
 	private final Vector3d camera;
 	private final boolean renderNeighbours = true;
 
-	public GuiConfigSides(InventoryPlayer inventoryPlayer, GuiScreen gui, TileEntityMachine tile) {
+	public GuiConfigSides(final InventoryPlayer inventoryPlayer, final GuiScreen gui, final TileEntityMachine tile) {
 		super(new ContainerEmpty(inventoryPlayer, 16));
 		machine = tile;
 		parent = gui;
@@ -74,13 +74,13 @@ public class GuiConfigSides extends GuiContainerTF {
 	@Override
 	public void initGui() {
 		super.initGui();
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
 
 		buttonList.add(buttonDistribution = new GuiButtonDistribution(0, x + 111, y + 66, machine));
 
-		for(ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
-			int index = dir.ordinal();
+		for(final ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
+			final int index = dir.ordinal();
 			buttonList.add(new GuiButtonIO(index + 1, x + 108 + index % 2 * 15, y + 18 + index / 2 * 15, machine, dir));
 		}
 	}
@@ -89,19 +89,19 @@ public class GuiConfigSides extends GuiContainerTF {
 	public void updateScreen() {
 		super.updateScreen();
 
-		for(GuiButton button : (List<GuiButton>) buttonList) {
+		for(final GuiButton button : (List<GuiButton>) buttonList) {
 			if(button instanceof GuiButtonIO) {
-				GuiButtonIO iobutton = (GuiButtonIO) button;
+				final GuiButtonIO iobutton = (GuiButtonIO) button;
 				button.enabled = iobutton.machine.canTransfer(iobutton.side);
 			}
 		}
 
 		neighbors.clear();
 
-		for(ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
-			int x = machine.xCoord + dir.offsetX;
-			int y = machine.yCoord + dir.offsetY + (dir.offsetY > 0 ? machine.getBlockType().getBlockHeight() - 1 : 0);
-			int z = machine.zCoord + dir.offsetZ;
+		for(final ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS) {
+			final int x = machine.xCoord + dir.offsetX;
+			final int y = machine.yCoord + dir.offsetY + (dir.offsetY > 0 ? machine.getBlockType().getBlockHeight() - 1 : 0);
+			final int z = machine.zCoord + dir.offsetZ;
 
 			if(!world.isAirBlock(x, y, z)) {
 				neighbors.add(new ChunkCoordinates(x, y, z));
@@ -110,8 +110,8 @@ public class GuiConfigSides extends GuiContainerTF {
 	}
 
 	@Override
-	protected void actionPerformed(GuiButton button) {
-		int id = button.id;
+	protected void actionPerformed(final GuiButton button) {
+		final int id = button.id;
 
 		if(id == 0) {
 			TFNetworkManager.networkWrapper.sendToServer(new MessageTileTrigger(new DimensionalCoords(machine), mc.thePlayer, -machine.io.length - 3));
@@ -122,23 +122,23 @@ public class GuiConfigSides extends GuiContainerTF {
 	}
 
 	@Override
-	protected void keyTyped(char c, int key) {
+	protected void keyTyped(final char c, final int key) {
 		if(key == 1 || key == mc.gameSettings.keyBindInventory.getKeyCode()) {
 			mc.displayGuiScreen(parent);
 		}
 	}
 
 	@Override
-	protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
+	protected void drawGuiContainerForegroundLayer(final int mouseX, final int mouseY) {
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
 
-		String s = I18n.format("gui.tf.io");
+		final String s = I18n.format("gui.tf.io");
 		fontRendererObj.drawString(s, xSize / 2 - fontRendererObj.getStringWidth(s) / 2, 6, 4210752);
 		fontRendererObj.drawString(I18n.format("container.inventory"), 8, ySize - 94, 4210752);
 
-		float height = machine.getBlockType().getBlockHeight();
-		float scale = 30 - (height - 1) * 5;
+		final float height = machine.getBlockType().getBlockHeight();
+		final float scale = 30 - (height - 1) * 5;
 		GL11.glPushMatrix();
 		GL11.glTranslatef(73, 51, 100);
 		GL11.glRotatef(-TFHelper.median(mc.thePlayer.rotationPitch, mc.thePlayer.prevRotationPitch, ClientTickHandler.renderTick), 1, 0, 0);
@@ -152,20 +152,20 @@ public class GuiConfigSides extends GuiContainerTF {
 	}
 
 	@Override
-	protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
+	protected void drawGuiContainerBackgroundLayer(final float partialTicks, final int mouseX, final int mouseY) {
 		GL11.glColor4f(1, 1, 1, 1);
 		mc.getTextureManager().bindTexture(guiTextures);
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
 		drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
 	}
 
 	private void renderScene() {
-		Tessellator tessellator = Tessellator.instance;
-		BlockMachineBase block = machine.getBlockType();
-		int x = machine.xCoord;
-		int y = machine.yCoord;
-		int z = machine.zCoord;
+		final Tessellator tessellator = Tessellator.instance;
+		final BlockMachineBase block = machine.getBlockType();
+		final int x = machine.xCoord;
+		final int y = machine.yCoord;
+		final int z = machine.zCoord;
 
 		mc.entityRenderer.disableLightmap(0);
 		GL11.glEnable(GL11.GL_TEXTURE_2D);
@@ -207,12 +207,12 @@ public class GuiConfigSides extends GuiContainerTF {
 		tessellator.setTranslation(-x - 0.5F, -y - 0.5F, -z - 0.5F);
 		renderBlocks.setRenderAllFaces(true);
 
-		for(GuiButton button : (List<GuiButton>) buttonList) {
+		for(final GuiButton button : (List<GuiButton>) buttonList) {
 			if(button instanceof GuiButtonIO) {
-				GuiButtonIO iobutton = (GuiButtonIO) button;
+				final GuiButtonIO iobutton = (GuiButtonIO) button;
 
 				if(iobutton.func_146115_a()) {
-					ForgeDirection dir = iobutton.side;
+					final ForgeDirection dir = iobutton.side;
 					IIcon icon = renderBlocks.getBlockIcon(Blocks.wool);
 
 					if(iobutton.enabled) {
@@ -227,7 +227,7 @@ public class GuiConfigSides extends GuiContainerTF {
 
 					for(int i = 0; i < 2; ++i) {
 						if(i == 1) {
-							EnumIO io = machine.getInOutMode(dir);
+							final EnumIO io = machine.getInOutMode(dir);
 
 							if(io.ordinal() == 0) {
 								break;
@@ -268,7 +268,7 @@ public class GuiConfigSides extends GuiContainerTF {
 		GL11.glDisable(GL11.GL_BLEND);
 	}
 
-	private void renderFace(ForgeDirection dir, Block block, int x, int y, int z, IIcon icon) {
+	private void renderFace(final ForgeDirection dir, final Block block, final int x, final int y, final int z, final IIcon icon) {
 		switch(dir) {
 			case DOWN:
 				renderBlocks.renderFaceYNeg(block, x, y, z, icon);
@@ -293,11 +293,11 @@ public class GuiConfigSides extends GuiContainerTF {
 		}
 	}
 
-	private void doTileEntityRenderPass(List<ChunkCoordinates> blocks, int pass) {
+	private void doTileEntityRenderPass(final List<ChunkCoordinates> blocks, final int pass) {
 		ForgeHooksClient.setRenderPass(pass);
 
-		for(ChunkCoordinates coords : blocks) {
-			TileEntity tile = TFTileHelper.getTileBase(world.getTileEntity(coords.posX, coords.posY, coords.posZ));
+		for(final ChunkCoordinates coords : blocks) {
+			final TileEntity tile = TFTileHelper.getTileBase(world.getTileEntity(coords.posX, coords.posY, coords.posZ));
 
 			if(tile != null) {
 				GL11.glColor4f(1, 1, 1, 1);
@@ -306,15 +306,15 @@ public class GuiConfigSides extends GuiContainerTF {
 		}
 	}
 
-	private void doWorldRenderPass(List<ChunkCoordinates> blocks, int pass) {
+	private void doWorldRenderPass(final List<ChunkCoordinates> blocks, final int pass) {
 		ForgeHooksClient.setRenderPass(pass);
 
 		Tessellator.instance.startDrawingQuads();
 		Tessellator.instance.setTranslation(camera.x, camera.y, camera.z);
 		Tessellator.instance.setBrightness(15 << 20 | 15 << 4);
 
-		for(ChunkCoordinates coords : blocks) {
-			Block block = world.getBlock(coords.posX, coords.posY, coords.posZ);
+		for(final ChunkCoordinates coords : blocks) {
+			final Block block = world.getBlock(coords.posX, coords.posY, coords.posZ);
 
 			if(block != null) {
 				if(block.canRenderInPass(pass)) {
@@ -330,11 +330,11 @@ public class GuiConfigSides extends GuiContainerTF {
 		Tessellator.instance.setTranslation(0, 0, 0);
 	}
 
-	private void setGlStateForPass(int pass, boolean isNeighbour) {
+	private void setGlStateForPass(final int pass, final boolean isNeighbour) {
 		GL11.glColor4f(1, 1, 1, 1);
 
 		if(isNeighbour) {
-			float alpha = 0.6F;
+			final float alpha = 0.6F;
 
 			if(pass == 0) {
 				GL11.glEnable(GL11.GL_DEPTH_TEST);

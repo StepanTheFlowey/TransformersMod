@@ -375,11 +375,11 @@ public class ModelControlPanel extends MowzieModelBase {
 		setInitPose();
 	}
 
-	public void render(TileEntityControlPanel tile, float partialTicks) {
+	public void render(final TileEntityControlPanel tile, final float partialTicks) {
 		setToInitPose();
 
 		if(tile != null && tile.getWorldObj() != null) {
-			MowzieModelRenderer[][] models = {{switchtop_1, switchtop_2, switchtop_3, switchtop_4}, {switchmiddle_1, switchmiddle_2, switchmiddle_3, switchmiddle_4}, {switchbottom_1, switchbottom_2, switchbottom_3, switchbottom_4}};
+			final MowzieModelRenderer[][] models = {{switchtop_1, switchtop_2, switchtop_3, switchtop_4}, {switchmiddle_1, switchmiddle_2, switchmiddle_3, switchmiddle_4}, {switchbottom_1, switchbottom_2, switchbottom_3, switchbottom_4}};
 
 			for(int i = 0; i < models.length; ++i) {
 				for(int j = 0; j < models[i].length; ++j) {

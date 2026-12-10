@@ -7,11 +7,11 @@ import net.minecraft.stats.Achievement;
 public class TFAchievement extends Achievement {
 	private ItemStack displayItem;
 
-	public TFAchievement(String name, int x, int y, Achievement parent) {
+	public TFAchievement(final String name, final int x, final int y, final Achievement parent) {
 		super("achievement.tf." + name, "tf." + name, x, y, Items.fish, parent);
 	}
 
-	public void setDisplayItem(ItemStack itemstack) {
+	public void setDisplayItem(final ItemStack itemstack) {
 		displayItem = itemstack;
 	}
 

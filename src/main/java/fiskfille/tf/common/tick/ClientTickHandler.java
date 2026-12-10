@@ -90,12 +90,12 @@ public final class ClientTickHandler {
 	public void onClientTick(final ClientTickEvent event) {
 		if(event.phase == TickEvent.Phase.START) {
 			if(mc.theWorld != null) {
-				for(EntityPlayer player : (List<EntityPlayer>) mc.theWorld.playerEntities) {
+				for(final EntityPlayer player : (List<EntityPlayer>) mc.theWorld.playerEntities) {
 					TFRenderHelper.updateMotionY(player);
 				}
 
 				if(mc.theWorld.isRemote && !mc.isGamePaused()) {
-					for(Map.Entry<DimensionalCoords, TileData> e : TFTileHelper.getTileData().entrySet()) {
+					for(final Map.Entry<DimensionalCoords, TileData> e : TFTileHelper.getTileData().entrySet()) {
 						e.getValue().clientTick();
 					}
 				}
@@ -114,7 +114,7 @@ public final class ClientTickHandler {
 	}
 
 	@SubscribeEvent
-	public void onRenderTick(RenderTickEvent event) {
+	public void onRenderTick(final RenderTickEvent event) {
 		renderTick = event.renderTickTime;
 
 		if(mc.theWorld != null) {

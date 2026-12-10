@@ -33,10 +33,10 @@ public class ItemMetaBasic extends Item {
 	}
 
 	@Override
-	public void getSubItems(Item item, CreativeTabs tab, List list) {
-		List<Double> list1 = Lists.newArrayList();
+	public void getSubItems(final Item item, final CreativeTabs tab, final List list) {
+		final List<Double> list1 = Lists.newArrayList();
 
-		for(Map.Entry<String, Integer> e : subItems.entrySet()) {
+		for(final Map.Entry<String, Integer> e : subItems.entrySet()) {
 			list1.add(e.getValue().doubleValue());
 		}
 
@@ -48,29 +48,29 @@ public class ItemMetaBasic extends Item {
 	}
 
 	@Override
-	public void onUpdate(ItemStack itemstack, World world, Entity entity, int slot, boolean isHeld) {
+	public void onUpdate(final ItemStack itemstack, final World world, final Entity entity, final int slot, final boolean isHeld) {
 		if(StringUtils.isNullOrEmpty(getNameFromId(itemstack.getItemDamage()))) {
 			if(entity instanceof EntityPlayer) {
-				EntityPlayer player = (EntityPlayer) entity;
+				final EntityPlayer player = (EntityPlayer) entity;
 				player.inventory.mainInventory[slot] = null;
 			}
 		}
 	}
 
 	@Override
-	public String getItemStackDisplayName(ItemStack stack) {
+	public String getItemStackDisplayName(final ItemStack stack) {
 		return StatCollector.translateToLocal(String.format("item.%s.name", getNameFromId(stack.getItemDamage())));
 	}
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIconFromDamage(int damage) {
+	public IIcon getIconFromDamage(final int damage) {
 		return mappedIcons.get(getNameFromId(damage));
 	}
 
-	public String getNameFromId(int id) {
+	public String getNameFromId(final int id) {
 		if(subItems.containsValue(id)) {
-			for(Map.Entry<String, Integer> e : subItems.entrySet()) {
+			for(final Map.Entry<String, Integer> e : subItems.entrySet()) {
 				if(e.getValue() == id) {
 					return e.getKey();
 				}
@@ -82,7 +82,7 @@ public class ItemMetaBasic extends Item {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerIcons(IIconRegister iconRegister) {
+	public void registerIcons(final IIconRegister iconRegister) {
 		mappedIcons.clear();
 
 		for(int i = 0; i < iconNames.length; ++i) {

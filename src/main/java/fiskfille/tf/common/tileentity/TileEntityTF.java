@@ -9,13 +9,13 @@ import fiskfille.tf.helper.TFTileHelper;
 
 public abstract class TileEntityTF extends TileEntity {
 	@Override
-	public final void readFromNBT(NBTTagCompound nbt) {
+	public final void readFromNBT(final NBTTagCompound nbt) {
 		super.readFromNBT(nbt);
 		readCustomNBT(nbt);
 	}
 
 	@Override
-	public final void writeToNBT(NBTTagCompound nbt) {
+	public final void writeToNBT(final NBTTagCompound nbt) {
 		super.writeToNBT(nbt);
 		writeCustomNBT(nbt);
 	}
@@ -26,20 +26,20 @@ public abstract class TileEntityTF extends TileEntity {
 
 	@Override
 	public Packet getDescriptionPacket() {
-		NBTTagCompound tag = new NBTTagCompound();
+		final NBTTagCompound tag = new NBTTagCompound();
 		writeCustomNBT(tag);
 		return new S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 1, tag);
 	}
 
 	@Override
-	public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
+	public void onDataPacket(final NetworkManager net, final S35PacketUpdateTileEntity pkt) {
 		readCustomNBT(pkt.func_148857_g());
 	}
 
 	@Override
 	public void markDirty() {
 		super.markDirty();
-		TileEntity tile = TFTileHelper.getTileBase(this);
+		final TileEntity tile = TFTileHelper.getTileBase(this);
 
 		if(tile != null) {
 			worldObj.markBlockForUpdate(tile.xCoord, tile.yCoord, tile.zCoord);

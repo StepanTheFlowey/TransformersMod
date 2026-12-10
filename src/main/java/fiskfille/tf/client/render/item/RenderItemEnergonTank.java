@@ -18,11 +18,11 @@ public class RenderItemEnergonTank extends RenderItemTileEntity {
 	}
 
 	@Override
-	public void renderItem(ItemRenderType type, ItemStack item, Object... data) {
+	public void renderItem(final ItemRenderType type, final ItemStack item, final Object... data) {
 		tileentity = new TileEntityEnergonTank();
 
 		if(item.hasTagCompound() && item.getTagCompound().hasKey("ConfigDataTF", NBT.TAG_COMPOUND)) {
-			NBTTagCompound nbt = new NBTTagCompound();
+			final NBTTagCompound nbt = new NBTTagCompound();
 			nbt.setTag("ConfigDataTF", item.getTagCompound().getTag("ConfigDataTF"));
 			tileentity.readFromNBT(nbt);
 		}

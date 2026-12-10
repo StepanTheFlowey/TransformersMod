@@ -16,7 +16,7 @@ public class RenderBlockEnergonOre implements ISimpleBlockRenderingHandler {
 	public static final int renderId = RenderingRegistry.getNextAvailableRenderId();
 
 	@Override
-	public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId, RenderBlocks renderer) {
+	public boolean renderWorldBlock(final IBlockAccess world, final int x, final int y, final int z, final Block block, final int modelId, final RenderBlocks renderer) {
 		boolean flag = false;
 
 		BlockEnergonOre.renderPass = 1;
@@ -29,7 +29,7 @@ public class RenderBlockEnergonOre implements ISimpleBlockRenderingHandler {
 	}
 
 	@Override
-	public void renderInventoryBlock(Block block, int metadata, int modelID, RenderBlocks renderer) {
+	public void renderInventoryBlock(final Block block, final int metadata, final int modelID, final RenderBlocks renderer) {
 		GL11.glRotatef(90.0F, 0.0F, 1.0F, 0.0F);
 		GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
 
@@ -42,7 +42,7 @@ public class RenderBlockEnergonOre implements ISimpleBlockRenderingHandler {
 	}
 
 	@Override
-	public boolean shouldRender3DInInventory(int modelId) {
+	public boolean shouldRender3DInInventory(final int modelId) {
 		return true;
 	}
 

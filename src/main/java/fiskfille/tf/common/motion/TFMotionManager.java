@@ -45,24 +45,24 @@ public final class TFMotionManager {
 	 * @param canDriveOffroad     If the vehicle can drive off-road
 	 * @param canMoveSideways     If the vehicle can move to the left or to the right
 	 */
-	public static void motion(EntityPlayer player, double speedLimit, double nitroSpeedLimit, double sidewaysSpeedLimit, double reversingSpeedLimit, boolean canDrift, boolean canDriveOffroad, boolean canMoveSideways) {
-		Minecraft mc = Minecraft.getMinecraft();
-		Random rand = new Random();
+	public static void motion(final EntityPlayer player, final double speedLimit, final double nitroSpeedLimit, final double sidewaysSpeedLimit, final double reversingSpeedLimit, final boolean canDrift, final boolean canDriveOffroad, final boolean canMoveSideways) {
+		final Minecraft mc = Minecraft.getMinecraft();
+		final Random rand = new Random();
 
 		// Controls
-		boolean moveForward = mc.gameSettings.keyBindForward.getIsKeyPressed();
-		boolean moveBack = mc.gameSettings.keyBindBack.getIsKeyPressed();
-		boolean moveRight = mc.gameSettings.keyBindRight.getIsKeyPressed();
-		boolean moveLeft = mc.gameSettings.keyBindLeft.getIsKeyPressed();
+		final boolean moveForward = mc.gameSettings.keyBindForward.getIsKeyPressed();
+		final boolean moveBack = mc.gameSettings.keyBindBack.getIsKeyPressed();
+		final boolean moveRight = mc.gameSettings.keyBindRight.getIsKeyPressed();
+		final boolean moveLeft = mc.gameSettings.keyBindLeft.getIsKeyPressed();
 
 		// Variables
-		boolean inStealthMode = TFHelper.isInStealthMode(player);
-		boolean nitroPressed = mc.gameSettings.keyBindSprint.getIsKeyPressed();
-		boolean driftPressed = TFKeyBinds.keyBindingBrake.getIsKeyPressed();
+		final boolean inStealthMode = TFHelper.isInStealthMode(player);
+		final boolean nitroPressed = mc.gameSettings.keyBindSprint.getIsKeyPressed();
+		final boolean driftPressed = TFKeyBinds.keyBindingBrake.getIsKeyPressed();
 
 		double forwardVelocity = TFData.FORWARD_VELOCITY.get(player);
 		double horizontalVelocity = TFData.HORIZONTAL_VELOCITY.get(player);
-		double currentSpeedLimit = canMoveSideways ? sidewaysSpeedLimit : nitroPressed && TFData.NITRO.get(player) > 0 ? nitroSpeedLimit : speedLimit;
+		final double currentSpeedLimit = canMoveSideways ? sidewaysSpeedLimit : nitroPressed && TFData.NITRO.get(player) > 0 ? nitroSpeedLimit : speedLimit;
 
 		if(moveForward) {
 			if(forwardVelocity < currentSpeedLimit) {
@@ -136,18 +136,18 @@ public final class TFMotionManager {
 		}
 
 		if(!canDriveOffroad) {
-			Material[] offroadMaterials = {cactus, cake, clay, coral, craftedSnow, gourd, ground, ice, leaves, packedIce, plants, sand, snow, sponge, vine, web};
-			Block block = player.worldObj.getBlock((int) player.posX, (int) player.posY - 2, (int) player.posZ - 1);
+			final Material[] offroadMaterials = {cactus, cake, clay, coral, craftedSnow, gourd, ground, ice, leaves, packedIce, plants, sand, snow, sponge, vine, web};
+			final Block block = player.worldObj.getBlock((int) player.posX, (int) player.posY - 2, (int) player.posZ - 1);
 			boolean isDrivingOffroad = false;
 
-			for(Material mat : offroadMaterials) {
+			for(final Material mat : offroadMaterials) {
 				if(block.getMaterial().equals(mat)) {
 					isDrivingOffroad = true;
 				}
 			}
 
 			if(isDrivingOffroad && (forwardVelocity > 5 || forwardVelocity < -5 || horizontalVelocity > 5 || horizontalVelocity < -5)) {
-				double multiplier = forwardVelocity / 20;
+				final double multiplier = forwardVelocity / 20;
 				drift(player, forwardVelocity, (rand.nextDouble() - 0.5D) * multiplier, false);
 				forwardVelocity *= 0.95D;
 			}
@@ -173,16 +173,16 @@ public final class TFMotionManager {
 	 * @param nitroSpeedLimit  How many km/h the jet can go while using nitro
 	 * @param idlingSpeedLimit How many km/h the jet goes while idling
 	 */
-	public static void motionJet(EntityPlayer player, double speedLimit, double nitroSpeedLimit, double idlingSpeedLimit) {
-		Minecraft mc = Minecraft.getMinecraft();
-		boolean clientPlayer = player == mc.thePlayer;
+	public static void motionJet(final EntityPlayer player, final double speedLimit, final double nitroSpeedLimit, final double idlingSpeedLimit) {
+		final Minecraft mc = Minecraft.getMinecraft();
+		final boolean clientPlayer = player == mc.thePlayer;
 
 		// Controls
-		boolean moveForward = mc.gameSettings.keyBindForward.getIsKeyPressed();
-		boolean nitroPressed = mc.gameSettings.keyBindSprint.getIsKeyPressed();
+		final boolean moveForward = mc.gameSettings.keyBindForward.getIsKeyPressed();
+		final boolean nitroPressed = mc.gameSettings.keyBindSprint.getIsKeyPressed();
 
 		double forwardVelocity = TFData.FORWARD_VELOCITY.get(player);
-		double currentSpeedLimit = nitroPressed && TFData.NITRO.get(player) > 0 ? nitroSpeedLimit : speedLimit;
+		final double currentSpeedLimit = nitroPressed && TFData.NITRO.get(player) > 0 ? nitroSpeedLimit : speedLimit;
 
 		if(moveForward) {
 			if(forwardVelocity < currentSpeedLimit) {
@@ -211,12 +211,12 @@ public final class TFMotionManager {
 		}
 	}
 
-	public static void drift(EntityPlayer player, double forwardVelocity, double driftAmount, boolean tireParticles) {
+	public static void drift(final EntityPlayer player, final double forwardVelocity, final double driftAmount, final boolean tireParticles) {
 		moveWithVelocity(player, forwardVelocity, -driftAmount * 10);
 
 		if(tireParticles) {
 			for(int i = 0; i < 10; ++i) {
-				Vec3 side = TFVectorHelper.getBackSideCoords(player, 0.15F, i < 5, -0.5F, false);
+				final Vec3 side = TFVectorHelper.getBackSideCoords(player, 0.15F, i < 5, -0.5F, false);
 				player.worldObj.spawnParticle("reddust", side.xCoord, player.boundingBox.minY, side.zCoord, -1, 0, 0);
 			}
 		}
@@ -230,14 +230,14 @@ public final class TFMotionManager {
 		}
 	}
 
-	public static void moveWithVelocity(EntityPlayer player, double forwardVel, double horizontalVel) {
-		Vec3 frontCoords = TFVectorHelper.getBackSideCoords(player, fromKMPH(horizontalVel), false, fromKMPH(forwardVel), false);
+	public static void moveWithVelocity(final EntityPlayer player, final double forwardVel, final double horizontalVel) {
+		final Vec3 frontCoords = TFVectorHelper.getBackSideCoords(player, fromKMPH(horizontalVel), false, fromKMPH(forwardVel), false);
 		player.motionX = frontCoords.xCoord - player.posX;
 		player.motionZ = frontCoords.zCoord - player.posZ;
 	}
 
-	public static void moveForward(EntityPlayer player, double vel, boolean pitch) {
-		Vec3 frontCoords = TFVectorHelper.getFrontCoords(player, fromKMPH(vel), pitch);
+	public static void moveForward(final EntityPlayer player, final double vel, final boolean pitch) {
+		final Vec3 frontCoords = TFVectorHelper.getFrontCoords(player, fromKMPH(vel), pitch);
 		player.motionX = frontCoords.xCoord - player.posX;
 
 		if(pitch) {
@@ -247,7 +247,7 @@ public final class TFMotionManager {
 		player.motionZ = frontCoords.zCoord - player.posZ;
 	}
 
-	public static double fromKMPH(double speed) {
+	public static double fromKMPH(final double speed) {
 		return speed * 1000.0 / 60.0 / 60.0 / 20.0;
 	}
 }

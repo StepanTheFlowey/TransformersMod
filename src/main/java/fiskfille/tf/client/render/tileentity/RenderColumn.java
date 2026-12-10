@@ -20,8 +20,8 @@ import fiskfille.tf.helper.TFRenderHelper;
 public class RenderColumn extends TileEntitySpecialRenderer {
 	private final ModelEnergyColumn model = new ModelEnergyColumn();
 
-	public void render(TileEntityColumn tile, double x, double y, double z, float partialTicks) {
-		World world = tile.getWorldObj();
+	public void render(final TileEntityColumn tile, final double x, final double y, final double z, final float partialTicks) {
+		final World world = tile.getWorldObj();
 		int metadata = 0;
 
 		if(world != null) {
@@ -45,12 +45,12 @@ public class RenderColumn extends TileEntitySpecialRenderer {
 			TFRenderHelper.setLighting(TFRenderHelper.LIGHTING_LUMINOUS);
 			model.render(tile);
 
-			Tessellator tessellator = Tessellator.instance;
-			float f = 0.001F;
+			final Tessellator tessellator = Tessellator.instance;
+			final float f = 0.001F;
 			float texX = 30;
-			float texY = 31;
-			float texWidth = 7;
-			float width = texWidth * 0.0625F;
+			final float texY = 31;
+			final float texWidth = 7;
+			final float width = texWidth * 0.0625F;
 
 			tessellator.startDrawingQuads();
 			tessellator.addVertexWithUV(width / 2, -(0.5F + f), -width / 2, (texX + texWidth) * (1F / 128), (texY + texWidth) * (1F / 64));
@@ -67,7 +67,7 @@ public class RenderColumn extends TileEntitySpecialRenderer {
 			GL11.glEnable(GL11.GL_LIGHTING);
 
 			if(world != null) {
-				int progress = TFRenderHelper.getBlockDestroyProgress(world, tile.xCoord, tile.yCoord, tile.zCoord);
+				final int progress = TFRenderHelper.getBlockDestroyProgress(world, tile.xCoord, tile.yCoord, tile.zCoord);
 
 				if(progress >= 0) {
 					OpenGlHelper.glBlendFunc(774, 768, 1, 0);
@@ -90,7 +90,7 @@ public class RenderColumn extends TileEntitySpecialRenderer {
 			GL11.glDisable(GL11.GL_BLEND);
 
 			for(int i = 0; i < tile.getSizeInventory(); ++i) {
-				ItemStack itemstack = tile.getStackInSlot(i);
+				final ItemStack itemstack = tile.getStackInSlot(i);
 
 				if(itemstack != null && itemstack.getItem() == TFItems.powerCanister) {
 					GL11.glPushMatrix();
@@ -107,7 +107,7 @@ public class RenderColumn extends TileEntitySpecialRenderer {
 	}
 
 	@Override
-	public void renderTileEntityAt(TileEntity tileentity, double d, double d1, double d2, float f) {
+	public void renderTileEntityAt(final TileEntity tileentity, final double d, final double d1, final double d2, final float f) {
 		render((TileEntityColumn) tileentity, d, d1, d2, f);
 	}
 }

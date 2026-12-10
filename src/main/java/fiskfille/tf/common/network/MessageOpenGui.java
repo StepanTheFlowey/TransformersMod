@@ -19,7 +19,7 @@ public class MessageOpenGui implements IMessage {
 
 	}
 
-	public MessageOpenGui(EntityPlayer player, int modGuiId, int x, int y, int z) {
+	public MessageOpenGui(final EntityPlayer player, final int modGuiId, final int x, final int y, final int z) {
 		this.id = player.getEntityId();
 		this.modGuiId = modGuiId;
 		this.x = x;
@@ -28,7 +28,7 @@ public class MessageOpenGui implements IMessage {
 	}
 
 	@Override
-	public void fromBytes(ByteBuf buf) {
+	public void fromBytes(final ByteBuf buf) {
 		id = buf.readInt();
 		modGuiId = buf.readInt();
 		x = buf.readInt();
@@ -37,7 +37,7 @@ public class MessageOpenGui implements IMessage {
 	}
 
 	@Override
-	public void toBytes(ByteBuf buf) {
+	public void toBytes(final ByteBuf buf) {
 		buf.writeInt(id);
 		buf.writeInt(modGuiId);
 		buf.writeInt(x);
@@ -47,20 +47,20 @@ public class MessageOpenGui implements IMessage {
 
 	public static class Handler implements IMessageHandler<MessageOpenGui, IMessage> {
 		@Override
-		public IMessage onMessage(MessageOpenGui message, MessageContext ctx) {
+		public IMessage onMessage(final MessageOpenGui message, final MessageContext ctx) {
 			if(ctx.side.isClient()) {
-				EntityPlayer player = TransformersMod.proxy.getPlayer();
-				Entity entity = player.worldObj.getEntityByID(message.id);
+				final EntityPlayer player = TransformersMod.proxy.getPlayer();
+				final Entity entity = player.worldObj.getEntityByID(message.id);
 
 				if(entity instanceof EntityPlayer) {
 					((EntityPlayer) entity).openGui(TransformersMod.instance, message.modGuiId, ((EntityPlayer) entity).worldObj, message.x, message.y, message.z);
 				}
 			}
 			else {
-				EntityPlayer player = ctx.getServerHandler().playerEntity;
+				final EntityPlayer player = ctx.getServerHandler().playerEntity;
 
 				if(player != null) {
-					Entity entity = player.worldObj.getEntityByID(message.id);
+					final Entity entity = player.worldObj.getEntityByID(message.id);
 
 					if(entity instanceof EntityPlayer) {
 						((EntityPlayer) entity).openGui(TransformersMod.instance, message.modGuiId, ((EntityPlayer) entity).worldObj, message.x, message.y, message.z);

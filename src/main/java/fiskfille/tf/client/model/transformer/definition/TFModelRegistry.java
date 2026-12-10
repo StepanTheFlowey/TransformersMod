@@ -9,11 +9,11 @@ import java.util.Map;
 public final class TFModelRegistry {
 	private static final Map<Transformer, TransformerModel> models = new HashMap<Transformer, TransformerModel>();
 
-	public static void registerModel(Transformer transformer, TransformerModel model) {
+	public static void registerModel(final Transformer transformer, final TransformerModel model) {
 		models.put(transformer, model);
 	}
 
-	public static TransformerModel getModel(Transformer transformer) {
+	public static TransformerModel getModel(final Transformer transformer) {
 		return models.get(transformer);
 	}
 

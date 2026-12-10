@@ -46,14 +46,14 @@ public class CommonEventHandler {
 	private final Map<EntityPlayer, Boolean> prevFlying = new HashMap<EntityPlayer, Boolean>();
 
 	@SubscribeEvent
-	public void onHit(LivingAttackEvent event) {
-		Entity cause = event.source.getEntity();
+	public void onHit(final LivingAttackEvent event) {
+		final Entity cause = event.source.getEntity();
 
 		if(cause instanceof EntityPlayer) {
-			EntityPlayer player = (EntityPlayer) cause;
-			Transformer transformer = TFHelper.getTransformer(player);
+			final EntityPlayer player = (EntityPlayer) cause;
+			final Transformer transformer = TFHelper.getTransformer(player);
 
-			int altMode = TFData.ALT_MODE.get(player);
+			final int altMode = TFData.ALT_MODE.get(player);
 
 			if(TFHelper.isFullyTransformed(player) && !event.source.isProjectile() && (transformer == null || transformer.canInteractInVehicleMode(player, altMode))) {
 				event.setCanceled(true);
@@ -62,21 +62,21 @@ public class CommonEventHandler {
 	}
 
 	@SubscribeEvent
-	public void onSmelt(ItemSmeltedEvent event) {
+	public void onSmelt(final ItemSmeltedEvent event) {
 		if(event.smelting.getItem() == TFItems.transformiumFragment) {
 			event.player.addStat(TFAchievements.transformium, 1);
 		}
 	}
 
 	@SubscribeEvent
-	public void onCraft(ItemCraftedEvent event) {
+	public void onCraft(final ItemCraftedEvent event) {
 		if(ItemHandler.matches(event.crafting, TFSubItems.tank_track)) {
 			event.player.addStat(TFAchievements.tracks, 1);
 		}
 	}
 
 	@SubscribeEvent
-	public void onEntityLoad(EntityEvent.EntityConstructing event) {
+	public void onEntityLoad(final EntityEvent.EntityConstructing event) {
 		if(event.entity instanceof EntityPlayer) {
 			event.entity.registerExtendedProperties(TFPlayerData.IDENTIFIER, new TFPlayerData());
 		}
@@ -85,11 +85,11 @@ public class CommonEventHandler {
 	}
 
 	@SubscribeEvent
-	public void onBlockBreak(BlockEvent.BreakEvent event) {
-		EntityPlayer player = event.getPlayer();
-		Transformer transformer = TFHelper.getTransformer(player);
+	public void onBlockBreak(final BlockEvent.BreakEvent event) {
+		final EntityPlayer player = event.getPlayer();
+		final Transformer transformer = TFHelper.getTransformer(player);
 
-		int altMode = TFData.ALT_MODE.get(player);
+		final int altMode = TFData.ALT_MODE.get(player);
 
 		if(TFHelper.isFullyTransformed(player) && (transformer == null || transformer.canInteractInVehicleMode(player, altMode))) {
 			event.setCanceled(true);
@@ -97,16 +97,16 @@ public class CommonEventHandler {
 	}
 
 	@SubscribeEvent
-	public void startTracking(StartTracking event) {
-		EntityPlayer player = event.entityPlayer;
+	public void startTracking(final StartTracking event) {
+		final EntityPlayer player = event.entityPlayer;
 
 		if(player != null) {
 			if(!player.worldObj.isRemote) {
 				if(event.target instanceof EntityPlayer) {
-					EntityPlayer beingTracked = (EntityPlayer) event.target;
+					final EntityPlayer beingTracked = (EntityPlayer) event.target;
 
-					EntityPlayerMP playerMP = (EntityPlayerMP) player;
-					EntityPlayerMP beingTrackedMP = (EntityPlayerMP) beingTracked;
+					final EntityPlayerMP playerMP = (EntityPlayerMP) player;
+					final EntityPlayerMP beingTrackedMP = (EntityPlayerMP) beingTracked;
 
 					TFNetworkManager.networkWrapper.sendTo(new MessageBroadcastState(player), beingTrackedMP);
 					TFNetworkManager.networkWrapper.sendTo(new MessageBroadcastState(beingTracked), playerMP);
@@ -119,16 +119,16 @@ public class CommonEventHandler {
 	}
 
 	@SubscribeEvent
-	public void onClonePlayer(PlayerEvent.Clone event) {
+	public void onClonePlayer(final PlayerEvent.Clone event) {
 		TFPlayerData.getData(event.entityPlayer).copy(TFPlayerData.getData(event.original));
 	}
 
 	@SubscribeEvent
-	public void onEntityInteract(EntityInteractEvent event) {
-		EntityPlayer player = event.entityPlayer;
-		Transformer transformer = TFHelper.getTransformer(player);
+	public void onEntityInteract(final EntityInteractEvent event) {
+		final EntityPlayer player = event.entityPlayer;
+		final Transformer transformer = TFHelper.getTransformer(player);
 
-		int altMode = TFData.ALT_MODE.get(player);
+		final int altMode = TFData.ALT_MODE.get(player);
 
 		if(TFHelper.isFullyTransformed(player) && (transformer == null || transformer.canInteractInVehicleMode(player, altMode))) {
 			event.setCanceled(true);
@@ -136,12 +136,12 @@ public class CommonEventHandler {
 	}
 
 	@SubscribeEvent
-	public void onSpawn(EntityJoinWorldEvent event) {
-		Entity entity = event.entity;
-		World world = entity.worldObj;
+	public void onSpawn(final EntityJoinWorldEvent event) {
+		final Entity entity = event.entity;
+		final World world = entity.worldObj;
 
 		if(entity instanceof EntityPlayer) {
-			EntityPlayer player = (EntityPlayer) entity;
+			final EntityPlayer player = (EntityPlayer) entity;
 			player.addStat(TFAchievements.transformersMod, 1);
 
 			if(!world.isRemote) {
@@ -159,13 +159,13 @@ public class CommonEventHandler {
 	}
 
 	@SubscribeEvent
-	public void onLivingJump(LivingEvent.LivingJumpEvent event) {
+	public void onLivingJump(final LivingEvent.LivingJumpEvent event) {
 		if(event.entity instanceof EntityPlayer) {
-			EntityPlayer player = (EntityPlayer) event.entity;
-			Transformer transformer = TFHelper.getTransformer(player);
+			final EntityPlayer player = (EntityPlayer) event.entity;
+			final Transformer transformer = TFHelper.getTransformer(player);
 
 			if(transformer != null) {
-				int altMode = TFData.ALT_MODE.get(player);
+				final int altMode = TFData.ALT_MODE.get(player);
 
 				if(!transformer.onJump(player) || !transformer.canJumpAsVehicle(player, altMode) && TFHelper.getTransformationTimer(player) >= 0.5F) {
 					player.motionY = 0;
@@ -175,13 +175,13 @@ public class CommonEventHandler {
 	}
 
 	@SubscribeEvent
-	public void onWorldUnload(WorldEvent.Unload event) {
+	public void onWorldUnload(final WorldEvent.Unload event) {
 //        TFChunkManager.clearCache();
 	}
 
 	@SubscribeEvent
-	public void onWorldLoad(WorldEvent.Load event) {
-		World world = event.world;
+	public void onWorldLoad(final WorldEvent.Load event) {
+		final World world = event.world;
 
 		if(!world.isRemote) {
 			TFWorldData.load(world);
@@ -191,27 +191,27 @@ public class CommonEventHandler {
 	}
 
 	@SubscribeEvent
-	public void onItemStitchPost(ItemStitchEvent.Post event) {
+	public void onItemStitchPost(final ItemStitchEvent.Post event) {
 		TFRecipes.register();
 		TFAchievements.register();
 	}
 
 	@SubscribeEvent
-	public void onItemHandlerInit(ItemHandlerEvent.Init event) {
+	public void onItemHandlerInit(final ItemHandlerEvent.Init event) {
 		event.registerItemHandler(TransformersMod.modid, TFSubItems.class);
 	}
 
 	@SubscribeEvent
-	public void onLivingUpdate(LivingUpdateEvent event) {
+	public void onLivingUpdate(final LivingUpdateEvent event) {
 		TFEntityData.getData(event.entity).onUpdate();
 
 		if(event.entity instanceof EntityPlayer) {
-			EntityPlayer player = (EntityPlayer) event.entity;
+			final EntityPlayer player = (EntityPlayer) event.entity;
 
 			if(!player.worldObj.isRemote) {
 				if(player.capabilities != null) {
-					Boolean isFlying = prevFlying.get(player);
-					boolean capabilitiesFlying = player.capabilities.isFlying;
+					final Boolean isFlying = prevFlying.get(player);
+					final boolean capabilitiesFlying = player.capabilities.isFlying;
 
 					if(isFlying != null) {
 						if(isFlying != capabilitiesFlying) {
@@ -237,14 +237,14 @@ public class CommonEventHandler {
 	}
 
 	@SubscribeEvent
-	public void onLivingFall(LivingFallEvent event) {
+	public void onLivingFall(final LivingFallEvent event) {
 		if(event.entity instanceof EntityPlayer) {
-			EntityPlayer player = (EntityPlayer) event.entity;
+			final EntityPlayer player = (EntityPlayer) event.entity;
 
-			Transformer transformer = TFHelper.getTransformer(player);
+			final Transformer transformer = TFHelper.getTransformer(player);
 
 			if(transformer != null) {
-				float newDist = transformer.fall(player, event.distance, TFData.ALT_MODE.get(player));
+				final float newDist = transformer.fall(player, event.distance, TFData.ALT_MODE.get(player));
 
 				if(newDist <= 0) {
 					event.setCanceled(true);
@@ -257,7 +257,7 @@ public class CommonEventHandler {
 	}
 
 	@SubscribeEvent
-	public void onTick(TickEvent event) {
+	public void onTick(final TickEvent event) {
 		if(event.type == TickEvent.Type.CLIENT || event.type == TickEvent.Type.SERVER) {
 			TransformersMod.proxy.runTasks();
 		}

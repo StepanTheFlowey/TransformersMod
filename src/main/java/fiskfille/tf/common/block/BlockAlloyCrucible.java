@@ -29,16 +29,16 @@ public class BlockAlloyCrucible extends BlockMachineBase {
 		setResistance(10.0F);
 	}
 
-	public static int getRotation(int metadata) {
+	public static int getRotation(final int metadata) {
 		return metadata & 3;
 	}
 
-	public static boolean getFlag(int metadata, int flag) {
+	public static boolean getFlag(final int metadata, final int flag) {
 		return (metadata & flag) == flag;
 	}
 
 	@Override
-	public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX, float hitY, float hitZ) {
+	public boolean onBlockActivated(final World world, final int x, final int y, final int z, final EntityPlayer player, final int side, final float hitX, final float hitY, final float hitZ) {
 		if(super.onBlockActivated(world, x, y, z, player, side, hitX, hitY, hitZ)) {
 			return true;
 		}
@@ -53,7 +53,7 @@ public class BlockAlloyCrucible extends BlockMachineBase {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public IIcon getIcon(int side, int metadata) {
+	public IIcon getIcon(final int side, final int metadata) {
 		IIcon topIcon = topIcons[1];
 		IIcon frontIcon = frontIcons[1];
 
@@ -70,10 +70,10 @@ public class BlockAlloyCrucible extends BlockMachineBase {
 	}
 
 	@Override
-	public boolean shouldSideBeRendered(IBlockAccess world, int x, int y, int z, int side) {
+	public boolean shouldSideBeRendered(final IBlockAccess world, final int x, final int y, final int z, final int side) {
 		if(renderPass == 1) {
-			ForgeDirection dir = ForgeDirection.getOrientation(side).getOpposite();
-			int metadata = world.getBlockMetadata(x + dir.offsetX, y + dir.offsetY, z + dir.offsetZ);
+			final ForgeDirection dir = ForgeDirection.getOrientation(side).getOpposite();
+			final int metadata = world.getBlockMetadata(x + dir.offsetX, y + dir.offsetY, z + dir.offsetZ);
 			boolean flag = side == 1 && getFlag(metadata, FLAG_TOP);
 
 			if(getFlag(metadata, FLAG_FRONT)) {
@@ -87,7 +87,7 @@ public class BlockAlloyCrucible extends BlockMachineBase {
 	}
 
 	@Override
-	public int getMixedBrightnessForBlock(IBlockAccess world, int x, int y, int z) {
+	public int getMixedBrightnessForBlock(final IBlockAccess world, final int x, final int y, final int z) {
 		if(renderPass == 1) {
 			return 0xF000F0;
 		}
@@ -102,12 +102,12 @@ public class BlockAlloyCrucible extends BlockMachineBase {
 
 	@Override
 	@SideOnly(Side.CLIENT)
-	public void registerBlockIcons(IIconRegister iconRegister) {
+	public void registerBlockIcons(final IIconRegister iconRegister) {
 		frontIcons = new IIcon[3];
 		topIcons = new IIcon[3];
 
 		for(int i = 0; i < 3; ++i) {
-			String[] astring = {"", "_off", "_on"};
+			final String[] astring = {"", "_off", "_on"};
 			topIcons[i] = iconRegister.registerIcon(getTextureName() + "_top" + astring[i]);
 			frontIcons[i] = iconRegister.registerIcon(getTextureName() + "_front" + astring[i]);
 		}

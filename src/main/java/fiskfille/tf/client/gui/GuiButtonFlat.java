@@ -20,19 +20,19 @@ import fiskfille.tf.TransformersMod;
 public class GuiButtonFlat extends GuiButton {
 	public static final ResourceLocation tfButtonTextures = new ResourceLocation(TransformersMod.modid, "textures/gui/widgets.png");
 
-	public GuiButtonFlat(int id, int x, int y, int width, String s) {
+	public GuiButtonFlat(final int id, final int x, final int y, final int width, final String s) {
 		super(id, x, y, width, 13, s);
 	}
 
 	@Override
-	public void drawButton(Minecraft mc, int mouseX, int mouseY) {
+	public void drawButton(final Minecraft mc, final int mouseX, final int mouseY) {
 		if(visible) {
-			FontRenderer fontrenderer = mc.fontRenderer;
+			final FontRenderer fontrenderer = mc.fontRenderer;
 			mc.getTextureManager().bindTexture(tfButtonTextures);
 
 			GL11.glColor4f(1, 1, 1, 1);
 			field_146123_n = new Rectangle(xPosition, yPosition, width, height).contains(mouseX, mouseY);
-			int hoverState = getHoverState(field_146123_n);
+			final int hoverState = getHoverState(field_146123_n);
 
 			GL11.glEnable(GL11.GL_BLEND);
 			OpenGlHelper.glBlendFunc(770, 771, 1, 0);

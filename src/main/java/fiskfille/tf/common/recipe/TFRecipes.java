@@ -91,7 +91,7 @@ public final class TFRecipes {
 		AssemblyTable.addRecipe(new ItemStack(TFItems.dataCore, 1, DataCore.range.index), new Dyes(), "     ", " F2F ", " EOE ", " F2F ", "     ", 'F', TFBlocks.groundBridgeFrame, '2', TFSubItems.improved_circuit, 'E', TFItems.energonDust, 'O', Items.ender_pearl);
 		AssemblyTable.addRecipe(new ItemStack(TFItems.groundBridgeRemote, 1), new Dyes(), " PPP ", " QRQ ", " 3W3 ", " III ", "     ", 'P', TFSubItems.lcd_panel, 'Q', Items.quartz, 'R', Items.redstone, '3', TFSubItems.advanced_circuit, 'W', TFSubItems.refined_alloy_wire, 'I', Items.iron_ingot);
 
-		String[] materials = {"ingotGold", "gemDiamond", "gemEmerald"};
+		final String[] materials = {"ingotGold", "gemDiamond", "gemEmerald"};
 
 		for(int i = 0; i < materials.length; ++i) {
 			GameRegistry.addRecipe(new ShapedOreRecipe(new ItemStack(TFItems.powerCanister, 1, i + 1), "**", "##", "**", '*', materials[i], '#', new ItemStack(TFItems.powerCanister, 1, i)));
@@ -109,17 +109,17 @@ public final class TFRecipes {
 	}
 
 	public static void save() {
-		List<IRecipe> recipes = (List<IRecipe>) CraftingManager.getInstance().getRecipeList();
+		final List<IRecipe> recipes = (List<IRecipe>) CraftingManager.getInstance().getRecipeList();
 
 		for(int i = 0; i < recipes.size(); ++i) {
-			IRecipe recipe = recipes.get(i);
+			final IRecipe recipe = recipes.get(i);
 
 			if(!prevRecipes.contains(recipe)) {
 				tempRecipes.add(recipe);
 			}
 		}
 
-		for(ItemStack itemstack : (Set<ItemStack>) FurnaceRecipes.smelting().getSmeltingList().keySet()) {
+		for(final ItemStack itemstack : (Set<ItemStack>) FurnaceRecipes.smelting().getSmeltingList().keySet()) {
 			if(!prevFurnaceRecipes.contains(itemstack)) {
 				tempFurnaceRecipes.add(itemstack);
 			}
@@ -127,9 +127,9 @@ public final class TFRecipes {
 	}
 
 	public static void restore() {
-		Map<ItemStack, ItemStack> map = Maps.newHashMap();
+		final Map<ItemStack, ItemStack> map = Maps.newHashMap();
 
-		for(Map.Entry<ItemStack, ItemStack> e : ((Map<ItemStack, ItemStack>) FurnaceRecipes.smelting().getSmeltingList()).entrySet()) {
+		for(final Map.Entry<ItemStack, ItemStack> e : ((Map<ItemStack, ItemStack>) FurnaceRecipes.smelting().getSmeltingList()).entrySet()) {
 			if(!tempFurnaceRecipes.contains(e.getKey())) {
 				map.put(e.getKey(), e.getValue());
 			}
@@ -226,13 +226,13 @@ public final class TFRecipes {
 		GameRegistry.addRecipe(new RecipeDisplayItems());
 
 		for(int i = 0; i < BlockDisplayPedestal.getTextures().size(); ++i) {
-			BlockIcon[] icons = BlockDisplayPedestal.getTexture(i);
+			final BlockIcon[] icons = BlockDisplayPedestal.getTexture(i);
 			GameRegistry.addRecipe(new ItemStack(TFBlocks.displayPedestal, 2, i), " T ", "BPB", 'T', new ItemStack(icons[2].block, 1, icons[2].metadata), 'P', new ItemStack(icons[1].block, 1, icons[1].metadata), 'B', new ItemStack(icons[0].block, 1, icons[0].metadata));
 		}
 
 		int i = 0;
 
-		for(Transformer transformer : TransformersAPI.getTransformers()) {
+		for(final Transformer transformer : TransformersAPI.getTransformers()) {
 			GameRegistry.addShapelessRecipe(new ItemStack(TFItems.displayVehicle, 1, i), transformer.getHelmet(), transformer.getChestplate(), transformer.getLeggings(), transformer.getBoots());
 			++i;
 		}
@@ -240,7 +240,7 @@ public final class TFRecipes {
 
 	private static void addDyeRecipes() {
 		for(int index = 16; index < Dyes.dyes.size(); ++index) {
-			int id = Dyes.dyes.get(index);
+			final int id = Dyes.dyes.get(index);
 			GameRegistry.addShapelessRecipe(Dyes.dye(TFBlocks.wool, id), Dyes.get(id, 1), Dyes.dye(Blocks.wool, WHITE));
 			GameRegistry.addRecipe(new ItemStack(TFBlocks.stainedHardenedClay, 8, id - 16), "###", "#X#", "###", '#', Blocks.hardened_clay, 'X', Dyes.get(id));
 			GameRegistry.addRecipe(new ItemStack(TFBlocks.stainedGlass, 8, id - 16), "###", "#X#", "###", '#', Blocks.glass, 'X', Dyes.get(id));
@@ -256,7 +256,7 @@ public final class TFRecipes {
 		GameRegistry.addShapelessRecipe(Dyes.get(PALE_BROWN, 3), Dyes.get(BROWN), Dyes.get(WHITE), Dyes.get(GRAY));
 
 		for(int index = 16; index < Dyes.dyes.size(); ++index) {
-			int id = Dyes.dyes.get(index);
+			final int id = Dyes.dyes.get(index);
 			GameRegistry.addRecipe(new ItemStack(TFBlocks.carpet, 3, id - 16), "##", '#', Dyes.dye(TFBlocks.wool, id));
 		}
 	}
@@ -293,10 +293,10 @@ public final class TFRecipes {
 		AssemblyTable.addRecipe(new ItemStack(TFItems.cloudtrapBoots), new Dyes(GRAY, 3, PALE_BROWN, 2), "     ", "     ", "     ", " TTT ", "     ", 'T', new ItemStack(TFItems.transformiumAlloy, 2));
 	}
 
-	private static void addMaterialCompression(Object... args) {
+	private static void addMaterialCompression(final Object... args) {
 		for(int i = 0; i < args.length; ++i) {
 			Object nugget = null;
-			Object ingot = args[i];
+			final Object ingot = args[i];
 			Object block = null;
 
 			if(i > 0) {

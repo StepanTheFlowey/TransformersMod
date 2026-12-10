@@ -18,13 +18,13 @@ public class SubTicket {
 	public final int yCoord;
 	public final int zCoord;
 
-	public SubTicket(int x, int y, int z) {
+	public SubTicket(final int x, final int y, final int z) {
 		xCoord = x;
 		yCoord = y;
 		zCoord = z;
 	}
 
-	public boolean matches(Object obj) {
+	public boolean matches(final Object obj) {
 		if(this == obj) {
 			return true;
 		}
@@ -32,7 +32,7 @@ public class SubTicket {
 			return false;
 		}
 		else {
-			SubTicket subTicket = (SubTicket) obj;
+			final SubTicket subTicket = (SubTicket) obj;
 			return xCoord == subTicket.xCoord && yCoord == subTicket.yCoord && zCoord == subTicket.zCoord;
 		}
 	}
@@ -45,8 +45,8 @@ public class SubTicket {
 		return nbtTag;
 	}
 
-	public SubTicket assign(Ticket ticket) {
-		NBTTagList nbttaglist = ticket.getModData().getTagList("SubTickets", NBT.TAG_COMPOUND);
+	public SubTicket assign(final Ticket ticket) {
+		final NBTTagList nbttaglist = ticket.getModData().getTagList("SubTickets", NBT.TAG_COMPOUND);
 		nbttaglist.appendTag(writeToNBT());
 
 		ticket.getModData().setTag("SubTickets", nbttaglist);
@@ -56,10 +56,10 @@ public class SubTicket {
 	}
 
 	public Ticket remove() {
-		List<SubTicket> list = SubTicket.getChildren(owner);
-		List<SubTicket> list1 = Lists.newArrayList();
+		final List<SubTicket> list = SubTicket.getChildren(owner);
+		final List<SubTicket> list1 = Lists.newArrayList();
 
-		for(SubTicket subTicket : list) {
+		for(final SubTicket subTicket : list) {
 			if(!matches(subTicket)) {
 				list1.add(subTicket);
 			}
@@ -67,7 +67,7 @@ public class SubTicket {
 
 		owner.getModData().setTag("SubTickets", new NBTTagList());
 
-		for(SubTicket subTicket : list1) {
+		for(final SubTicket subTicket : list1) {
 			assign(owner);
 		}
 
@@ -75,7 +75,7 @@ public class SubTicket {
 	}
 
 	public NBTTagCompound writeToNBT() {
-		NBTTagCompound nbttagcompound = new NBTTagCompound();
+		final NBTTagCompound nbttagcompound = new NBTTagCompound();
 		nbttagcompound.setInteger("xCoord", xCoord);
 		nbttagcompound.setInteger("yCoord", yCoord);
 		nbttagcompound.setInteger("zCoord", zCoord);
@@ -84,19 +84,19 @@ public class SubTicket {
 		return nbttagcompound;
 	}
 
-	public static SubTicket readFromNBT(NBTTagCompound nbttagcompound) {
-		SubTicket subTicket = new SubTicket(nbttagcompound.getInteger("xCoord"), nbttagcompound.getInteger("yCoord"), nbttagcompound.getInteger("zCoord"));
+	public static SubTicket readFromNBT(final NBTTagCompound nbttagcompound) {
+		final SubTicket subTicket = new SubTicket(nbttagcompound.getInteger("xCoord"), nbttagcompound.getInteger("yCoord"), nbttagcompound.getInteger("zCoord"));
 		subTicket.nbtTag = nbttagcompound.getCompoundTag("Tag");
 
 		return subTicket;
 	}
 
-	public static List<SubTicket> getChildren(Ticket ticket) {
-		List<SubTicket> list = Lists.newArrayList();
-		NBTTagList nbttaglist = ticket.getModData().getTagList("SubTickets", NBT.TAG_COMPOUND);
+	public static List<SubTicket> getChildren(final Ticket ticket) {
+		final List<SubTicket> list = Lists.newArrayList();
+		final NBTTagList nbttaglist = ticket.getModData().getTagList("SubTickets", NBT.TAG_COMPOUND);
 
 		for(int i = 0; i < nbttaglist.tagCount(); ++i) {
-			SubTicket subTicket = readFromNBT(nbttaglist.getCompoundTagAt(i));
+			final SubTicket subTicket = readFromNBT(nbttaglist.getCompoundTagAt(i));
 			subTicket.owner = ticket;
 			list.add(subTicket);
 		}
@@ -104,10 +104,10 @@ public class SubTicket {
 		return list;
 	}
 
-	public static SubTicket get(Ticket ticket, TileEntity tile) {
-		List<SubTicket> list = getChildren(ticket);
+	public static SubTicket get(final Ticket ticket, final TileEntity tile) {
+		final List<SubTicket> list = getChildren(ticket);
 
-		for(SubTicket subTicket : list) {
+		for(final SubTicket subTicket : list) {
 			if(subTicket.xCoord == tile.xCoord && subTicket.yCoord == tile.yCoord && subTicket.zCoord == tile.zCoord) {
 				return subTicket;
 			}
@@ -116,12 +116,12 @@ public class SubTicket {
 		return null;
 	}
 
-	public static SubTicket fromTile(TileEntity tile) {
+	public static SubTicket fromTile(final TileEntity tile) {
 		return fromTile(null, tile);
 	}
 
-	public static SubTicket fromTile(Ticket ticket, TileEntity tile) {
-		SubTicket subTicket = new SubTicket(tile.xCoord, tile.yCoord, tile.zCoord);
+	public static SubTicket fromTile(final Ticket ticket, final TileEntity tile) {
+		final SubTicket subTicket = new SubTicket(tile.xCoord, tile.yCoord, tile.zCoord);
 		subTicket.owner = ticket;
 
 		return subTicket;

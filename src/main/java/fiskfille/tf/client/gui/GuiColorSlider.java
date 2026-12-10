@@ -17,27 +17,27 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class GuiColorSlider extends GuiSliderBase {
 	public final int sliderId;
 
-	public GuiColorSlider(int id, int x, int y, int sliderId, String s) {
+	public GuiColorSlider(final int id, final int x, final int y, final int sliderId, final String s) {
 		super(id, x, y, 150, 20, s);
 		this.sliderId = sliderId;
 	}
 
 	@Override
-	public void drawButton(Minecraft mc, int mouseX, int mouseY) {
+	public void drawButton(final Minecraft mc, final int mouseX, final int mouseY) {
 		if(visible) {
-			FontRenderer fontrenderer = mc.fontRenderer;
+			final FontRenderer fontrenderer = mc.fontRenderer;
 			mc.getTextureManager().bindTexture(buttonTextures);
 			GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 			field_146123_n = mouseX >= xPosition && mouseY >= yPosition && mouseX < xPosition + width && mouseY < yPosition + height;
-			int k = getHoverState(field_146123_n);
+			final int k = getHoverState(field_146123_n);
 			GL11.glEnable(GL11.GL_BLEND);
 			OpenGlHelper.glBlendFunc(770, 771, 1, 0);
 			GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
 			drawTexturedModalRect(xPosition, yPosition, 0, 46 + k * 20, width / 2, height);
 			drawTexturedModalRect(xPosition + width / 2, yPosition, 200 - width / 2, 46 + k * 20, width / 2, height);
 
-			Color color = sliderId == 1 ? Color.GREEN : sliderId == 2 ? Color.BLUE : Color.RED;
-			Tessellator tessellator = Tessellator.instance;
+			final Color color = sliderId == 1 ? Color.GREEN : sliderId == 2 ? Color.BLUE : Color.RED;
+			final Tessellator tessellator = Tessellator.instance;
 			tessellator.startDrawingQuads();
 			tessellator.setColorOpaque_I(0);
 			tessellator.addVertex(0, height - 2, zLevel);
@@ -72,7 +72,7 @@ public class GuiColorSlider extends GuiSliderBase {
 	}
 
 	@Override
-	protected void mouseDragged(Minecraft mc, int mouseX, int mouseY) {
+	protected void mouseDragged(final Minecraft mc, final int mouseX, final int mouseY) {
 		if(visible) {
 			if(dragging) {
 				percentage = (float) (mouseX - (xPosition + 4)) / (float) (width - 8);

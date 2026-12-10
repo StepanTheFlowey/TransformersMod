@@ -34,34 +34,34 @@ public class MessagePlayerJoin extends MessageSyncBase {
 	public MessagePlayerJoin() {
 	}
 
-	public MessagePlayerJoin(EntityPlayer player) {
+	public MessagePlayerJoin(final EntityPlayer player) {
 		super(player);
 		canTransform = TFConfig.canTransform;
 
 		if(canTransform.isEmpty() || !canTransform.keySet().containsAll(TransformersAPI.getTransformers())) {
-			for(Transformer transformer : TransformersAPI.getTransformers()) {
+			for(final Transformer transformer : TransformersAPI.getTransformers()) {
 				if(!canTransform.containsKey(transformer)) {
 					canTransform.put(transformer, true);
 				}
 			}
 		}
 
-		Integer[] ids = DimensionManager.getIDs();
+		final Integer[] ids = DimensionManager.getIDs();
 		dimensionNames = TFDimensionHelper.dimensionNames;
 
 		for(int i = 0; i < ids.length; ++i) {
-			int id = ids[i];
-			WorldServer world = MinecraftServer.getServer().worldServerForDimension(id);
+			final int id = ids[i];
+			final WorldServer world = MinecraftServer.getServer().worldServerForDimension(id);
 
 			if(world != null && world.provider != null) {
 				dimensionNames.put(id, world.provider.getDimensionName());
 			}
 		}
 
-		List<Integer> list = Lists.newArrayList();
+		final List<Integer> list = Lists.newArrayList();
 
 		for(int i = 0; i < ids.length; ++i) {
-			int id = ids[i];
+			final int id = ids[i];
 
 			if(DimensionManager.shouldLoadSpawn(id)) {
 				list.add(id);
@@ -70,7 +70,7 @@ public class MessagePlayerJoin extends MessageSyncBase {
 
 		Collections.sort(list, new Comparator<Integer>() {
 			@Override
-			public int compare(Integer arg0, Integer arg1) {
+			public int compare(final Integer arg0, final Integer arg1) {
 				return Double.valueOf(arg0).compareTo(Double.valueOf(arg1));
 			}
 		});
@@ -79,15 +79,15 @@ public class MessagePlayerJoin extends MessageSyncBase {
 	}
 
 	@Override
-	public void fromBytes(ByteBuf buf) {
+	public void fromBytes(final ByteBuf buf) {
 		super.fromBytes(buf);
 		canTransform = Maps.newHashMap();
 
-		for(Transformer transformer : TransformersAPI.getTransformers()) {
+		for(final Transformer transformer : TransformersAPI.getTransformers()) {
 			canTransform.put(transformer, buf.readBoolean());
 		}
 
-		int length = buf.readInt();
+		final int length = buf.readInt();
 
 		for(int i = 0; i < length; ++i) {
 			dimensionNames.put(buf.readInt(), ByteBufUtils.readUTF8String(buf));
@@ -101,16 +101,16 @@ public class MessagePlayerJoin extends MessageSyncBase {
 	}
 
 	@Override
-	public void toBytes(ByteBuf buf) {
+	public void toBytes(final ByteBuf buf) {
 		super.toBytes(buf);
 
-		for(Map.Entry<Transformer, Boolean> transformable : canTransform.entrySet()) {
+		for(final Map.Entry<Transformer, Boolean> transformable : canTransform.entrySet()) {
 			buf.writeBoolean(transformable.getValue());
 		}
 
 		buf.writeInt(dimensionNames.size());
 
-		for(Map.Entry<Integer, String> e : dimensionNames.entrySet()) {
+		for(final Map.Entry<Integer, String> e : dimensionNames.entrySet()) {
 			buf.writeInt(e.getKey());
 			ByteBufUtils.writeUTF8String(buf, e.getValue());
 		}
@@ -124,11 +124,11 @@ public class MessagePlayerJoin extends MessageSyncBase {
 
 	public static class Handler implements IMessageHandler<MessagePlayerJoin, IMessage> {
 		@Override
-		public IMessage onMessage(MessagePlayerJoin message, MessageContext ctx) {
+		public IMessage onMessage(final MessagePlayerJoin message, final MessageContext ctx) {
 			if(ctx.side.isClient()) {
-				EntityPlayer player = TransformersMod.proxy.getPlayer();
+				final EntityPlayer player = TransformersMod.proxy.getPlayer();
 
-				for(Map.Entry<TFData, Object> e : message.playerData.entrySet()) {
+				for(final Map.Entry<TFData, Object> e : message.playerData.entrySet()) {
 					e.getKey().setWithoutNotify(player, e.getValue());
 				}
 

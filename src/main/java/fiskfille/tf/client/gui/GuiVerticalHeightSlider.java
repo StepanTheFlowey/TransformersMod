@@ -9,14 +9,14 @@ public class GuiVerticalHeightSlider extends GuiVerticalSlider {
 	public final GuiSelectReceivers parent;
 	private final Runnable onChange;
 
-	public GuiVerticalHeightSlider(int id, GuiSelectReceivers parentScreen, int x, int y, int height, Runnable onChange) {
+	public GuiVerticalHeightSlider(final int id, final GuiSelectReceivers parentScreen, final int x, final int y, final int height, final Runnable onChange) {
 		super(id, x, y, height);
 		this.onChange = onChange;
 		parent = parentScreen;
 	}
 
 	@Override
-	protected void mouseDragged(Minecraft mc, int mouseX, int mouseY) {
+	protected void mouseDragged(final Minecraft mc, final int mouseX, final int mouseY) {
 		if(visible && enabled) {
 			if(dragging) {
 				percentage = MathHelper.clamp_float((float) (mouseY - (yPosition + 4)) / (float) (height - 8), 0, 1);
@@ -31,8 +31,8 @@ public class GuiVerticalHeightSlider extends GuiVerticalSlider {
 			GL11.glDisable(GL11.GL_TEXTURE_2D);
 
 			for(int i = 0; i < parent.layers.size(); ++i) {
-				float f = 1 - (float) parent.layers.indexOf(parent.layers.get(i)) / (parent.layers.size() - 1);
-				float shade = 0.1F;
+				final float f = 1 - (float) parent.layers.indexOf(parent.layers.get(i)) / (parent.layers.size() - 1);
+				final float shade = 0.1F;
 
 				GL11.glColor4f(shade, shade, shade, 1);
 				drawTexturedModalRect(xPosition + 1, yPosition + (int) (f * (height - 8)) + 3, 0, 0, width / 2 - 2, 2);

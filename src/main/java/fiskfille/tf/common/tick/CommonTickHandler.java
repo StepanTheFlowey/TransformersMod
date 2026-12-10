@@ -19,7 +19,7 @@ import java.util.UUID;
 
 public final class CommonTickHandler {
 	@SubscribeEvent
-	public void onPlayerTick(PlayerTickEvent event) {
+	public void onPlayerTick(final PlayerTickEvent event) {
 		final EntityPlayer player = event.player;
 		final Transformer transformer = TFHelper.getTransformer(player);
 		final float transformationTimer = TFHelper.getTransformationTimer(player);
@@ -97,9 +97,9 @@ public final class CommonTickHandler {
 				}
 			}
 
-			int transformTicks = 10;
+			final int transformTicks = 10;
 			int stealthTicks = 5;
-			int nitroTicks = 200;
+			final int nitroTicks = 200;
 
 			if(TFData.ALT_MODE.get(player) == -1 && TFHelper.isInStealthMode(player)) {
 				stealthTicks = (int) (stealthTicks * 0.75F);

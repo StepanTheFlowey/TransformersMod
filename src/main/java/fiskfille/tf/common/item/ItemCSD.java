@@ -27,18 +27,18 @@ public class ItemCSD extends Item {
 	}
 
 	@Override
-	public void addInformation(ItemStack itemstack, EntityPlayer player, List list, boolean flag) {
-		DimensionalCoords coords = getCoords(itemstack);
+	public void addInformation(final ItemStack itemstack, final EntityPlayer player, final List list, final boolean flag) {
+		final DimensionalCoords coords = getCoords(itemstack);
 		list.add(coords.getFormatted().getFormattedText());
 	}
 
 	@Override
-	public boolean onItemUse(ItemStack itemstack, EntityPlayer player, World world, int x, int y, int z, int side, float hitX, float hitY, float hitZ) {
+	public boolean onItemUse(final ItemStack itemstack, final EntityPlayer player, final World world, final int x, final int y, final int z, final int side, final float hitX, final float hitY, final float hitZ) {
 		world.getBlockMetadata(x, y, z);
 
 		if(player.isSneaking()) {
-			DimensionalCoords coords = new DimensionalCoords(x, y + 1, z, world.provider.dimensionId);
-			TileEntity tile = TFTileHelper.getTileBase(world.getTileEntity(x, y, z));
+			final DimensionalCoords coords = new DimensionalCoords(x, y + 1, z, world.provider.dimensionId);
+			final TileEntity tile = TFTileHelper.getTileBase(world.getTileEntity(x, y, z));
 
 			if(tile instanceof TileEntityControlPanel) {
 				coords.set(((TileEntityControlPanel) tile).data.destination);
@@ -54,10 +54,10 @@ public class ItemCSD extends Item {
 		}
 		else {
 			if(world.getTileEntity(x, y, z) instanceof TileEntityControlPanel) {
-				TileEntityControlPanel tile = TFTileHelper.getTileBase((TileEntityControlPanel) world.getTileEntity(x, y, z));
+				final TileEntityControlPanel tile = TFTileHelper.getTileBase((TileEntityControlPanel) world.getTileEntity(x, y, z));
 
 				if(!tile.data.activationLeverState) {
-					DimensionalCoords coords = getCoords(itemstack);
+					final DimensionalCoords coords = getCoords(itemstack);
 					tile.setSwitchesTo(coords);
 					tile.markBlockForUpdate();
 
@@ -78,23 +78,23 @@ public class ItemCSD extends Item {
 		return false;
 	}
 
-	public static DimensionalCoords getCoords(ItemStack itemstack) {
-		DimensionalCoords coords = new DimensionalCoords();
+	public static DimensionalCoords getCoords(final ItemStack itemstack) {
+		final DimensionalCoords coords = new DimensionalCoords();
 
 		if(itemstack.hasTagCompound() && itemstack.getTagCompound().hasKey("Coordinates", NBT.TAG_COMPOUND)) {
-			NBTTagCompound nbttagcompound = itemstack.getTagCompound().getCompoundTag("Coordinates");
+			final NBTTagCompound nbttagcompound = itemstack.getTagCompound().getCompoundTag("Coordinates");
 			coords.set(nbttagcompound.getInteger("x"), nbttagcompound.getInteger("y"), nbttagcompound.getInteger("z"), nbttagcompound.getInteger("dim"));
 		}
 
 		return coords;
 	}
 
-	public static DimensionalCoords setCoords(ItemStack itemstack, DimensionalCoords coords) {
+	public static DimensionalCoords setCoords(final ItemStack itemstack, final DimensionalCoords coords) {
 		if(!itemstack.hasTagCompound()) {
 			itemstack.setTagCompound(new NBTTagCompound());
 		}
 
-		NBTTagCompound nbttagcompound = new NBTTagCompound();
+		final NBTTagCompound nbttagcompound = new NBTTagCompound();
 		nbttagcompound.setInteger("x", coords.posX);
 		nbttagcompound.setInteger("y", coords.posY);
 		nbttagcompound.setInteger("z", coords.posZ);
@@ -111,21 +111,21 @@ public class ItemCSD extends Item {
 		public DimensionalCoords() {
 		}
 
-		public DimensionalCoords(int x, int y, int z, int dim) {
+		public DimensionalCoords(final int x, final int y, final int z, final int dim) {
 			super(x, y, z);
 			dimension = dim;
 		}
 
-		public DimensionalCoords(ChunkCoordinates coords, int dim) {
+		public DimensionalCoords(final ChunkCoordinates coords, final int dim) {
 			super(coords);
 			dimension = dim;
 		}
 
-		public DimensionalCoords(TileEntity tile) {
+		public DimensionalCoords(final TileEntity tile) {
 			set(tile);
 		}
 
-		public static DimensionalCoords copy(DimensionalCoords coords) {
+		public static DimensionalCoords copy(final DimensionalCoords coords) {
 			if(coords != null) {
 				return new DimensionalCoords().set(coords);
 			}
@@ -133,7 +133,7 @@ public class ItemCSD extends Item {
 			return null;
 		}
 
-		public DimensionalCoords set(int x, int y, int z, int dim) {
+		public DimensionalCoords set(final int x, final int y, final int z, final int dim) {
 			posX = x;
 			posY = y;
 			posZ = z;
@@ -142,7 +142,7 @@ public class ItemCSD extends Item {
 			return this;
 		}
 
-		public DimensionalCoords set(TileEntity tile) {
+		public DimensionalCoords set(final TileEntity tile) {
 			if(tile.getWorldObj() != null) {
 				return set(tile.xCoord, tile.yCoord, tile.zCoord, tile.getWorldObj().provider.dimensionId);
 			}
@@ -150,12 +150,12 @@ public class ItemCSD extends Item {
 			return this;
 		}
 
-		public DimensionalCoords set(DimensionalCoords coords) {
+		public DimensionalCoords set(final DimensionalCoords coords) {
 			return set(coords.toArray());
 		}
 
-		public DimensionalCoords set(int... args) {
-			int[] aint = toArray();
+		public DimensionalCoords set(final int... args) {
+			final int[] aint = toArray();
 
 			for(int i = 0; i < Math.min(args.length, aint.length); ++i) {
 				aint[i] = args[i];
@@ -165,18 +165,18 @@ public class ItemCSD extends Item {
 		}
 
 		public IChatComponent getFormatted() {
-			ChatStyle green = new ChatStyle().setColor(EnumChatFormatting.GREEN);
+			final ChatStyle green = new ChatStyle().setColor(EnumChatFormatting.GREEN);
 			return new ChatComponentTranslation("csd.format", new ChatComponentText(TFDimensionHelper.getDimensionName(dimension)).setChatStyle(green), new ChatComponentText(posX + "").setChatStyle(green), new ChatComponentText(posY + "").setChatStyle(green), new ChatComponentText(posZ + "").setChatStyle(green));
 		}
 
-		public void toBytes(ByteBuf buf) {
+		public void toBytes(final ByteBuf buf) {
 			buf.writeInt(posX);
 			buf.writeInt(posY);
 			buf.writeInt(posZ);
 			buf.writeInt(dimension);
 		}
 
-		public DimensionalCoords fromBytes(ByteBuf buf) {
+		public DimensionalCoords fromBytes(final ByteBuf buf) {
 			set(buf.readInt(), buf.readInt(), buf.readInt(), buf.readInt());
 
 			return this;
@@ -186,8 +186,8 @@ public class ItemCSD extends Item {
 			return new int[]{posX, posY, posZ, dimension};
 		}
 
-		public static DimensionalCoords fromArray(int[] aint) {
-			int[] aint1 = new int[4];
+		public static DimensionalCoords fromArray(final int[] aint) {
+			final int[] aint1 = new int[4];
 
 			for(int i = 0; i < Math.min(aint.length, aint1.length); ++i) {
 				aint1[i] = aint[i];
@@ -197,12 +197,12 @@ public class ItemCSD extends Item {
 		}
 
 		@Override
-		public boolean equals(Object obj) {
+		public boolean equals(final Object obj) {
 			if(!(obj instanceof DimensionalCoords)) {
 				return false;
 			}
 			else {
-				DimensionalCoords coords = (DimensionalCoords) obj;
+				final DimensionalCoords coords = (DimensionalCoords) obj;
 				return posX == coords.posX && posY == coords.posY && posZ == coords.posZ && dimension == coords.dimension;
 			}
 		}
@@ -218,11 +218,11 @@ public class ItemCSD extends Item {
 		}
 
 		@Override
-		public int compareTo(Object obj) {
+		public int compareTo(final Object obj) {
 			return compareTo((DimensionalCoords) obj);
 		}
 
-		public int compareTo(DimensionalCoords coords) {
+		public int compareTo(final DimensionalCoords coords) {
 			return dimension == coords.dimension ? posY == coords.posY ? posZ == coords.posZ ? posX - coords.posX : posZ - coords.posZ : posY - coords.posY : dimension - coords.dimension;
 		}
 	}

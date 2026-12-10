@@ -35,7 +35,7 @@ public class GuiDisplayStation extends GuiContainerTF {
 	private static final ResourceLocation guiTextures = new ResourceLocation(TransformersMod.modid, "textures/gui/container/display_station.png");
 	private final TileEntityDisplayStation tileentity;
 
-	public GuiDisplayStation(InventoryPlayer inventoryPlayer, TileEntityDisplayStation tile) {
+	public GuiDisplayStation(final InventoryPlayer inventoryPlayer, final TileEntityDisplayStation tile) {
 		super(new ContainerDisplayStation(inventoryPlayer, tile));
 		tileentity = tile;
 		ySize = 186;
@@ -44,12 +44,12 @@ public class GuiDisplayStation extends GuiContainerTF {
 	@Override
 	public void initGui() {
 		super.initGui();
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
 		buttonList.add(new GuiButtonTransform(0, x + 140, y + 83));
 
 		for(int i = 0; i < 2; ++i) {
-			GuiButton button = new GuiButtonComponent(i + 1, x + 140, y + 17 + i * 18);
+			final GuiButton button = new GuiButtonComponent(i + 1, x + 140, y + 17 + i * 18);
 			button.enabled = getComponent(i) != null && getComponent(i).canLoad(tileentity, i);
 
 			buttonList.add(button);
@@ -69,14 +69,14 @@ public class GuiDisplayStation extends GuiContainerTF {
 	}
 
 	@Override
-	protected void actionPerformed(GuiButton button) {
-		int id = button.id;
+	protected void actionPerformed(final GuiButton button) {
+		final int id = button.id;
 
 		if(id == 0) {
 			TFNetworkManager.networkWrapper.sendToServer(new MessageTileTrigger(new DimensionalCoords(tileentity), mc.thePlayer, 0));
 		}
 		else if(id == 1 || id == 2) {
-			Component component = getComponent(id - 1);
+			final Component component = getComponent(id - 1);
 
 			if(component != null) {
 				component.load(tileentity, id - 1, mc.thePlayer);
@@ -84,11 +84,11 @@ public class GuiDisplayStation extends GuiContainerTF {
 		}
 	}
 
-	public Component getComponent(int slot) {
-		ItemStack itemstack = tileentity.getStackInSlot(4 + slot);
+	public Component getComponent(final int slot) {
+		final ItemStack itemstack = tileentity.getStackInSlot(4 + slot);
 
 		if(itemstack != null && itemstack.getItem() instanceof IComponent) {
-			IComponent icomponent = (IComponent) itemstack.getItem();
+			final IComponent icomponent = (IComponent) itemstack.getItem();
 			return icomponent.getComponent();
 		}
 
@@ -96,28 +96,28 @@ public class GuiDisplayStation extends GuiContainerTF {
 	}
 
 	@Override
-	protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
-		String s = tileentity.hasCustomInventoryName() ? tileentity.getInventoryName() : I18n.format(tileentity.getInventoryName());
+	protected void drawGuiContainerForegroundLayer(final int mouseX, final int mouseY) {
+		final String s = tileentity.hasCustomInventoryName() ? tileentity.getInventoryName() : I18n.format(tileentity.getInventoryName());
 		fontRendererObj.drawString(s, xSize / 2 - fontRendererObj.getStringWidth(s) / 2, 6, 4210752);
 		fontRendererObj.drawString(I18n.format("container.inventory"), 8, ySize - 94, 4210752);
 	}
 
 	@Override
-	protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
+	protected void drawGuiContainerBackgroundLayer(final float partialTicks, final int mouseX, final int mouseY) {
 		GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
 		mc.getTextureManager().bindTexture(guiTextures);
-		int x = (width - xSize) / 2;
-		int y = (height - ySize) / 2;
+		final int x = (width - xSize) / 2;
+		final int y = (height - ySize) / 2;
 		drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
 		GuiInventory.func_147046_a(x + 63, y + 85, 30, x + 63 - mouseX, y + 85 - 50 - mouseY, mc.thePlayer);
 
-		List<Transformer> list = Lists.newArrayList();
+		final List<Transformer> list = Lists.newArrayList();
 
 		for(int i = 0; i < 4; ++i) {
-			ItemStack itemstack = tileentity.getStackInSlot(i);
+			final ItemStack itemstack = tileentity.getStackInSlot(i);
 
 			if(itemstack != null) {
-				Transformer transformer = TFHelper.getTransformerFromArmor(itemstack);
+				final Transformer transformer = TFHelper.getTransformerFromArmor(itemstack);
 
 				if(transformer != null && !list.contains(transformer)) {
 					list.add(transformer);
@@ -132,8 +132,8 @@ public class GuiDisplayStation extends GuiContainerTF {
 		}
 
 		if(transformer != null) {
-			Item[] items = {transformer.getHelmet(), transformer.getChestplate(), transformer.getLeggings(), transformer.getBoots()};
-			boolean prevColor = itemRender.renderWithColor;
+			final Item[] items = {transformer.getHelmet(), transformer.getChestplate(), transformer.getLeggings(), transformer.getBoots()};
+			final boolean prevColor = itemRender.renderWithColor;
 
 			TFRenderHelper.setupRenderItemIntoGUI();
 			GL11.glColor4f(0.6F, 0.6F, 0.6F, 0.25F);
@@ -146,7 +146,7 @@ public class GuiDisplayStation extends GuiContainerTF {
 			}
 
 			if(tileentity.getStackInSlot(6) == null) {
-				ItemStack itemstack = new ItemStack(TFItems.displayVehicle, 1, TransformersAPI.getTransformers().indexOf(transformer));
+				final ItemStack itemstack = new ItemStack(TFItems.displayVehicle, 1, TransformersAPI.getTransformers().indexOf(transformer));
 				itemRender.renderItemAndEffectIntoGUI(mc.fontRenderer, mc.getTextureManager(), itemstack, x + 144, y + 63);
 			}
 

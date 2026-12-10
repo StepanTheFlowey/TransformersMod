@@ -40,17 +40,17 @@ public class TransformerCloudtrap extends TransformerJet {
 	}
 
 	@Override
-	public float getHeightOffset(EntityPlayer player, int altMode) {
+	public float getHeightOffset(final EntityPlayer player, final int altMode) {
 		return -0.1F;
 	}
 
 	@Override
-	public float getVehicleHeightOffset(EntityPlayer player, int altMode) {
+	public float getVehicleHeightOffset(final EntityPlayer player, final int altMode) {
 		return -1.5F;
 	}
 
 	@Override
-	public void tick(EntityPlayer player, float timer) {
+	public void tick(final EntityPlayer player, final float timer) {
 		if(timer < 0.5F) {
 			if(player.worldObj.isRemote) {
 				CloudtrapJetpackManager.cloudtrapTick(player);
@@ -67,21 +67,21 @@ public class TransformerCloudtrap extends TransformerJet {
 	}
 
 	@Override
-	public boolean onJump(EntityPlayer player) {
+	public boolean onJump(final EntityPlayer player) {
 		return !player.isSneaking();
 	}
 
 	@Override
-	public void updateMovement(EntityPlayer player, int altMode) {
+	public void updateMovement(final EntityPlayer player, final int altMode) {
 		TFMotionManager.motionJet(player, 140, 200, 50);
 	}
 
 	@Override
-	public void doNitroParticles(EntityPlayer player, int altMode) {
-		Random rand = new Random();
+	public void doNitroParticles(final EntityPlayer player, final int altMode) {
+		final Random rand = new Random();
 
 		for(int i = 0; i < 4; ++i) {
-			Vec3 side = TFVectorHelper.getBackSideCoords(player, 0.135F, i < 2, -2.5, true);
+			final Vec3 side = TFVectorHelper.getBackSideCoords(player, 0.135F, i < 2, -2.5, true);
 			player.worldObj.spawnParticle("flame", side.xCoord, side.yCoord + 0.25F, side.zCoord, (rand.nextFloat() - 0.5F) / 20, (rand.nextFloat() - 0.5F) / 20, (rand.nextFloat() - 0.5F) / 20);
 		}
 	}

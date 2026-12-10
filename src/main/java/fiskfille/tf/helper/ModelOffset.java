@@ -10,7 +10,7 @@ public class ModelOffset {
 
 	private final boolean initialized;
 
-	public ModelOffset(boolean init) {
+	public ModelOffset(final boolean init) {
 		initialized = init;
 	}
 

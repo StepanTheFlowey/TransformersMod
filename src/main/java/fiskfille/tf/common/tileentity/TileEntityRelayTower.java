@@ -52,10 +52,10 @@ public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmi
 		if(isValid(getBlockMetadata())) {
 			if(!worldObj.isRemote) {
 				if(chunkTicket == null) {
-					Ticket ticket = TFChunkManager.getTicketForChunk(ForcedChunk.fromTile(this));
+					final Ticket ticket = TFChunkManager.getTicketForChunk(ForcedChunk.fromTile(this));
 
 					if(ticket != null) {
-						SubTicket subTicket = SubTicket.fromTile(this);
+						final SubTicket subTicket = SubTicket.fromTile(this);
 						forceChunks(subTicket.assign(ticket));
 					}
 				}
@@ -64,7 +64,7 @@ public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmi
 				data.isPowered = energyTransfer > 0 || TFEnergyHelper.canPowerChainReach(this);
 				data.invertCurrent.clear();
 
-				for(Map.Entry<DimensionalCoords, Float> e : netEnergyTransfer.entrySet()) {
+				for(final Map.Entry<DimensionalCoords, Float> e : netEnergyTransfer.entrySet()) {
 					if(e.getValue() < 0) {
 						data.invertCurrent.add(e.getKey());
 					}
@@ -73,7 +73,7 @@ public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmi
 				data.serverTick();
 			}
 
-			TileData prevData = TFTileHelper.getTileData(new DimensionalCoords(this));
+			final TileData prevData = TFTileHelper.getTileData(new DimensionalCoords(this));
 
 			if(prevData instanceof TileDataRelay) {
 				data = new TileDataRelay((TileDataRelay) prevData);
@@ -86,11 +86,11 @@ public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmi
 		netEnergyTransfer.clear();
 	}
 
-	public float getNetTransfer(DimensionalCoords coords) {
+	public float getNetTransfer(final DimensionalCoords coords) {
 		return netEnergyTransfer.containsKey(coords) ? netEnergyTransfer.get(coords) : 0;
 	}
 
-	public boolean isValid(int metadata) {
+	public boolean isValid(final int metadata) {
 		return metadata < 4;
 	}
 
@@ -99,10 +99,10 @@ public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmi
 		AxisAlignedBB bounds = AxisAlignedBB.getBoundingBox(xCoord, yCoord, zCoord, xCoord + 1, yCoord + 1, zCoord + 1).addCoord(0, 1.25F, 0);
 
 		if(isValid(getBlockMetadata())) {
-			Set<ReceiverEntry> receivers = data.transmissionHandler.getReceivers();
+			final Set<ReceiverEntry> receivers = data.transmissionHandler.getReceivers();
 
-			for(ReceiverEntry entry : receivers) {
-				TileEntity tile = entry.getTile();
+			for(final ReceiverEntry entry : receivers) {
+				final TileEntity tile = entry.getTile();
 
 				if(tile != null) {
 					bounds = bounds.func_111270_a(tile.getRenderBoundingBox());
@@ -114,23 +114,23 @@ public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmi
 	}
 
 	@Override
-	public void readCustomNBT(NBTTagCompound nbt) {
+	public void readCustomNBT(final NBTTagCompound nbt) {
 		if(nbt.getBoolean("Base")) {
 			if(nbt.hasKey("ConfigDataTF", NBT.TAG_COMPOUND)) {
-				NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
+				final NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
 				data.transmissionHandler.readFromNBT(config);
 			}
 		}
 	}
 
 	@Override
-	public void writeCustomNBT(NBTTagCompound nbt) {
-		boolean base = isValid(getBlockMetadata());
+	public void writeCustomNBT(final NBTTagCompound nbt) {
+		final boolean base = isValid(getBlockMetadata());
 		nbt.setBoolean("Base", base);
 
 		if(base) {
 			if(!data.transmissionHandler.getReceivers().isEmpty()) {
-				NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
+				final NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
 				data.transmissionHandler.writeToNBT(config);
 				nbt.setTag("ConfigDataTF", config);
 			}
@@ -158,7 +158,7 @@ public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmi
 	}
 
 	@Override
-	public boolean canReceiveEnergy(TileEntity from) {
+	public boolean canReceiveEnergy(final TileEntity from) {
 		return isValid(getBlockMetadata());
 	}
 
@@ -178,14 +178,14 @@ public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmi
 	}
 
 	@Override
-	public float receiveEnergy(float amount, boolean simulate) {
+	public float receiveEnergy(float amount, final boolean simulate) {
 		amount = Math.min(amount, getTransmissionRate() - energyReceived);
 
 		if(amount <= 0) {
 			return 0;
 		}
 
-		float f = storage.add(amount, simulate);
+		final float f = storage.add(amount, simulate);
 
 		if(!simulate) {
 			energyTransfer += f;
@@ -196,14 +196,14 @@ public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmi
 	}
 
 	@Override
-	public float extractEnergy(float amount, boolean simulate) {
+	public float extractEnergy(float amount, final boolean simulate) {
 		amount = Math.min(amount, getTransmissionRate() - energyExtracted);
 
 		if(amount <= 0) {
 			return 0;
 		}
 
-		float f = storage.remove(amount, simulate);
+		final float f = storage.remove(amount, simulate);
 
 		if(!simulate) {
 			energyTransfer += f;
@@ -239,7 +239,7 @@ public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmi
 	}
 
 	@Override
-	public void forceChunks(SubTicket subTicket) {
+	public void forceChunks(final SubTicket subTicket) {
 		releaseChunks();
 		chunkTicket = subTicket.owner;
 		TFChunkManager.forceChunk(subTicket.owner, ForcedChunk.fromTile(this));
@@ -253,7 +253,7 @@ public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmi
 	}
 
 	@Override
-	public int[] getBaseOffsets(int metadata) {
+	public int[] getBaseOffsets(final int metadata) {
 		return new int[]{0, -metadata / 4, 0};
 	}
 }
