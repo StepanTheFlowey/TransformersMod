@@ -1,9 +1,9 @@
 package fiskfille.tf.helper;
 
-import com.google.common.collect.Lists;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IChatComponent;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public final class TFFormatHelper {
@@ -38,16 +38,11 @@ public final class TFFormatHelper {
 		return s;
 	}
 
-	public static String getConventionalName(final String s) {
-		final String s1 = s.replace(" ", "").replace("'", "").replace("/", "").replace("\\", "").replace("_", "").replace("-", "").replace("(", "").replace(")", "");
-		return s1.substring(0, 1).toLowerCase() + s1.substring(1);
-	}
-
 	public static String getUnconventionalName(String s) {
 		s = s.toLowerCase();
 
 		for(int i = 0; i < s.length(); ++i) {
-			if(i > 0 && s.charAt(i - 1) == '_' && i < s.length()) {
+			if(i > 0 && s.charAt(i - 1) == '_') {
 				s = s.substring(0, i) + s.substring(i, i + 1).toUpperCase() + s.substring(i + 1);
 			}
 		}
@@ -56,8 +51,8 @@ public final class TFFormatHelper {
 		return s.substring(0, 1).toUpperCase() + s.substring(1);
 	}
 
-	public static List<String> toString(final List<IChatComponent> list) {
-		final List<String> list1 = Lists.newArrayList();
+	public static ArrayList<String> toString(final List<IChatComponent> list) {
+		final ArrayList<String> list1 = new ArrayList<>();
 
 		for(final IChatComponent component : list) {
 			list1.add(component == null ? "" : component.getFormattedText());
