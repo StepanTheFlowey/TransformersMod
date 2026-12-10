@@ -23,7 +23,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
@@ -31,7 +30,6 @@ import net.minecraft.world.World;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
-import java.util.Iterator;
 import java.util.Map;
 import java.util.Random;
 import java.util.WeakHashMap;
@@ -39,10 +37,8 @@ import java.util.WeakHashMap;
 public final class TFRenderHelper {
 	private static final Minecraft mc = Minecraft.getMinecraft();
 	private static final RenderItem itemRender = new RenderItem();
-
-	private static float lastBrightnessX;
-	private static float lastBrightnessY;
-	private static final Map<EntityPlayer, Double> previousMotionY = new WeakHashMap<EntityPlayer, Double>();
+	private static final WeakHashMap<EntityPlayer, Double> previousMotionY = new WeakHashMap<>();
+	private static float lastBrightnessX, lastBrightnessY;
 
 	public static final int LIGHTING_LUMINOUS = 0xF0F0;
 
@@ -138,7 +134,7 @@ public final class TFRenderHelper {
 
 	public static double getMotionY(final EntityPlayer player) {
 		final double current = player == mc.thePlayer ? player.motionY : player.posY - player.prevPosY;
-		final double previous = previousMotionY.containsKey(player) ? previousMotionY.get(player) : 0.0;
+		final double previous = previousMotionY.getOrDefault(player, 0D);
 
 		return TFHelper.median(current, previous, ClientTickHandler.renderTick);
 	}
@@ -153,9 +149,9 @@ public final class TFRenderHelper {
 		final float f2 = -0.02F;
 		GL11.glPushMatrix();
 		GL11.glTranslatef(x, y, z);
-		GL11.glNormal3f(0.0F, 1.0F, 0.0F);
-		GL11.glRotatef(mc.thePlayer.rotationYaw + 180, 0.0F, 1.0F, 0.0F);
-		GL11.glRotatef(-mc.thePlayer.rotationPitch, 1.0F, 0.0F, 0.0F);
+		GL11.glNormal3f(0F, 1F, 0F);
+		GL11.glRotatef(mc.thePlayer.rotationYaw + 180F, 0F, 1F, 0F);
+		GL11.glRotatef(-mc.thePlayer.rotationPitch, 1F, 0F, 0F);
 		GL11.glScalef(-f2, -f2, f2);
 		GL11.glDisable(GL11.GL_LIGHTING);
 		GL11.glDepthMask(false);
@@ -201,7 +197,7 @@ public final class TFRenderHelper {
 
 		final IEnergyTransmitter transmitter = (IEnergyTransmitter) transmitterTile;
 		final TransmissionHandler transmissionHandler = transmitter.getTransmissionHandler();
-		boolean renderBeams = false;
+		boolean renderBeams;
 
 		if(transmitterTile instanceof TileEntityRelayTower) {
 			final TileEntityRelayTower relay = (TileEntityRelayTower) transmitterTile;
@@ -389,8 +385,8 @@ public final class TFRenderHelper {
 		final float[] secondary = hexToRGB(0x7BF2F8);
 		final double length = src.distanceTo(dst);
 
-		final Random rand = new Random(seed + mc.thePlayer.ticksExisted * 10);
-		final Random randPrev = new Random(seed + (mc.thePlayer.ticksExisted - 1) * 10);
+		final Random rand = new Random(seed + mc.thePlayer.ticksExisted * 10L);
+		final Random randPrev = new Random(seed + (mc.thePlayer.ticksExisted - 1) * 10L);
 
 		src = Vec3.createVectorHelper(0, 0, 0);
 
@@ -462,10 +458,8 @@ public final class TFRenderHelper {
 		final Map damagedBlocks = ObfuscationReflectionHelper.getPrivateValue(RenderGlobal.class, mc.renderGlobal, "damagedBlocks", "field_72738_E", "O");
 
 		if(!damagedBlocks.isEmpty()) {
-			final Iterator iterator = damagedBlocks.values().iterator();
-
-			while(iterator.hasNext()) {
-				final DestroyBlockProgress progress = (DestroyBlockProgress) iterator.next();
+			for(Object o : damagedBlocks.values()) {
+				final DestroyBlockProgress progress = (DestroyBlockProgress) o;
 
 				final int metadata = world.getBlockMetadata(progress.getPartialBlockX(), progress.getPartialBlockY(), progress.getPartialBlockZ());
 				final int[] offsets = TFTileHelper.getTileBaseOffsets(world.getTileEntity(x, y, z), metadata);
@@ -477,35 +471,6 @@ public final class TFRenderHelper {
 		}
 
 		return -1;
-	}
-
-	public static void renderBlock(final Block block, final IIcon icon, final RenderBlocks renderer) {
-		final Tessellator tessellator = Tessellator.instance;
-
-		tessellator.startDrawingQuads();
-		tessellator.setNormal(0.0F, -1.0F, 0.0F);
-		renderer.renderFaceYNeg(block, 0.0D, 0.0D, 0.0D, icon);
-		tessellator.draw();
-		tessellator.startDrawingQuads();
-		tessellator.setNormal(0.0F, 1.0F, 0.0F);
-		renderer.renderFaceYPos(block, 0.0D, 0.0D, 0.0D, icon);
-		tessellator.draw();
-		tessellator.startDrawingQuads();
-		tessellator.setNormal(0.0F, 0.0F, -1.0F);
-		renderer.renderFaceZNeg(block, 0.0D, 0.0D, 0.0D, icon);
-		tessellator.draw();
-		tessellator.startDrawingQuads();
-		tessellator.setNormal(0.0F, 0.0F, 1.0F);
-		renderer.renderFaceZPos(block, 0.0D, 0.0D, 0.0D, icon);
-		tessellator.draw();
-		tessellator.startDrawingQuads();
-		tessellator.setNormal(-1.0F, 0.0F, 0.0F);
-		renderer.renderFaceXNeg(block, 0.0D, 0.0D, 0.0D, icon);
-		tessellator.draw();
-		tessellator.startDrawingQuads();
-		tessellator.setNormal(1.0F, 0.0F, 0.0F);
-		renderer.renderFaceXPos(block, 0.0D, 0.0D, 0.0D, icon);
-		tessellator.draw();
 	}
 
 	public static void renderBlock(final Block block, final int meta, final RenderBlocks renderer) {
@@ -535,15 +500,6 @@ public final class TFRenderHelper {
 		tessellator.setNormal(1.0F, 0.0F, 0.0F);
 		renderer.renderFaceXPos(block, 0.0D, 0.0D, 0.0D, block.getIcon(5, meta));
 		tessellator.draw();
-	}
-
-	public static void renderBlockAllFaces(final RenderBlocks renderer, final Block block, final int x, final int y, final int z, final IIcon icon) {
-		renderer.renderFaceYNeg(block, x, y, z, icon);
-		renderer.renderFaceYPos(block, x, y, z, icon);
-		renderer.renderFaceZNeg(block, x, y, z, icon);
-		renderer.renderFaceZPos(block, x, y, z, icon);
-		renderer.renderFaceXNeg(block, x, y, z, icon);
-		renderer.renderFaceXPos(block, x, y, z, icon);
 	}
 
 	public static boolean shouldOverrideView(final EntityPlayer player) {
