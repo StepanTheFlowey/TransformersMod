@@ -16,7 +16,7 @@ import net.minecraftforge.fluids.FluidStack;
  */
 public final class TFHelper {
 	public static boolean isTransformer(final EntityLivingBase entity) {
-		return isTransformer(new ItemStack[]{entity.getEquipmentInSlot(4), entity.getEquipmentInSlot(3), entity.getEquipmentInSlot(2), entity.getEquipmentInSlot(1)});
+		return isTransformer(entity.getEquipmentInSlot(4), entity.getEquipmentInSlot(3), entity.getEquipmentInSlot(2), entity.getEquipmentInSlot(1));
 	}
 
 	public static boolean isTransformer(final ItemStack... itemstacks) {
@@ -128,7 +128,7 @@ public final class TFHelper {
 		return prev + (curr - prev) * partialTicks;
 	}
 
-	public static float getWidth(final EntityPlayer player) {
+	public static float getWidth() {
 		return 0.6F;
 	}
 
@@ -136,8 +136,8 @@ public final class TFHelper {
 		return 1.8F + getCameraYOffset(player);
 	}
 
-	public static float getScale(final EntityPlayer player) {
-		return 1;
+	public static float getScale() {
+		return 1F;
 	}
 
 	public static float getCameraYOffset(final EntityPlayer player) {
@@ -157,18 +157,18 @@ public final class TFHelper {
 			return true;
 		}
 
-		return !player.isEntityAlive() || (getTransformer(player) != null || TFData.PREV_TRANSFORMER.get(player) != null) && (getHeight(player) != player.height || getWidth(player) != player.width);
+		return !player.isEntityAlive() || (getTransformer(player) != null || TFData.PREV_TRANSFORMER.get(player) != null) && (getHeight(player) != player.height || getWidth() != player.width);
 	}
 
 	public static int blend(final int a, final int b, float ratio) {
-		if(ratio > 1.0F) {
-			ratio = 1.0F;
+		if(ratio > 1F) {
+			ratio = 1F;
 		}
-		else if(ratio < 0.0F) {
-			ratio = 0.0F;
+		else if(ratio < 0F) {
+			ratio = 0F;
 		}
 
-		final float iRatio = 1.0F - ratio;
+		final float iRatio = 1F - ratio;
 
 		final int aA = a >> 24 & 0xff;
 		final int aR = (a & 0xff0000) >> 16;

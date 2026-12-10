@@ -547,7 +547,7 @@ public final class TFRenderHelper {
 	}
 
 	public static boolean shouldOverrideView(final EntityPlayer player) {
-		return TFHelper.getHeight(player) != 1.8F || TFHelper.getScale(player) != 1;
+		return TFHelper.getHeight(player) != 1.8F || TFHelper.getScale() != 1;
 	}
 
 	public static boolean shouldOverrideThirdPersonDistance(final EntityPlayer player) {
