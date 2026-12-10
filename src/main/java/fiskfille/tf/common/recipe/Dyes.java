@@ -68,9 +68,7 @@ public class Dyes {
 	}
 
 	public Dyes invert() {
-		for(int i = 0; i < itemstacks.size(); ++i) {
-			final ItemStack itemstack = itemstacks.get(i);
-
+		for(final ItemStack itemstack : itemstacks) {
 			if(itemstack.getItem() == Items.dye) {
 				itemstack.setItemDamage(15 - itemstack.getItemDamage());
 			}
@@ -151,8 +149,6 @@ public class Dyes {
 	}
 
 	static {
-		Lists.newArrayList();
-
 		for(final Field field : Dyes.class.getFields()) {
 			final String s = field.getType().getName();
 
