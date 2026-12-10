@@ -90,7 +90,7 @@ public class MessageTileTrigger implements IMessage {
 		}
 	}
 
-	public static interface ITileDataCallback {
+	public interface ITileDataCallback {
 		/**
 		 * Called when a tile gets triggered
 		 *

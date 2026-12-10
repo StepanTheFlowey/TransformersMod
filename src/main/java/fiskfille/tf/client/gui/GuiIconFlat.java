@@ -46,7 +46,7 @@ public class GuiIconFlat extends GuiButtonFlat {
 		return callback.getHoverText(this);
 	}
 
-	public static interface IButtonRenderCallback {
+	public interface IButtonRenderCallback {
 		void render(GuiButton button, int mouseX, int mouseY);
 
 		List<String> getHoverText(GuiButton button);
