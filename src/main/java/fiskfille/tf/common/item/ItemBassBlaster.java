@@ -3,17 +3,10 @@ package fiskfille.tf.common.item;
 import fiskfille.tf.common.entity.EntityBassCharge;
 import fiskfille.tf.common.transformer.TransformerSubwoofer;
 import fiskfille.tf.helper.TFHelper;
-import net.minecraft.command.IEntitySelector;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.EnumAction;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
-
-import java.util.List;
 
 public class ItemBassBlaster extends Item {
 	public ItemBassBlaster() {
@@ -68,22 +61,7 @@ public class ItemBassBlaster extends Item {
 	}
 
 	@Override
-	public ItemStack onEaten(final ItemStack stack, final World world, final EntityPlayer player) {
-		return stack;
-	}
-
-	@Override
 	public int getMaxItemUseDuration(final ItemStack stack) {
 		return 72000;
-	}
-
-	@Override
-	public EnumAction getItemUseAction(final ItemStack stack) {
-		return EnumAction.none;
-	}
-
-	public List<Entity> getEntitiesNear(final World world, final double x, final double y, final double z, final float par4) {
-		final List<Entity> list = world.selectEntitiesWithinAABB(EntityLivingBase.class, AxisAlignedBB.getBoundingBox(x - par4, y - par4, z - par4, x + par4, y + par4, z + par4), IEntitySelector.selectAnything);
-		return list;
 	}
 }
