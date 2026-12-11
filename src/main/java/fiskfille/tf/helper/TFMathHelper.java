@@ -1,11 +1,11 @@
 package fiskfille.tf.helper;
 
-import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.util.MathHelper;
 
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -48,7 +48,7 @@ public final class TFMathHelper {
 	}
 
 	public static MapColor getClosestMapColor(final int color) {
-		final List<Integer> colors = Lists.newArrayList();
+		final ArrayList<Integer> colors = new ArrayList<>();
 
 		for(int i = 0; i < MapColor.mapColorArray.length; ++i) {
 			final MapColor mapColor = MapColor.mapColorArray[i];
@@ -72,7 +72,7 @@ public final class TFMathHelper {
 	}
 
 	public static int getClosestColor(final int color, final List<Integer> colors) {
-		final Map<Integer, Integer> distances = Maps.newHashMap();
+		final HashMap<Integer, Integer> distances = new HashMap<>();
 		final Color color1 = new Color(color);
 
 		for(final int color2 : colors) {
