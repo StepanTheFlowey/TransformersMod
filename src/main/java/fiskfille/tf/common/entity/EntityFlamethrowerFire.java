@@ -79,28 +79,25 @@ public class EntityFlamethrowerFire extends EntityThrowable {
 	}
 
 	public boolean setFire(final World world, int x, int y, int z, final int sideHit) {
-		if(sideHit == 0) {
-			--y;
-		}
-
-		if(sideHit == 1) {
-			++y;
-		}
-
-		if(sideHit == 2) {
-			--z;
-		}
-
-		if(sideHit == 3) {
-			++z;
-		}
-
-		if(sideHit == 4) {
-			--x;
-		}
-
-		if(sideHit == 5) {
-			++x;
+		switch(sideHit) {
+			case 0:
+				--y;
+				break;
+			case 1:
+				++y;
+				break;
+			case 2:
+				--z;
+				break;
+			case 3:
+				++z;
+				break;
+			case 4:
+				--x;
+				break;
+			case 5:
+				++x;
+				break;
 		}
 
 		if(world.isAirBlock(x, y, z)) {
