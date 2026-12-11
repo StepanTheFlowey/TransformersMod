@@ -15,7 +15,7 @@ import org.lwjgl.opengl.GL11;
 public class RenderDisplayStation extends TileEntitySpecialRenderer {
 	private final ModelDisplayStation model = new ModelDisplayStation();
 
-	public void render(final TileEntityDisplayStation tile, final double x, final double y, final double z, final float partialTicks) {
+	public void render(final TileEntityDisplayStation tile, final double x, final double y, final double z) {
 		int metadata = 0;
 
 		if(tile.getWorldObj() != null) {
@@ -23,9 +23,9 @@ public class RenderDisplayStation extends TileEntitySpecialRenderer {
 		}
 
 		GL11.glPushMatrix();
-		GL11.glTranslatef((float) x + 0.5F, (float) y + 1.5F, (float) z + 0.5F);
-		GL11.glScalef(1.0F, -1F, -1F);
-		GL11.glRotatef(metadata * 90, 0.0F, 1.0F, 0.0F);
+		GL11.glTranslated(x + 0.5D, y + 1.5D, z + 0.5D);
+		GL11.glScalef(1F, -1F, -1F);
+		GL11.glRotatef(metadata * 90, 0F, 1F, 0F);
 
 		if(metadata < 4) {
 			bindTexture(new ResourceLocation(TransformersMod.modid, "textures/models/tiles/display_station.png"));
@@ -77,7 +77,7 @@ public class RenderDisplayStation extends TileEntitySpecialRenderer {
 					entity.experience = -0.0085F;
 					entity.setInvisible(true);
 					entity.setDead();
-					entity.setLocationAndAngles(tile.xCoord + 0.5F, tile.yCoord, tile.zCoord + 0.5F, 0, 0);
+					entity.setLocationAndAngles(tile.xCoord + 0.5D, tile.yCoord, tile.zCoord + 0.5D, 0, 0);
 				}
 
 				if(entity != null) {
@@ -96,6 +96,6 @@ public class RenderDisplayStation extends TileEntitySpecialRenderer {
 
 	@Override
 	public void renderTileEntityAt(final TileEntity tileentity, final double d, final double d1, final double d2, final float f) {
-		render((TileEntityDisplayStation) tileentity, d, d1, d2, f);
+		render((TileEntityDisplayStation) tileentity, d, d1, d2);
 	}
 }
