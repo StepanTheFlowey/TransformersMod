@@ -22,11 +22,10 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
-import java.util.Queue;
 import java.util.concurrent.LinkedBlockingDeque;
 
 public class CommonProxy {
-	protected final Queue<Runnable> tasks = new LinkedBlockingDeque<Runnable>();
+	protected final LinkedBlockingDeque<Runnable> tasks = new LinkedBlockingDeque<>();
 
 	public void preInit() {
 		TFReflection.common();
@@ -67,10 +66,6 @@ public class CommonProxy {
 
 	public float getRenderTick() {
 		return 0;
-	}
-
-	public void queueTask(final Runnable task) {
-		tasks.add(task);
 	}
 
 	public void runTasks() {
