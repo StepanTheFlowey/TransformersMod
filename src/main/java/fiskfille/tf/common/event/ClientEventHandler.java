@@ -15,7 +15,6 @@ import fiskfille.tf.client.model.player.ModelBipedPartial;
 import fiskfille.tf.client.model.tools.ModelBoxPartial;
 import fiskfille.tf.client.model.tools.ModelRendererPartial;
 import fiskfille.tf.client.model.tools.ModelRendererTF;
-import fiskfille.tf.client.model.tools.MowzieModelRenderer;
 import fiskfille.tf.client.model.transformer.definition.TFModelRegistry;
 import fiskfille.tf.client.model.transformer.definition.TransformerModel;
 import fiskfille.tf.client.render.entity.player.RenderPlayerHand;
@@ -62,19 +61,17 @@ import net.minecraftforge.event.entity.PlaySoundAtEntityEvent;
 import org.lwjgl.opengl.GL11;
 
 import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 
-public class ClientEventHandler {
+public final class ClientEventHandler {
 	private final Minecraft mc = Minecraft.getMinecraft();
 
 	public final RenderPlayerHand renderHandInstance;
 	public boolean prevViewBobbing = mc.gameSettings.viewBobbing;
 
-	private final Map<EntityPlayer, Item> prevHelm = new HashMap<EntityPlayer, Item>();
-	private final Map<EntityPlayer, Item> prevChest = new HashMap<EntityPlayer, Item>();
-	private final Map<EntityPlayer, Item> prevLegs = new HashMap<EntityPlayer, Item>();
-	private final Map<EntityPlayer, Item> prevBoots = new HashMap<EntityPlayer, Item>();
+	private final HashMap<EntityPlayer, Item> prevHelm = new HashMap<>();
+	private final HashMap<EntityPlayer, Item> prevChest = new HashMap<>();
+	private final HashMap<EntityPlayer, Item> prevLegs = new HashMap<>();
+	private final HashMap<EntityPlayer, Item> prevBoots = new HashMap<>();
 
 	private double lastX;
 	private double lastY;
@@ -235,7 +232,7 @@ public class ClientEventHandler {
 					final Transformer transformer = TFHelper.getTransformerFromArmor(player, 2);
 					final RenderManager renderManager = RenderManager.instance;
 
-					GL11.glColor3f(1.0F, 1.0F, 1.0F);
+					GL11.glColor3f(1F, 1F, 1F);
 
 					// renderArrowsStuckInEntity(player, partialTicks); TODO
 
@@ -273,7 +270,7 @@ public class ClientEventHandler {
 									gameprofile = NBTUtil.func_152459_a(itemTag.getCompoundTag("SkullOwner"));
 								}
 								else if(itemTag.hasKey("SkullOwner", 8) && !StringUtils.isNullOrEmpty(itemTag.getString("SkullOwner"))) {
-									gameprofile = new GameProfile((UUID) null, itemTag.getString("SkullOwner"));
+									gameprofile = new GameProfile(null, itemTag.getString("SkullOwner"));
 								}
 							}
 
@@ -320,16 +317,10 @@ public class ClientEventHandler {
 						if(model != null) {
 							model.renderCape(player);
 
-							final ModelRenderer backside = model.getBody();
+							final ModelRendererTF backside = model.getBody();
 
 							if(backside != null) {
-								if(backside instanceof MowzieModelRenderer) {
-									final MowzieModelRenderer backsideMowzie = (MowzieModelRenderer) backside;
-									backsideMowzie.postRenderParentChain(0.0625F);
-								}
-								else {
-									backside.postRender(0.0625F);
-								}
+								backside.postRenderParentChain(0.0625F);
 							}
 							else {
 								modelBipedMain.bipedBody.postRender(0.0625F);
@@ -383,16 +374,10 @@ public class ClientEventHandler {
 
 						if(model != null) {
 							model.renderItem(player, heldItemStack);
-							final ModelRenderer lowerArm = model.getLowerArm();
+							final ModelRendererTF lowerArm = model.getLowerArm();
 
 							if(lowerArm != null) {
-								if(lowerArm instanceof MowzieModelRenderer) {
-									final MowzieModelRenderer arm = (MowzieModelRenderer) lowerArm;
-									arm.postRenderParentChain(0.0625F);
-								}
-								else {
-									lowerArm.postRender(0.0625F);
-								}
+								lowerArm.postRenderParentChain(0.0625F);
 							}
 							else {
 								modelBipedMain.bipedRightArm.postRender(0.0625F);
