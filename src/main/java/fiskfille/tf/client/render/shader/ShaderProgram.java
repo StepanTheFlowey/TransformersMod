@@ -13,15 +13,13 @@ import java.nio.ByteBuffer;
 import java.nio.FloatBuffer;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 public abstract class ShaderProgram {
 	private static final FloatBuffer MATRIX_BUFFER = BufferUtils.createFloatBuffer(16);
 
-	private static final List<ShaderProgram> PROGRAMS = new ArrayList<ShaderProgram>();
+	private static final ArrayList<ShaderProgram> PROGRAMS = new ArrayList<>();
 
-	private final Map<String, Integer> uniforms = new HashMap<String, Integer>();
+	private final HashMap<String, Integer> uniforms = new HashMap<>();
 
 	private final int programID;
 	private final int vertexShaderID;
@@ -152,17 +150,17 @@ public abstract class ShaderProgram {
 	}
 
 	public static int loadShader(final String resource, final int type) throws Exception {
-		String source = "";
+		final StringBuilder source = new StringBuilder();
 		final BufferedReader in = new BufferedReader(new InputStreamReader(ShaderProgram.class.getResourceAsStream("/assets/transformers/shaders/" + resource)));
 
 		String line;
 
 		while((line = in.readLine()) != null) {
-			source += line + "\n";
+			source.append(line).append('\n');
 		}
 
 		final int shaderID = OpenGlHelper.func_153195_b(type);
-		final byte[] bytes = source.getBytes();
+		final byte[] bytes = source.toString().getBytes();
 		final ByteBuffer buffer = BufferUtils.createByteBuffer(bytes.length).put(bytes);
 		buffer.flip();
 		OpenGlHelper.func_153169_a(shaderID, buffer);
