@@ -3,7 +3,6 @@ package fiskfille.tf.common.transformer.base;
 import fiskfille.tf.TransformersMod;
 import fiskfille.tf.client.model.transformer.definition.TFModelRegistry;
 import fiskfille.tf.client.model.transformer.definition.TransformerModel;
-import fiskfille.tf.config.TFConfig;
 import fiskfille.tf.helper.TFHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
@@ -78,10 +77,6 @@ public abstract class Transformer {
 
 	public boolean canJumpAsVehicle(final EntityPlayer player, final int altMode) {
 		return false;
-	}
-
-	public boolean canTransform(final EntityPlayer player) {
-		return TFConfig.canTransform(this);
 	}
 
 	public boolean hasStealthForce(final EntityPlayer player, final int altMode) {

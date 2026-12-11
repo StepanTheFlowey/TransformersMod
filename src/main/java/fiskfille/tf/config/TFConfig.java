@@ -46,8 +46,4 @@ public final class TFConfig {
 			canTransform.put(transformer, config.getBoolean("Can Transform As " + name, CATEGORY_TRANSFORMATION, true, "If false, you will not be able to transform as " + name + ". Useful for servers."));
 		}
 	}
-
-	public static boolean canTransform(final Transformer transformer) {
-		return transformer == null || TFConfig.canTransform.get(transformer);
-	}
 }
