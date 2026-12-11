@@ -65,8 +65,7 @@ public final class TFRenderHelper {
 
 	public static void setupRenderLayers(final Entity entity, final ItemStack itemstack, final ModelRenderer model) {
 		if(itemstack != null && itemstack.getItem() instanceof ItemTransformerArmor) {
-			final Transformer transformer = ((ItemTransformerArmor) itemstack.getItem()).getTransformer();
-			final TransformerModel tfModel = TFModelRegistry.getModel(transformer);
+			final TransformerModel tfModel = TFModelRegistry.getModel(((ItemTransformerArmor) itemstack.getItem()).getTransformer());
 
 			if(TFTextureHelper.isBoundTexture(TFTextureHelper.RES_ITEM_GLINT)) {
 				model.render(0.0625F);
@@ -77,17 +76,16 @@ public final class TFRenderHelper {
 
 				if(TFArmorDyeHelper.isDyed(itemstack)) {
 					final float[] primaryColor = TFRenderHelper.hexToRGB(TFArmorDyeHelper.getPrimaryColor(itemstack));
-					final float[] secondaryColor = TFRenderHelper.hexToRGB(TFArmorDyeHelper.getSecondaryColor(itemstack));
-
-					GL11.glColor4f(primaryColor[0], primaryColor[1], primaryColor[2], 1);
+					GL11.glColor3f(primaryColor[0], primaryColor[1], primaryColor[2]);
 					mc.getTextureManager().bindTexture(tfModel.getTexture(entity, "_primary"));
 					model.render(0.0625F);
 
-					GL11.glColor4f(secondaryColor[0], secondaryColor[1], secondaryColor[2], 1);
+					final float[] secondaryColor = TFRenderHelper.hexToRGB(TFArmorDyeHelper.getSecondaryColor(itemstack));
+					GL11.glColor3f(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
 					mc.getTextureManager().bindTexture(tfModel.getTexture(entity, "_secondary"));
 					model.render(0.0625F);
 
-					GL11.glColor4f(1, 1, 1, 1);
+					GL11.glColor3f(1F, 1F, 1F);
 					mc.getTextureManager().bindTexture(tfModel.getTexture(entity, "_base"));
 				}
 				else {
@@ -146,13 +144,13 @@ public final class TFRenderHelper {
 	public static void renderTag(final String s, final float x, final float y, final float z) {
 		final RenderManager renderManager = RenderManager.instance;
 		final FontRenderer fontrenderer = renderManager.getFontRenderer();
-		final float f2 = -0.02F;
 		GL11.glPushMatrix();
 		GL11.glTranslatef(x, y, z);
 		GL11.glNormal3f(0F, 1F, 0F);
 		GL11.glRotatef(mc.thePlayer.rotationYaw + 180F, 0F, 1F, 0F);
 		GL11.glRotatef(-mc.thePlayer.rotationPitch, 1F, 0F, 0F);
-		GL11.glScalef(-f2, -f2, f2);
+		final float scale = -0.02F;
+		GL11.glScalef(-scale, -scale, scale);
 		GL11.glDisable(GL11.GL_LIGHTING);
 		GL11.glDepthMask(false);
 		GL11.glEnable(GL11.GL_BLEND);
@@ -161,11 +159,11 @@ public final class TFRenderHelper {
 		GL11.glDisable(GL11.GL_TEXTURE_2D);
 		tessellator.startDrawingQuads();
 		final int i = fontrenderer.getStringWidth(s) / 2;
-		tessellator.setColorRGBA_F(0.0F, 0.0F, 0.0F, 0.25F);
-		tessellator.addVertex(-i - 1, -1.0D, 0.0D);
-		tessellator.addVertex(-i - 1, 8.0D, 0.0D);
-		tessellator.addVertex(i + 1, 8.0D, 0.0D);
-		tessellator.addVertex(i + 1, -1.0D, 0.0D);
+		tessellator.setColorRGBA_F(0F, 0F, 0F, 0.25F);
+		tessellator.addVertex(-i - 1, -1D, 0D);
+		tessellator.addVertex(-i - 1, 8D, 0D);
+		tessellator.addVertex(i + 1, 8D, 0D);
+		tessellator.addVertex(i + 1, -1D, 0D);
 		tessellator.draw();
 		GL11.glEnable(GL11.GL_TEXTURE_2D);
 		GL11.glDepthMask(true);
@@ -180,9 +178,9 @@ public final class TFRenderHelper {
 		final double d0 = dst.xCoord - src.xCoord;
 		final double d1 = dst.yCoord - src.yCoord;
 		final double d2 = dst.zCoord - src.zCoord;
-		final double d3 = MathHelper.sqrt_double(d0 * d0 + d2 * d2);
-		final float yaw = (float) (Math.atan2(d2, d0) * 180.0D / Math.PI) - 90.0F;
-		final float pitch = (float) -(Math.atan2(d1, d3) * 180.0D / Math.PI);
+		final double d3 = Math.sqrt(d0 * d0 + d2 * d2);
+		final double yaw = (Math.atan2(d2, d0) * 180D / Math.PI) - 90D;
+		final double pitch = -(Math.atan2(d1, d3) * 180D / Math.PI);
 		GL11.glRotated(-yaw, 0, 1, 0);
 		GL11.glRotated(pitch, 1, 0, 0);
 	}
@@ -248,13 +246,12 @@ public final class TFRenderHelper {
 					dstOffset = dstOffset1.addVector(0, 0, 0);
 				}
 
-				final IEnergyReceiver receiver = entry.getReceiver();
 				final DimensionalCoords coords = entry.getCoords();
-				Vec3 src = srcOffset.addVector(tile.xCoord + 0.5F, tile.yCoord + 0.5F, tile.zCoord + 0.5F);
-				Vec3 dst = dstOffset.addVector(coords.posX + 0.5F, coords.posY + 0.5F, coords.posZ + 0.5F);
+				Vec3 src = srcOffset.addVector(tile.xCoord + 0.5D, tile.yCoord + 0.5D, tile.zCoord + 0.5D);
+				Vec3 dst = dstOffset.addVector(coords.posX + 0.5D, coords.posY + 0.5D, coords.posZ + 0.5D);
 
 				if(!canReach) {
-					final double d = 1F / dst.distanceTo(src);
+					final double d = 1D / dst.distanceTo(src);
 					src = Vec3.createVectorHelper(src.xCoord + (dst.xCoord - src.xCoord) * d, src.yCoord + (dst.yCoord - src.yCoord) * d, src.zCoord + (dst.zCoord - src.zCoord) * d);
 					final MovingObjectPosition mop = TFEnergyHelper.rayTraceBlocks(tile.getWorldObj(), src, dst);
 
@@ -263,9 +260,9 @@ public final class TFRenderHelper {
 					}
 				}
 
-				final double x1 = 0.5F + srcOffset.xCoord;
-				final double y1 = 0.5F + srcOffset.yCoord;
-				final double z1 = 0.5F + srcOffset.zCoord;
+				final double x1 = 0.5D + srcOffset.xCoord;
+				final double y1 = 0.5D + srcOffset.yCoord;
+				final double z1 = 0.5D + srcOffset.zCoord;
 				final double deltaX = dst.xCoord - tile.xCoord;
 				final double deltaY = dst.yCoord - tile.yCoord;
 				final double deltaZ = dst.zCoord - tile.zCoord;
@@ -315,7 +312,7 @@ public final class TFRenderHelper {
 		final float[] parentPrimary = hexToRGB(primaryParentColor);
 		final float[] parentSecondary = hexToRGB(secondaryParentColor);
 
-		final double width = 1F / 16;
+		final double width = 1D / 16;
 		final double length = src.distanceTo(dst);
 		final int segments = MathHelper.floor_double(length * 8);
 
@@ -379,7 +376,7 @@ public final class TFRenderHelper {
 
 		GL11.glTranslated(-src.xCoord, -src.yCoord, -src.zCoord);
 		faceVec(dst, src);
-		GL11.glRotatef(90, 1, 0, 0);
+		GL11.glRotatef(90F, 1F, 0F, 0F);
 
 		final float[] primary = hexToRGB(0x57ABAF);
 		final float[] secondary = hexToRGB(0x7BF2F8);
