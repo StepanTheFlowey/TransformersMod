@@ -1,6 +1,5 @@
 package fiskfille.tf.client.model.tools;
 
-import com.google.common.collect.Lists;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import net.minecraft.client.model.ModelBase;
@@ -9,10 +8,9 @@ import org.lwjgl.opengl.GL11;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 
 public class ModelRendererTF extends MowzieModelRenderer {
-	private List<ModelRenderer> hideUntil = Lists.newArrayList();
+	private ArrayList<ModelRenderer> hideUntil = new ArrayList<>();
 
 	public ModelRendererTF(final ModelBase modelBase, final String name) {
 		super(modelBase, name);
@@ -91,12 +89,12 @@ public class ModelRendererTF extends MowzieModelRenderer {
 
 	protected void renderChildren(final float f) {
 		if(childModels != null) {
-			for(int i = 0; i < childModels.size(); ++i) {
-				final ModelRendererTF model = (ModelRendererTF) childModels.get(i);
-				List list = new ArrayList(hideUntil);
+			for(Object childModel : childModels) {
+				final ModelRendererTF model = (ModelRendererTF) childModel;
+				ArrayList list = new ArrayList(hideUntil);
 
 				if(hideUntil.contains(model)) {
-					list = Lists.newArrayList();
+					list = new ArrayList<>();
 				}
 
 				model.hideUntil = list;
@@ -110,9 +108,8 @@ public class ModelRendererTF extends MowzieModelRenderer {
 			hideUntil.clear();
 
 			if(childModels != null) {
-				for(int i = 0; i < childModels.size(); ++i) {
-					final ModelRendererTF model = (ModelRendererTF) childModels.get(i);
-					model.hideUntil();
+				for(Object childModel : childModels) {
+					((ModelRendererTF) childModel).hideUntil();
 				}
 			}
 
