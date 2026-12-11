@@ -15,14 +15,14 @@ import org.lwjgl.opengl.GL11;
 public class RenderCrystal extends TileEntitySpecialRenderer {
 	private final ModelCrystal model = new ModelCrystal();
 
-	public void render(final TileEntityCrystal tile, final double x, final double y, final double z, final float partialTicks) {
+	public void render(final TileEntityCrystal tile, final double x, final double y, final double z) {
 		final BlockEnergonCrystal block = (BlockEnergonCrystal) tile.getBlockType();
 		final Energon energon = block.getEnergonType();
 
 		GL11.glPushMatrix();
-		GL11.glTranslatef((float) x + 0.5F, (float) y + 0.5F, (float) z + 0.5F);
-		GL11.glScalef(1, -1F, -1F);
-		adjustRotation(tile, x, y, z, partialTicks);
+		GL11.glTranslated(x + 0.5D, y + 0.5D, z + 0.5D);
+		GL11.glScalef(1F, -1F, -1F);
+		adjustRotation(tile);
 
 		final float[] rgb = TFRenderHelper.hexToRGB(energon.getColor());
 		GL11.glColor4f(rgb[0], rgb[1], rgb[2], 0.5F);
@@ -59,29 +59,29 @@ public class RenderCrystal extends TileEntitySpecialRenderer {
 		GL11.glPopMatrix();
 	}
 
-	public void adjustRotation(final TileEntityCrystal tile, final double x, final double y, final double z, final float partialTicks) {
+	public void adjustRotation(final TileEntityCrystal tile) {
 		final int metadata = tile.getBlockMetadata();
 		final ForgeDirection dir = ForgeDirection.getOrientation(metadata).getOpposite();
 
 		if(dir == ForgeDirection.UP) {
-			GL11.glTranslatef(0, 1, 0);
-			GL11.glRotatef(180, 0, 0, 1);
+			GL11.glTranslatef(0F, 1F, 0F);
+			GL11.glRotatef(180F, 0F, 0F, 1F);
 		}
 		else if(dir == ForgeDirection.DOWN) {
-			GL11.glTranslatef(0, -1, 0);
+			GL11.glTranslatef(0F, -1F, 0F);
 		}
 		else {
 			final int[] rotations = {2, 0, 1, 3};
 
-			GL11.glTranslatef(0, 0.125F, 0);
-			GL11.glRotatef(90 * rotations[(metadata - 2) % 4], 0, 1, 0);
-			GL11.glRotatef(55, 1, 0, 0);
-			GL11.glTranslatef(0, -1, 0.36F);
+			GL11.glTranslatef(0F, 0.125F, 0F);
+			GL11.glRotatef(90 * rotations[(metadata - 2) % 4], 0F, 1F, 0F);
+			GL11.glRotatef(55F, 1F, 0F, 0F);
+			GL11.glTranslatef(0F, -1F, 0.36F);
 		}
 	}
 
 	@Override
 	public void renderTileEntityAt(final TileEntity tile, final double x, final double y, final double z, final float partialTicks) {
-		render((TileEntityCrystal) tile, x, y, z, partialTicks);
+		render((TileEntityCrystal) tile, x, y, z);
 	}
 }
