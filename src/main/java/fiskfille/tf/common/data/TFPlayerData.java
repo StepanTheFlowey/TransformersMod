@@ -1,12 +1,12 @@
 package fiskfille.tf.common.data;
 
-import com.google.common.collect.Maps;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IExtendedEntityProperties;
 
+import java.util.HashMap;
 import java.util.Map;
 
 public class TFPlayerData implements IExtendedEntityProperties {
@@ -19,7 +19,7 @@ public class TFPlayerData implements IExtendedEntityProperties {
 	}
 
 	private Map<TFData, Object> createDataMap() {
-		final Map<TFData, Object> map = Maps.newHashMap();
+		final Map<TFData, Object> map = new HashMap<>();
 
 		for(final TFData data : TFData.VALUES) {
 			map.put(data, data.defaultValue);
@@ -28,8 +28,7 @@ public class TFPlayerData implements IExtendedEntityProperties {
 		return map;
 	}
 
-	public void onUpdate() {
-	}
+	public void onUpdate() {}
 
 	@Override
 	public void saveNBTData(final NBTTagCompound compound) {
