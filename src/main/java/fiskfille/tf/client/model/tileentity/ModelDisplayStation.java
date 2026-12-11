@@ -3,162 +3,192 @@ package fiskfille.tf.client.model.tileentity;
 import fiskfille.tf.client.model.tools.ModelRendererBreakable;
 import fiskfille.tf.client.model.tools.MowzieModelBase;
 import fiskfille.tf.client.model.tools.MowzieModelRenderer;
-import net.minecraft.client.model.ModelRenderer;
 
 public class ModelDisplayStation extends MowzieModelBase {
-	public final MowzieModelRenderer shape1;
-	public final MowzieModelRenderer shape2;
-	public final MowzieModelRenderer shape28;
-	public final MowzieModelRenderer shape28_1;
-	public final MowzieModelRenderer shape28_2;
-	public final MowzieModelRenderer shape28_3;
-	public final MowzieModelRenderer shape3;
-	public final MowzieModelRenderer tool2_1;
-	public final MowzieModelRenderer shape10;
-	public final MowzieModelRenderer shape13;
-	public final MowzieModelRenderer shape14;
-	public final MowzieModelRenderer shape13_1;
-	public final MowzieModelRenderer shape3_1;
-	public final MowzieModelRenderer shape22;
-	public final MowzieModelRenderer shape4;
-	public final MowzieModelRenderer shape6;
-	public final MowzieModelRenderer shape6_1;
-	public final MowzieModelRenderer tool2_2;
-	public final MowzieModelRenderer tool2_3;
-	public final MowzieModelRenderer shape4_1;
-	public final MowzieModelRenderer shape6_2;
-	public final MowzieModelRenderer shape6_3;
-	public final MowzieModelRenderer tool1_1;
-	public final MowzieModelRenderer tool1_3;
-	public final MowzieModelRenderer tool1_2;
-	public final MowzieModelRenderer tool1_4;
-	public final MowzieModelRenderer tool1_5;
-	public final MowzieModelRenderer shape30;
-	public final MowzieModelRenderer shape30_1;
-	public final MowzieModelRenderer shape30_2;
-	public final MowzieModelRenderer shape30_3;
+	final MowzieModelRenderer shape1;
+	final MowzieModelRenderer shape2;
+	final MowzieModelRenderer shape28;
+	final MowzieModelRenderer shape28_1;
+	final MowzieModelRenderer shape28_2;
+	final MowzieModelRenderer shape28_3;
+	final MowzieModelRenderer shape3;
+	final MowzieModelRenderer tool2_1;
+	final MowzieModelRenderer shape10;
+	final MowzieModelRenderer shape13;
+	final MowzieModelRenderer shape14;
+	final MowzieModelRenderer shape13_1;
+	final MowzieModelRenderer shape3_1;
+	final MowzieModelRenderer shape22;
+	final MowzieModelRenderer shape4;
+	final MowzieModelRenderer shape6;
+	final MowzieModelRenderer shape6_1;
+	final MowzieModelRenderer tool2_2;
+	final MowzieModelRenderer tool2_3;
+	final MowzieModelRenderer shape4_1;
+	final MowzieModelRenderer shape6_2;
+	final MowzieModelRenderer shape6_3;
+	final MowzieModelRenderer tool1_1;
+	final MowzieModelRenderer tool1_3;
+	final MowzieModelRenderer tool1_2;
+	final MowzieModelRenderer tool1_4;
+	final MowzieModelRenderer tool1_5;
+	final MowzieModelRenderer shape30;
+	final MowzieModelRenderer shape30_1;
+	final MowzieModelRenderer shape30_2;
+	final MowzieModelRenderer shape30_3;
 
 	public ModelDisplayStation() {
-		textureWidth = 64;
-		textureHeight = 64;
+		textureWidth = textureHeight = 64;
+
 		shape6 = new ModelRendererBreakable(this, 6, 20);
 		shape6.setRotationPoint(1.0F, -0.5F, 0.0F);
 		shape6.addBox(0.0F, 0.0F, -1.0F, 3, 4, 1, 0.0F);
 		setRotateAngle(shape6, 0.0F, 0.3665191429188092F, 0.0F);
+
 		tool1_4 = new ModelRendererBreakable(this, 15, 37);
 		tool1_4.setRotationPoint(-5.1F, -0.3F, 0.2F);
 		tool1_4.addBox(-1.0F, -2.0F, -1.0F, 2, 5, 2, 0.0F);
 		setRotateAngle(tool1_4, -0.31869712141416456F, -0.36425021489121656F, -0.40980330836826856F);
+
 		shape10 = new ModelRendererBreakable(this, 15, 3);
 		shape10.setRotationPoint(-2.5F, -30.0F, -2.0F);
 		shape10.addBox(0.0F, 0.0F, -2.0F, 5, 3, 2, 0.0F);
 		setRotateAngle(shape10, 0.5759586531581287F, 0.0F, 0.0F);
+
 		shape22 = new ModelRendererBreakable(this, 0, 15);
 		shape22.setRotationPoint(-3.6F, -20.0F, -0.6F);
 		shape22.addBox(0.0F, -1.0F, -0.6F, 3, 2, 2, 0.0F);
 		setRotateAngle(shape22, 0.0F, 0.24434609527920614F, 0.0F);
+
 		tool1_3 = new ModelRendererBreakable(this, 15, 45);
 		tool1_3.setRotationPoint(-4.0F, 0.3F, 0.0F);
 		tool1_3.addBox(-5.0F, -0.5F, -0.5F, 5, 1, 1, 0.0F);
 		setRotateAngle(tool1_3, -0.27314402793711257F, -0.5009094953223726F, 1.2747884856566583F);
+
 		shape30 = new ModelRendererBreakable(this, 0, 0);
 		shape30.setRotationPoint(0.5F, -1.0F, 0.5F);
 		shape30.addBox(0.0F, 0.0F, 0.0F, 15, 1, 1, 0.0F);
+
 		shape3 = new ModelRendererBreakable(this, 0, 25);
 		shape3.setRotationPoint(2.5F, -15.5F, 0.0F);
 		shape3.addBox(0.0F, 0.0F, -2.0F, 3, 3, 2, 0.0F);
 		setRotateAngle(shape3, 0.0F, 0.5235987755982988F, 0.0F);
+
 		tool1_5 = new ModelRendererBreakable(this, 24, 40);
 		tool1_5.setRotationPoint(0.0F, 3.0F, 0.0F);
 		tool1_5.addBox(-0.5F, -0.5F, -0.5F, 1, 3, 1, 0.0F);
+
 		shape2 = new ModelRendererBreakable(this, 0, 30);
 		shape2.setRotationPoint(7.0F, 0.0F, 14.0F);
 		shape2.addBox(-2.5F, -30.0F, -2.0F, 5, 30, 2, 0.0F);
+
 		shape1 = new ModelRendererBreakable(this, 0, 48);
 		shape1.setRotationPoint(-7.0F, 22.5F, -7.0F);
 		shape1.addBox(0.0F, 0.0F, 0.0F, 14, 2, 14, 0.0F);
+
 		shape3_1 = new ModelRendererBreakable(this, 0, 25);
 		shape3_1.mirror = true;
 		shape3_1.setRotationPoint(-2.5F, -15.5F, 0.0F);
 		shape3_1.addBox(-3.0F, 0.0F, -2.0F, 3, 3, 2, 0.0F);
 		setRotateAngle(shape3_1, 0.0F, -0.5235987755982988F, 0.0F);
+
 		shape28 = new ModelRendererBreakable(this, 0, 8);
 		shape28.setRotationPoint(-1.0F, -2.0F, -1.0F);
 		shape28.addBox(0.0F, -0.5F, 0.0F, 2, 4, 2, 0.0F);
+
 		shape30_1 = new ModelRendererBreakable(this, 0, 0);
 		shape30_1.setRotationPoint(0.5F, -1.0F, 0.5F);
 		shape30_1.addBox(0.0F, 0.0F, 0.0F, 13, 1, 1, 0.0F);
 		setRotateAngle(shape30_1, 0.0F, 1.5707963267948966F, 0.0F);
+
 		shape4 = new ModelRendererBreakable(this, 0, 19);
 		shape4.setRotationPoint(3.0F, 0.0F, 0.0F);
 		shape4.addBox(0.0F, -0.5F, -2.0F, 1, 4, 2, 0.0F);
 		setRotateAngle(shape4, 0.0F, 0.5061454830783556F, 0.0F);
+
 		shape6_3 = new ModelRendererBreakable(this, 10, 25);
 		shape6_3.setRotationPoint(-1.0F, -0.5F, -2.0F);
 		shape6_3.addBox(-2.0F, 0.0F, -1.0F, 2, 4, 1, 0.0F);
 		setRotateAngle(shape6_3, 0.0F, -2.0245819323134224F, 0.0F);
+
 		shape30_3 = new ModelRendererBreakable(this, 0, 0);
 		shape30_3.setRotationPoint(0.5F, -1.0F, 0.5F);
 		shape30_3.addBox(0.0F, 0.0F, 0.0F, 13, 1, 1, 0.0F);
 		setRotateAngle(shape30_3, 0.0F, 1.5707963267948966F, 0.0F);
+
 		shape28_2 = new ModelRendererBreakable(this, 0, 8);
 		shape28_2.mirror = true;
 		shape28_2.setRotationPoint(13.0F, -2.0F, 13.0F);
 		shape28_2.addBox(0.0F, -0.5F, 0.0F, 2, 4, 2, 0.0F);
+
 		shape30_2 = new ModelRendererBreakable(this, 0, 0);
 		shape30_2.setRotationPoint(0.5F, -1.0F, 0.5F);
 		shape30_2.addBox(0.0F, 0.0F, 0.0F, 15, 1, 1, 0.0F);
+
 		shape4_1 = new ModelRendererBreakable(this, 0, 19);
 		shape4_1.setRotationPoint(-3.0F, 0.0F, 0.0F);
 		shape4_1.addBox(-1.0F, -0.5F, -2.0F, 1, 4, 2, 0.0F);
 		setRotateAngle(shape4_1, 0.0F, -0.5061454830783556F, 0.0F);
+
 		tool1_2 = new ModelRendererBreakable(this, 29, 40);
 		tool1_2.setRotationPoint(-5.0F, 0.0F, 0.0F);
 		tool1_2.addBox(0.0F, -1.0F, -1.0F, 2, 2, 2, 0.0F);
 		setRotateAngle(tool1_2, 0.593411945678072F, 0.0F, 0.0F);
+
 		shape6_1 = new ModelRendererBreakable(this, 10, 25);
 		shape6_1.setRotationPoint(1.0F, -0.5F, -2.0F);
 		shape6_1.addBox(0.0F, 0.0F, -1.0F, 2, 4, 1, 0.0F);
 		setRotateAngle(shape6_1, 0.0F, 2.0245819323134224F, 0.0F);
+
 		shape28_1 = new ModelRendererBreakable(this, 0, 8);
 		shape28_1.mirror = true;
 		shape28_1.setRotationPoint(13.0F, -2.0F, -1.0F);
 		shape28_1.addBox(0.0F, -0.5F, 0.0F, 2, 4, 2, 0.0F);
+
 		shape13_1 = new ModelRendererBreakable(this, 17, 21);
 		shape13_1.setRotationPoint(-2.5F, -12.0F, -1.0F);
 		shape13_1.addBox(0.0F, 0.0F, -1.0F, 1, 13, 2, 0.0F);
 		setRotateAngle(shape13_1, 0.0F, 0.0F, 0.3490658503988659F);
+
 		tool2_1 = new ModelRendererBreakable(this, 15, 45);
 		tool2_1.setRotationPoint(2.5F, -29.1F, 0.0F);
 		tool2_1.addBox(0.0F, 0.0F, -1.0F, 5, 1, 1, 0.0F);
 		setRotateAngle(tool2_1, -0.05235987755982988F, 0.10471975511965977F, -0.08726646259971647F);
+
 		tool2_2 = new ModelRendererBreakable(this, 15, 37);
 		tool2_2.setRotationPoint(5.0F, -0.4F, -0.5F);
 		tool2_2.addBox(-1.0F, -2.0F, -1.0F, 2, 5, 2, 0.0F);
 		setRotateAngle(tool2_2, -0.06981317007977318F, -0.10471975511965977F, -0.15707963267948966F);
+
 		tool2_3 = new ModelRendererBreakable(this, 24, 40);
 		tool2_3.setRotationPoint(0.0F, 3.0F, 0.0F);
 		tool2_3.addBox(-0.5F, -0.5F, -0.5F, 1, 3, 1, 0.0F);
+
 		shape28_3 = new ModelRendererBreakable(this, 0, 8);
 		shape28_3.setRotationPoint(-1.0F, -2.0F, 13.0F);
 		shape28_3.addBox(0.0F, -0.5F, 0.0F, 2, 4, 2, 0.0F);
+
 		shape14 = new ModelRendererBreakable(this, 24, 24);
 		shape14.setRotationPoint(-2.5F, -12.0F, -2.0F);
 		shape14.addBox(0.0F, 0.0F, 0.0F, 5, 13, 2, 0.0F);
 		setRotateAngle(shape14, -0.15707963267948966F, 0.0F, 0.0F);
+
 		shape13 = new ModelRendererBreakable(this, 17, 21);
 		shape13.mirror = true;
 		shape13.setRotationPoint(2.5F, -12.0F, -1.0F);
 		shape13.addBox(-1.0F, 0.0F, -1.0F, 1, 13, 2, 0.0F);
 		setRotateAngle(shape13, 0.0F, 0.0F, -0.3490658503988659F);
+
 		tool1_1 = new ModelRendererBreakable(this, 15, 45);
 		tool1_1.setRotationPoint(0.0F, 0.0F, 0.4F);
 		tool1_1.addBox(-4.5F, -0.5F, -0.5F, 5, 1, 1, 0.0F);
 		setRotateAngle(tool1_1, 0.091106186954104F, -0.136659280431156F, -0.27314402793711257F);
+
 		shape6_2 = new ModelRendererBreakable(this, 6, 20);
 		shape6_2.setRotationPoint(-1.0F, -0.5F, 0.0F);
 		shape6_2.addBox(-3.0F, 0.0F, -1.0F, 3, 4, 1, 0.0F);
 		setRotateAngle(shape6_2, 0.0F, -0.3665191429188092F, 0.0F);
+
 		shape4.addChild(shape6);
 		tool1_3.addChild(tool1_4);
 		shape2.addChild(shape10);
@@ -196,12 +226,5 @@ public class ModelDisplayStation extends MowzieModelBase {
 	public void render() {
 		setToInitPose();
 		shape1.render(0.0625F);
-	}
-
-	@Override
-	public void setRotateAngle(final ModelRenderer modelRenderer, final float x, final float y, final float z) {
-		modelRenderer.rotateAngleX = x;
-		modelRenderer.rotateAngleY = y;
-		modelRenderer.rotateAngleZ = z;
 	}
 }
