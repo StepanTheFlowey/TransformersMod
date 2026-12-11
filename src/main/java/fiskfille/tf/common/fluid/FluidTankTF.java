@@ -1,6 +1,5 @@
 package fiskfille.tf.common.fluid;
 
-import com.google.common.collect.Lists;
 import cpw.mods.fml.common.network.ByteBufUtils;
 import fiskfille.tf.TransformersAPI;
 import fiskfille.tf.common.energon.Energon;
@@ -15,7 +14,7 @@ import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidTank;
 
-import java.util.List;
+import java.util.ArrayList;
 import java.util.Map;
 
 import static net.minecraft.util.EnumChatFormatting.*;
@@ -94,16 +93,14 @@ public class FluidTankTF extends FluidTank {
 		return fluidUsage;
 	}
 
-	public int calculateUsage() {
+	public void calculateUsage() {
 		final int amount = getFluidAmount();
 		fluidUsage = amount - lastFluidAmount;
 		lastFluidAmount = amount;
-
-		return fluidUsage;
 	}
 
-	public List<IChatComponent> format() {
-		final List<IChatComponent> list = Lists.newArrayList();
+	public ArrayList<IChatComponent> format() {
+		final ArrayList<IChatComponent> list = new ArrayList<>();
 		final FluidStack stack = getFluid();
 
 		if(stack != null && stack.amount > 0) {
