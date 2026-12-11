@@ -5,14 +5,11 @@ import fiskfille.tf.client.model.transformer.definition.TFModelRegistry;
 import fiskfille.tf.client.model.transformer.definition.TransformerModel;
 import fiskfille.tf.client.model.transformer.vehicle.ModelVehicleBase;
 import fiskfille.tf.common.transformer.base.Transformer;
-import net.minecraft.client.Minecraft;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.client.IItemRenderer;
 import org.lwjgl.opengl.GL11;
 
 public class RenderItemDisplayVehicle implements IItemRenderer {
-	private static final Minecraft mc = Minecraft.getMinecraft();
-
 	public TransformerModel getModelFromMetadata(final int metadata) {
 		final Transformer transformer = TransformersAPI.getTransformers().get(metadata);
 
@@ -35,8 +32,7 @@ public class RenderItemDisplayVehicle implements IItemRenderer {
 
 	@Override
 	public void renderItem(final ItemRenderType type, final ItemStack item, final Object... data) {
-		final TransformerModel model = getModelFromMetadata(item.getItemDamage());
-		final ModelVehicleBase vehicleModel = model.getVehicleModel();
+		final ModelVehicleBase vehicleModel = getModelFromMetadata(item.getItemDamage()).getVehicleModel();
 
 		if(type == ItemRenderType.EQUIPPED_FIRST_PERSON) {
 			GL11.glPushMatrix();
@@ -45,8 +41,6 @@ public class RenderItemDisplayVehicle implements IItemRenderer {
 			GL11.glRotatef(10, 0, 0, 1);
 			GL11.glTranslatef(-0.7F, -2.1F, 0.2F);
 
-			final float scale = 1;
-			GL11.glScalef(scale, scale, scale);
 			vehicleModel.renderDisplayVehicle(item);
 			GL11.glPopMatrix();
 		}
@@ -69,8 +63,6 @@ public class RenderItemDisplayVehicle implements IItemRenderer {
 			GL11.glRotatef(0, 0, 0, 1);
 			GL11.glTranslatef(0, -1, 0);
 
-			final float scale = 1;
-			GL11.glScalef(scale, scale, scale);
 			vehicleModel.renderDisplayVehicle(item);
 			GL11.glPopMatrix();
 		}
