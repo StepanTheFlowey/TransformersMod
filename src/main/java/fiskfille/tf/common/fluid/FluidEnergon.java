@@ -1,6 +1,5 @@
 package fiskfille.tf.common.fluid;
 
-import com.google.common.collect.Maps;
 import fiskfille.tf.TransformersAPI;
 import fiskfille.tf.common.energon.Energon;
 import fiskfille.tf.common.energon.IEnergon;
@@ -14,6 +13,7 @@ import net.minecraft.util.IIcon;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidStack;
 
+import java.util.HashMap;
 import java.util.Map;
 
 public class FluidEnergon extends Fluid {
@@ -50,7 +50,7 @@ public class FluidEnergon extends Fluid {
 
 	public static FluidStack create(final Energon energon, final int amount) {
 		final FluidStack stack = new FluidStack(TFFluids.energon, amount);
-		final Map<String, Float> ratios = Maps.newHashMap();
+		final HashMap<String, Float> ratios = new HashMap<>();
 
 		for(final Energon energon1 : TransformersAPI.getEnergonTypes()) {
 			ratios.put(energon1.getId(), energon.getId().equals(energon1.getId()) ? 1.0F : 0);
@@ -62,14 +62,14 @@ public class FluidEnergon extends Fluid {
 	}
 
 	public static void merge(final FluidStack stack1, final FluidStack stack2, final int amount) {
-		Map<String, Float> ratios1 = getRatios(stack1);
-		final Map<String, Float> ratios2 = getRatios(stack2);
+		HashMap<String, Float> ratios1 = getRatios(stack1);
+		final HashMap<String, Float> ratios2 = getRatios(stack2);
 
 		if(stack1.amount == 0) {
 			ratios1 = ratios2;
 		}
 		else {
-			for(final Map.Entry<String, Float> e : ratios1.entrySet()) {
+			for(final HashMap.Entry<String, Float> e : ratios1.entrySet()) {
 				final float f = (float) amount / stack1.amount;
 				e.setValue(e.getValue() * (1 - f) + ratios2.get(e.getKey()) * f);
 			}
@@ -97,10 +97,10 @@ public class FluidEnergon extends Fluid {
 		calculateLiquidColor(stack);
 	}
 
-	public static Map<String, Float> getRatios(final FluidStack stack) {
+	public static HashMap<String, Float> getRatios(final FluidStack stack) {
 		refreshNBT(stack);
-		final Map<String, Float> map = Maps.newHashMap();
 
+		final HashMap<String, Float> map = new HashMap<>();
 		final NBTTagCompound nbttagcompound = stack.tag.getCompoundTag("Ratio");
 
 		for(final Energon energon : TransformersAPI.getEnergonTypes()) {
@@ -110,32 +110,11 @@ public class FluidEnergon extends Fluid {
 		return map;
 	}
 
-	public static void setRatio(final FluidStack stack, final String name, final float ratio) {
-		refreshNBT(stack);
-		final NBTTagCompound nbttagcompound = stack.tag.getCompoundTag("Ratio");
-		nbttagcompound.setFloat(name, ratio);
-		stack.tag.setTag("Ratio", nbttagcompound);
-
-		calculateLiquidColor(stack);
-	}
-
-	public static float getRatio(final FluidStack stack, final String name) {
-		refreshNBT(stack);
-		Maps.newHashMap();
-		final NBTTagCompound nbttagcompound = stack.tag.getCompoundTag("Ratio");
-
-		if(nbttagcompound.hasKey(name)) {
-			return nbttagcompound.getFloat(name);
-		}
-
-		return 0;
-	}
-
-	public static int calculateLiquidColor(final FluidStack stack) {
-		final Map<String, Float> ratios = getRatios(stack);
+	public static void calculateLiquidColor(final FluidStack stack) {
+		final HashMap<String, Float> ratios = getRatios(stack);
 		int liquidColor = -1;
 
-		for(final Map.Entry<String, Float> e : ratios.entrySet()) {
+		for(final HashMap.Entry<String, Float> e : ratios.entrySet()) {
 			final Energon energon = TransformersAPI.getEnergonTypeByName(e.getKey());
 
 			if(energon != null) {
@@ -149,8 +128,6 @@ public class FluidEnergon extends Fluid {
 		}
 
 		setLiquidColor(stack, liquidColor);
-
-		return liquidColor;
 	}
 
 	public static void setLiquidColor(final FluidStack stack, final int color) {
