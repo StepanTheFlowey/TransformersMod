@@ -50,7 +50,6 @@ public class MessageUpdateArmor implements IMessage {
 				final Entity entity = player.worldObj.getEntityByID(message.id);
 
 				if(entity instanceof EntityPlayer) {
-					final EntityPlayer player1 = (EntityPlayer) entity;
 					player.inventory.armorInventory[slot] = itemstack;
 				}
 			}
