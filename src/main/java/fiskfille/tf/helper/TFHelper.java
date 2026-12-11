@@ -136,10 +136,6 @@ public final class TFHelper {
 		return 1.8F + getCameraYOffset(player);
 	}
 
-	public static float getScale() {
-		return 1F;
-	}
-
 	public static float getCameraYOffset(final EntityPlayer player) {
 		final Transformer transformer = TFHelper.getTransformer(player);
 
