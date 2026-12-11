@@ -4,12 +4,10 @@ import fiskfille.tf.TransformersMod;
 import fiskfille.tf.client.model.item.ModelVurpsSniper;
 import fiskfille.tf.common.data.TFDataManager;
 import net.minecraft.client.Minecraft;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.IItemRenderer;
-
 import org.lwjgl.opengl.GL11;
 
 public class RenderItemVurpsSniper implements IItemRenderer {
@@ -32,7 +30,7 @@ public class RenderItemVurpsSniper implements IItemRenderer {
 		if(type == ItemRenderType.EQUIPPED_FIRST_PERSON) {
 			GL11.glPushMatrix();
 
-			if((Entity) data[1] instanceof EntityPlayer) {
+			if(data[1] instanceof EntityPlayer) {
 				final int i = TFDataManager.getZoomTimer((EntityPlayer) data[1]);
 
 				if(i == 7) {
