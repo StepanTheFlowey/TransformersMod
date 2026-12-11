@@ -34,12 +34,10 @@ import net.minecraftforge.event.world.WorldEvent;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
-public class CommonEventHandler {
-	private final List<EntityPlayer> playersNotSunc = new ArrayList<EntityPlayer>();
-	private final Map<EntityPlayer, Boolean> prevFlying = new HashMap<EntityPlayer, Boolean>();
+public final class CommonEventHandler {
+	private final ArrayList<EntityPlayer> playersNotSunc = new ArrayList<>();
+	private final HashMap<EntityPlayer, Boolean> prevFlying = new HashMap<>();
 
 	@SubscribeEvent
 	public void onHit(final LivingAttackEvent event) {
@@ -224,7 +222,7 @@ public class CommonEventHandler {
 			}
 
 			if(!player.worldObj.isRemote) {
-				if(playersNotSunc.size() > 0 && playersNotSunc.contains(player)) {
+				if(!playersNotSunc.isEmpty() && playersNotSunc.contains(player)) {
 					TFDataManager.updatePlayerWithServerInfo(player);
 					playersNotSunc.remove(player);
 				}
