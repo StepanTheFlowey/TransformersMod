@@ -16,9 +16,7 @@ public class EnergyStorageInventory extends EnergyStorage {
 
 	@Override
 	public EnergyStorageInventory copy() {
-		final EnergyStorageInventory storage = new EnergyStorageInventory(tile, energyInventory);
-
-		return storage;
+		return new EnergyStorageInventory(tile, energyInventory);
 	}
 
 	@Override
@@ -125,17 +123,5 @@ public class EnergyStorageInventory extends EnergyStorage {
 	public void setUsage(final float usage) {
 		energyUsage = usage;
 		lastEnergy = getEnergy();
-	}
-
-	@Override
-	public float getUsage() {
-		return energyUsage;
-	}
-
-	@Override
-	public float calculateUsage() {
-		energyUsage = energy - lastEnergy;
-		lastEnergy = energy;
-		return energyUsage;
 	}
 }

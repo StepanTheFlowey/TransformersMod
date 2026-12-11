@@ -17,9 +17,7 @@ public class EnergyStorageRelay extends EnergyStorage {
 
 	@Override
 	public EnergyStorageRelay copy() {
-		final EnergyStorageRelay storage = new EnergyStorageRelay(relay);
-
-		return storage;
+		return new EnergyStorageRelay(relay);
 	}
 
 	@Override
@@ -104,16 +102,9 @@ public class EnergyStorageRelay extends EnergyStorage {
 	}
 
 	@Override
-	public float getUsage() {
-		return energyUsage;
-	}
-
-	@Override
-	public float calculateUsage() {
+	public void calculateUsage() {
 		final float energy = getEnergy();
 		energyUsage = energy - lastEnergy;
 		lastEnergy = energy;
-
-		return energyUsage;
 	}
 }

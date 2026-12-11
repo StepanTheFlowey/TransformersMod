@@ -11,14 +11,17 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.Constants.NBT;
 
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 
 /**
  * Handles all receivers this transmitter is transmitting to
  */
 public class TransmissionHandler {
-	private final Set<ReceiverEntry> receivers = new HashSet<ReceiverEntry>();
-	private final Queue<ReceiverEntry> queuedReceivers = new ArrayDeque<ReceiverEntry>();
+	private final HashSet<ReceiverEntry> receivers = new HashSet<>();
+	private final ArrayDeque<ReceiverEntry> queuedReceivers = new ArrayDeque<>();
 
 	private NetworkEntry owner;
 	private boolean needsUpdate = false;
@@ -74,7 +77,7 @@ public class TransmissionHandler {
 			needsUpdate = true;
 		}
 
-		while(queuedReceivers.size() > 0) {
+		while(!queuedReceivers.isEmpty()) {
 			final ReceiverEntry receiver = queuedReceivers.poll();
 			needsUpdate |= processQueue(world, receiver);
 		}
@@ -106,11 +109,8 @@ public class TransmissionHandler {
 	}
 
 	public void kill() {
-		for(final Iterator<ReceiverEntry> iterator = receivers.iterator(); iterator.hasNext(); ) {
-			final ReceiverEntry entry = iterator.next();
-			final IEnergyReceiver receiver = entry.getReceiver();
-
-			receiver.getReceiverHandler().remove(owner);
+		for(final ReceiverEntry entry : receivers) {
+			entry.getReceiver().getReceiverHandler().remove(owner);
 		}
 	}
 
@@ -219,7 +219,7 @@ public class TransmissionHandler {
 		needsUpdate = true;
 	}
 
-	public Set<ReceiverEntry> getReceivers() {
+	public HashSet<ReceiverEntry> getReceivers() {
 		return receivers;
 	}
 

@@ -1,6 +1,5 @@
 package fiskfille.tf.common.energon.power;
 
-import com.google.common.collect.Lists;
 import fiskfille.tf.helper.TFFormatHelper;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.nbt.NBTTagCompound;
@@ -9,7 +8,7 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.ChatStyle;
 import net.minecraft.util.IChatComponent;
 
-import java.util.List;
+import java.util.ArrayList;
 
 import static net.minecraft.util.EnumChatFormatting.*;
 
@@ -103,19 +102,18 @@ public class EnergyStorage {
 		return energyUsage;
 	}
 
-	public float calculateUsage() {
+	public void calculateUsage() {
 		energyUsage = energy - lastEnergy;
 		lastEnergy = energy;
-		return energyUsage;
 	}
 
-	public List<IChatComponent> format() {
-		final List<IChatComponent> list = Lists.newArrayList();
+	public ArrayList<IChatComponent> format() {
+		final ArrayList<IChatComponent> list = new ArrayList<>();
 		final float usage = getUsage();
 
 		final IChatComponent gain = new ChatComponentText("+").setChatStyle(new ChatStyle().setColor(GREEN));
 		final IChatComponent loss = new ChatComponentText("-").setChatStyle(new ChatStyle().setColor(RED));
-		final IChatComponent rate = new ChatComponentText(TFFormatHelper.formatNumberPrecise(Math.abs(usage)) + "");
+		final IChatComponent rate = new ChatComponentText(TFFormatHelper.formatNumberPrecise(Math.abs(usage)));
 		IChatComponent prefix = new ChatComponentText("").setChatStyle(new ChatStyle().setColor(GRAY));
 		prefix = usage > 0 ? gain : usage < 0 ? loss : prefix;
 
