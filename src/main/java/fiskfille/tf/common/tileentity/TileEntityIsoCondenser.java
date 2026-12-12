@@ -1,6 +1,5 @@
 package fiskfille.tf.common.tileentity;
 
-import com.google.common.collect.Maps;
 import fiskfille.tf.common.data.tile.TileData;
 import fiskfille.tf.common.data.tile.TileDataEnergyContainer;
 import fiskfille.tf.common.energon.Energon;
@@ -15,19 +14,19 @@ import net.minecraft.util.MathHelper;
 import net.minecraftforge.common.util.Constants.NBT;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import java.util.Map;
+import java.util.HashMap;
 
 public class TileEntityIsoCondenser extends TileEntityMachine implements IEnergyContainer {
 	public TileDataEnergyContainer data = new TileDataEnergyContainer(8000);
-	public final Map<ForgeDirection, Block> providers = Maps.newHashMap();
-	public final Map<ForgeDirection, Float> animationTimer = Maps.newHashMap();
-	public final Map<ForgeDirection, Float> prevAnimationTimer = Maps.newHashMap();
+	public final HashMap<ForgeDirection, Block> providers = new HashMap<>();
+	public final HashMap<ForgeDirection, Float> animationTimer = new HashMap<>();
+	public final HashMap<ForgeDirection, Float> prevAnimationTimer = new HashMap<>();
 
 	@Override
 	public void updateEntity() {
 		super.updateEntity();
 
-		for(final Map.Entry<ForgeDirection, Float> e : animationTimer.entrySet()) {
+		for(final HashMap.Entry<ForgeDirection, Float> e : animationTimer.entrySet()) {
 			prevAnimationTimer.put(e.getKey(), e.getValue());
 		}
 
@@ -58,9 +57,8 @@ public class TileEntityIsoCondenser extends TileEntityMachine implements IEnergy
 
 		if(!worldObj.isRemote) {
 			if(canActivate()) {
-				for(final Map.Entry<ForgeDirection, Block> e : providers.entrySet()) {
-					final IEnergon ienergon = (IEnergon) e.getValue();
-					receiveEnergy(getGenerationRate(ienergon.getMass()), false);
+				for(final HashMap.Entry<ForgeDirection, Block> e : providers.entrySet()) {
+					receiveEnergy(getGenerationRate(((IEnergon) e.getValue()).getMass()), false);
 				}
 			}
 
@@ -101,8 +99,7 @@ public class TileEntityIsoCondenser extends TileEntityMachine implements IEnergy
 		super.readCustomNBT(nbt);
 
 		if(nbt.hasKey("ConfigDataTF", NBT.TAG_COMPOUND)) {
-			final NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
-			data.storage.readFromNBT(config);
+			data.storage.readFromNBT(nbt.getCompoundTag("ConfigDataTF"));
 		}
 	}
 
