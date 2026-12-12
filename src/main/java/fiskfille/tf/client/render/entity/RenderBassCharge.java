@@ -20,8 +20,8 @@ public class RenderBassCharge extends Render {
 
 		GL11.glPushMatrix();
 		GL11.glTranslatef((float) x, (float) y, (float) z);
-		GL11.glRotatef(pitch, 1.0F, 0.0F, 0.0F);
-		GL11.glRotatef(yaw, 0.0F, 1.0F, 0.0F);
+		GL11.glRotatef(pitch, 1F, 0F, 0F);
+		GL11.glRotatef(yaw, 0F, 1F, 0F);
 
 		final float f1 = 0.2F + (float) entity.ticksExisted / 10;
 		GL11.glScalef(f1, f1, f1);
@@ -35,7 +35,7 @@ public class RenderBassCharge extends Render {
 
 		final float r = 112F / 255;
 		final float g = 145F / 255;
-		final float b = 1.0F;
+		final float b = 1F;
 		final float a = (float) (20 - entity.ticksExisted) / 20;
 		GL11.glColor4f(r, g, b, a);
 		model.render();

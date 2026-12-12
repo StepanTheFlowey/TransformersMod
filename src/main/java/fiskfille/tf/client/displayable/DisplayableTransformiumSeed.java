@@ -19,14 +19,14 @@ public class DisplayableTransformiumSeed extends Displayable {
 		final float ticks = mc.thePlayer.ticksExisted + ClientTickHandler.renderTick;
 		GL11.glRotatef(ticks * 0.75F, 0F, 1F, 0F);
 
-		final float rotation = MathHelper.sin(ticks / 15.0F) * 0.07F;
+		final float rotation = MathHelper.sin(ticks / 15F) * 0.07F;
 		GL11.glTranslatef(0F, 0.6F + rotation, 0F);
 		GL11.glRotatef(180F, 1F, 0F, 0F);
 
 		final float scale = 0.5F;
 		GL11.glScalef(scale, scale, scale);
 
-		TileEntityRendererDispatcher.instance.renderTileEntityAt(new TileEntityTransformiumSeed(), -0.5F, -0.5F, -0.5F, 0.0F);
+		TileEntityRendererDispatcher.instance.renderTileEntityAt(new TileEntityTransformiumSeed(), -0.5F, -0.5F, -0.5F, 0F);
 		GL11.glPopMatrix();
 	}
 }

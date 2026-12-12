@@ -11,8 +11,8 @@ public class BlockIsoCondenser extends BlockMachineBase {
 	public BlockIsoCondenser() {
 		super(Material.iron);
 		setHarvestLevel("pickaxe", 1);
-		setHardness(6.0F);
-		setResistance(10.0F);
+		setHardness(6F);
+		setResistance(10F);
 	}
 
 	@Override

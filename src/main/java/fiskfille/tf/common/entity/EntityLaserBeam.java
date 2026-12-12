@@ -31,7 +31,7 @@ public class EntityLaserBeam extends EntityThrowable implements IEntityAdditiona
 
 	@Override
 	protected float getGravityVelocity() {
-		return 0.0F;
+		return 0F;
 	}
 
 	@Override
@@ -66,7 +66,7 @@ public class EntityLaserBeam extends EntityThrowable implements IEntityAdditiona
 			final EntityLivingBase thrower = getThrower();
 
 			if(entityHit instanceof EntityLivingBase && thrower instanceof EntityPlayer && thrower != entityHit) {
-				((EntityLivingBase) entityHit).attackEntityFrom(DamageSource.causePlayerDamage((EntityPlayer) thrower), 10.0F);
+				((EntityLivingBase) entityHit).attackEntityFrom(DamageSource.causePlayerDamage((EntityPlayer) thrower), 10F);
 			}
 		}
 

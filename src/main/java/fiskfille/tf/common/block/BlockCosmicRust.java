@@ -25,7 +25,7 @@ public class BlockCosmicRust extends Block {
 
 	@Override
 	public float getBlockHardness(final World world, final int x, final int y, final int z) {
-		return world.getBlockMetadata(x, y, z) == 1 ? 2.0F : blockHardness;
+		return world.getBlockMetadata(x, y, z) == 1 ? 2F : blockHardness;
 	}
 
 	@Override

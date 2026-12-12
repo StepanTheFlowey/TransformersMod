@@ -55,16 +55,16 @@ public class BlockGroundBridgeTeleporter extends BlockBreakable implements ITile
 		final boolean flag1 = canPaneConnectTo(world, x - 1, y, z, WEST) || canPaneConnectTo(world, x + 1, y, z, EAST);
 
 		if(!flag && flag1) {
-			f = 0.0F;
-			f1 = 1.0F;
+			f = 0F;
+			f1 = 1F;
 		}
 
 		if(flag && !flag1) {
-			f2 = 0.0F;
-			f3 = 1.0F;
+			f2 = 0F;
+			f3 = 1F;
 		}
 
-		setBlockBounds(f, 0.0F, f2, f1, 1.0F, f3);
+		setBlockBounds(f, 0F, f2, f1, 1F, f3);
 	}
 
 	@Override

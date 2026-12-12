@@ -28,7 +28,7 @@ public abstract class TransformerJet extends Transformer {
 
 	@Override
 	public float getThirdPersonDistance(final EntityPlayer player, final int altMode) {
-		return 4.0F;
+		return 4F;
 	}
 
 	@Override

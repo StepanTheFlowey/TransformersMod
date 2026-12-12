@@ -28,12 +28,12 @@ public class EntityFlamethrowerFire extends EntityThrowable {
 
 	@Override
 	protected float getGravityVelocity() {
-		return 0.0F;
+		return 0F;
 	}
 
 	@Override
 	protected float func_70182_d() {
-		return 1.0F;
+		return 1F;
 	}
 
 	@Override
@@ -56,7 +56,7 @@ public class EntityFlamethrowerFire extends EntityThrowable {
 
 			if(getThrower() instanceof EntityPlayer) {
 				final EntityPlayer player = (EntityPlayer) getThrower();
-				mop.entityHit.attackEntityFrom(DamageSource.causePlayerDamage(player), 5.0F * multiplier);
+				mop.entityHit.attackEntityFrom(DamageSource.causePlayerDamage(player), 5F * multiplier);
 			}
 		}
 

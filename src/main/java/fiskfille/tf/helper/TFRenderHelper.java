@@ -44,7 +44,7 @@ public final class TFRenderHelper {
 
 	public static void setLighting(final int lighting) {
 		storeLighting();
-		OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, lighting % 65536 / 255.0F, lighting / 65536 / 255.0F);
+		OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, lighting % 65536 / 255F, lighting / 65536 / 255F);
 	}
 
 	public static void storeLighting() {
@@ -170,7 +170,7 @@ public final class TFRenderHelper {
 		fontrenderer.drawString(s, -fontrenderer.getStringWidth(s) / 2, 0, -1);
 		GL11.glEnable(GL11.GL_LIGHTING);
 		GL11.glDisable(GL11.GL_BLEND);
-		GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+		GL11.glColor4f(1F, 1F, 1F, 1F);
 		GL11.glPopMatrix();
 	}
 
@@ -474,27 +474,27 @@ public final class TFRenderHelper {
 		final Tessellator tessellator = Tessellator.instance;
 
 		tessellator.startDrawingQuads();
-		tessellator.setNormal(0.0F, -1.0F, 0.0F);
+		tessellator.setNormal(0F, -1F, 0F);
 		renderer.renderFaceYNeg(block, 0.0D, 0.0D, 0.0D, block.getIcon(0, meta));
 		tessellator.draw();
 		tessellator.startDrawingQuads();
-		tessellator.setNormal(0.0F, 1.0F, 0.0F);
+		tessellator.setNormal(0F, 1F, 0F);
 		renderer.renderFaceYPos(block, 0.0D, 0.0D, 0.0D, block.getIcon(1, meta));
 		tessellator.draw();
 		tessellator.startDrawingQuads();
-		tessellator.setNormal(0.0F, 0.0F, -1.0F);
+		tessellator.setNormal(0F, 0F, -1F);
 		renderer.renderFaceZNeg(block, 0.0D, 0.0D, 0.0D, block.getIcon(2, meta));
 		tessellator.draw();
 		tessellator.startDrawingQuads();
-		tessellator.setNormal(0.0F, 0.0F, 1.0F);
+		tessellator.setNormal(0F, 0F, 1F);
 		renderer.renderFaceZPos(block, 0.0D, 0.0D, 0.0D, block.getIcon(3, meta));
 		tessellator.draw();
 		tessellator.startDrawingQuads();
-		tessellator.setNormal(-1.0F, 0.0F, 0.0F);
+		tessellator.setNormal(-1F, 0F, 0F);
 		renderer.renderFaceXNeg(block, 0.0D, 0.0D, 0.0D, block.getIcon(4, meta));
 		tessellator.draw();
 		tessellator.startDrawingQuads();
-		tessellator.setNormal(1.0F, 0.0F, 0.0F);
+		tessellator.setNormal(1F, 0F, 0F);
 		renderer.renderFaceXPos(block, 0.0D, 0.0D, 0.0D, block.getIcon(5, meta));
 		tessellator.draw();
 	}

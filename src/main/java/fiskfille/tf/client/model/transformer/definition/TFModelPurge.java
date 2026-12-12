@@ -70,7 +70,7 @@ public class TFModelPurge extends TransformerModel {
 
 	@Override
 	public void renderItem(final EntityPlayer player, final ItemStack stack) {
-		GL11.glTranslatef(0.05F, 0.0F, 0.1F);
+		GL11.glTranslatef(0.05F, 0F, 0.1F);
 	}
 
 	@Override

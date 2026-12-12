@@ -28,7 +28,7 @@ public class GuiAssemblyTable extends GuiContainerTF {
 
 	@Override
 	protected void drawGuiContainerBackgroundLayer(final float partialTicks, final int mouseX, final int mouseY) {
-		GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+		GL11.glColor4f(1F, 1F, 1F, 1F);
 		mc.getTextureManager().bindTexture(texture);
 		final int k = (width - xSize) / 2;
 		final int l = (height - ySize) / 2;

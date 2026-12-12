@@ -94,7 +94,7 @@ public class GuiOverlay extends Gui {
 			drawTexturedModalRect(x + 17, y, 0, 0, 102, 12);
 
 			if(hasSniper) {
-				GL11.glColor4f(0.0F, 1.0F, 1.0F, 0.5F);
+				GL11.glColor4f(0F, 1F, 1F, 0.5F);
 			}
 			else {
 				GL11.glColor4f(1F, 0F, 0F, 0.5F);
@@ -145,7 +145,7 @@ public class GuiOverlay extends Gui {
 
 			// Nitro Outline
 			drawTexturedModalRect(5 - offset, 16, 0, 0, 202, 12);
-			GL11.glColor4f(0.0F, 1.0F, 1.0F, 0.5F);
+			GL11.glColor4f(0F, 1F, 1F, 0.5F);
 			// Nitro Bar
 			drawTexturedModalRect(6 - offset, 4, 0, 0, Math.round(nitro * 200), 10);
 			GL11.glColor4f(1F, 0F, 0F, 0.5F);
@@ -230,7 +230,7 @@ public class GuiOverlay extends Gui {
 						GL11.glDisable(GL11.GL_DEPTH_TEST);
 						GL11.glDepthMask(false);
 						OpenGlHelper.glBlendFunc(770, 771, 1, 0);
-						GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+						GL11.glColor4f(1F, 1F, 1F, 1F);
 						GL11.glDisable(GL11.GL_ALPHA_TEST);
 						mc.getTextureManager().bindTexture(new ResourceLocation(TransformersMod.modid, "textures/misc/sniper_scope.png"));
 						final Tessellator tessellator = Tessellator.instance;
@@ -243,7 +243,7 @@ public class GuiOverlay extends Gui {
 						GL11.glDepthMask(true);
 						GL11.glEnable(GL11.GL_DEPTH_TEST);
 						GL11.glEnable(GL11.GL_ALPHA_TEST);
-						GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+						GL11.glColor4f(1F, 1F, 1F, 1F);
 					}
 				}
 			}

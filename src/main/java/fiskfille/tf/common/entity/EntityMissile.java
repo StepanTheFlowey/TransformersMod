@@ -24,7 +24,7 @@ public class EntityMissile extends EntityThrowable implements IEntityAdditionalS
 		super(world, entity);
 		isInStealthMode = stealthMode;
 		allowExplosions = explosions;
-		setThrowableHeading(motionX, motionY, motionZ, func_70182_d(), 1.0F);
+		setThrowableHeading(motionX, motionY, motionZ, func_70182_d(), 1F);
 	}
 
 	public EntityMissile(final World world, final double x, final double y, final double z) {
@@ -52,7 +52,7 @@ public class EntityMissile extends EntityThrowable implements IEntityAdditionalS
 
 	@Override
 	protected float func_70182_d() {
-		return isInStealthMode ? 2.0F : 4.0F;
+		return isInStealthMode ? 2F : 4F;
 	}
 
 	@Override

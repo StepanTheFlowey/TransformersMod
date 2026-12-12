@@ -51,13 +51,13 @@ public class ModelRendererBreakable extends ModelRendererTF {
 		name = boxName + "." + name;
 		final TextureOffset offset = baseModel.getTextureOffset(name);
 		setTextureOffset(offset.textureOffsetX, offset.textureOffsetY);
-		cubeList.add(new ModelBoxBreakable(this, textureOffsetX, textureOffsetY, p_78786_2_, p_78786_3_, p_78786_4_, p_78786_5_, p_78786_6_, p_78786_7_, 0.0F).func_78244_a(name));
+		cubeList.add(new ModelBoxBreakable(this, textureOffsetX, textureOffsetY, p_78786_2_, p_78786_3_, p_78786_4_, p_78786_5_, p_78786_6_, p_78786_7_, 0F).func_78244_a(name));
 		return this;
 	}
 
 	@Override
 	public ModelRenderer addBox(final float p_78789_1_, final float p_78789_2_, final float p_78789_3_, final int p_78789_4_, final int p_78789_5_, final int p_78789_6_) {
-		cubeList.add(new ModelBoxBreakable(this, textureOffsetX, textureOffsetY, p_78789_1_, p_78789_2_, p_78789_3_, p_78789_4_, p_78789_5_, p_78789_6_, 0.0F));
+		cubeList.add(new ModelBoxBreakable(this, textureOffsetX, textureOffsetY, p_78789_1_, p_78789_2_, p_78789_3_, p_78789_4_, p_78789_5_, p_78789_6_, 0F));
 		return this;
 	}
 

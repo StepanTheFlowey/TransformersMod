@@ -54,7 +54,7 @@ public class TileEntityRelayTorch extends TileEntityRelayTower {
 		final float yaw = rotations[dir.ordinal() - 2] * 90;
 
 		final Vec3 vec3 = Vec3.createVectorHelper(0, 0, -f);
-		vec3.rotateAroundY(-yaw * (float) Math.PI / 180.0F);
+		vec3.rotateAroundY(-yaw * (float) Math.PI / 180F);
 
 		return vec3;
 	}

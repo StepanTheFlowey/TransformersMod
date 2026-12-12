@@ -14,7 +14,7 @@ public class ModelLaser extends ModelBase {
 		textureHeight = 16;
 
 		laserOuter = new ModelRenderer(this, 17, 0);
-		laserOuter.addBox(-1.0F, -1.0F, -4.0F, 2, 2, 8);
+		laserOuter.addBox(-1F, -1F, -4F, 2, 2, 8);
 
 		laserInner = new ModelRenderer(this, 0, 0);
 		laserInner.addBox(-0.5F, -0.5F, -3.5F, 1, 1, 7);

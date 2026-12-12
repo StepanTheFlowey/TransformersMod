@@ -11,7 +11,7 @@ public class ModelTankShell extends ModelBase {
 		textureHeight = 8;
 
 		shell = new ModelRenderer(this);
-		shell.addBox(-3.0F, -1.0F, -1.0F, 6, 2, 2);
+		shell.addBox(-3F, -1F, -1F, 6, 2, 2);
 		shell.rotateAngleY = (float) Math.PI / 2;
 	}
 

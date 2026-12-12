@@ -23,7 +23,7 @@ public class RenderIsoCondenser extends TileEntitySpecialRenderer {
 	public void render(final TileEntityIsoCondenser tile, final double x, final double y, final double z, final float partialTicks) {
 		GL11.glPushMatrix();
 		GL11.glTranslatef((float) x + 0.5F, (float) y + 1.5F, (float) z + 0.5F);
-		GL11.glScalef(1.0F, -1F, -1F);
+		GL11.glScalef(1F, -1F, -1F);
 		bindTexture(texture);
 		model.setBreaking(false);
 		model.render(tile, false);

@@ -284,9 +284,9 @@ public class BlockMachineBase extends Block implements ITileEntityProvider {
 			}
 
 			final float f = 0.7F;
-			final double d0 = world.rand.nextFloat() * f + (1.0F - f) * 0.5D;
-			final double d1 = world.rand.nextFloat() * f + (1.0F - f) * 0.5D;
-			final double d2 = world.rand.nextFloat() * f + (1.0F - f) * 0.5D;
+			final double d0 = world.rand.nextFloat() * f + (1F - f) * 0.5D;
+			final double d1 = world.rand.nextFloat() * f + (1F - f) * 0.5D;
+			final double d2 = world.rand.nextFloat() * f + (1F - f) * 0.5D;
 			final EntityItem entityitem = new EntityItem(world, x + d0, y + d1, z + d2, itemstack);
 
 			entityitem.delayBeforeCanPickup = 10;

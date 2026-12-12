@@ -17,8 +17,8 @@ import java.util.List;
 public class BlockRelayTower extends BlockMachineBase {
 	public BlockRelayTower() {
 		super(Material.rock);
-		setHardness(5.0F);
-		setResistance(10.0F);
+		setHardness(5F);
+		setResistance(10F);
 	}
 
 	@Override

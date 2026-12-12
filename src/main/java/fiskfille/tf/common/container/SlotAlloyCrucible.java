@@ -59,10 +59,10 @@ public class SlotAlloyCrucible extends Slot {
 			final float xp = (AlloyRecipes.getInstance().getXpYield(itemstack) * tileentity.alloyResults + FurnaceRecipes.smelting().func_151398_b(itemstack) * tileentity.furnaceResults) / amountTaken;
 			int i;
 
-			if(xp == 0.0F) {
+			if(xp == 0F) {
 				amount = 0;
 			}
-			else if(xp < 1.0F) {
+			else if(xp < 1F) {
 				i = MathHelper.floor_float(amount * xp);
 
 				if(i < MathHelper.ceiling_float_int(amount * xp) && (float) Math.random() < amount * xp - i) {

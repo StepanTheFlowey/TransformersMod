@@ -44,7 +44,7 @@ public class RenderItemBassBlaster implements IItemRenderer {
 			GL11.glRotatef(-95, 0, 1, 0);
 			GL11.glRotatef(30, 1, 0, 0);
 
-			final float f = 1.0F;
+			final float f = 1F;
 			GL11.glScalef(f, f, f);
 			model.render();
 			GL11.glPopMatrix();

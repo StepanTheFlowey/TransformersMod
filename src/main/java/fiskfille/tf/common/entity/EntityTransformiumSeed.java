@@ -26,7 +26,7 @@ public class EntityTransformiumSeed extends Entity {
 		super(world);
 		preventEntitySpawning = true;
 		setSize(0.98F, 0.98F);
-		yOffset = height / 2.0F;
+		yOffset = height / 2F;
 	}
 
 	public EntityTransformiumSeed(final World world, final double x, final double y, final double z, final EntityLivingBase entity) {
@@ -68,8 +68,8 @@ public class EntityTransformiumSeed extends Entity {
 			motionY = 0D;
 		}
 
-		worldObj.playSoundAtEntity(this, "note.pling", 1, 0.0F + (float) ticksExisted / 50);
-		worldObj.playSoundAtEntity(this, "note.bassattack", 1, 0.0F + (float) ticksExisted / 50);
+		worldObj.playSoundAtEntity(this, "note.pling", 1, 0F + (float) ticksExisted / 50);
+		worldObj.playSoundAtEntity(this, "note.bassattack", 1, 0F + (float) ticksExisted / 50);
 
 		for(int j = 0; j < 5; ++j) {
 			worldObj.spawnParticle("flame", posX, posY, posZ, 0.0D, -0.5D, 0.0D);
@@ -109,7 +109,7 @@ public class EntityTransformiumSeed extends Entity {
 							worldObj.setBlock((int) x, y - depth, (int) z, TFBlocks.transformiumStone);
 						}
 
-						final List<Entity> entities = getEntitiesNear(worldObj, x, y - depth, z, 5.0F);
+						final List<Entity> entities = getEntitiesNear(worldObj, x, y - depth, z, 5F);
 
 						for(final Entity entity : entities) {
 							if(!entity.getUniqueID().equals(getUniqueID())) {
@@ -131,7 +131,7 @@ public class EntityTransformiumSeed extends Entity {
 
 	private void explode() {
 		if(!worldObj.isRemote) {
-			worldObj.createExplosion(this, posX, posY, posZ, 10.0F, true);
+			worldObj.createExplosion(this, posX, posY, posZ, 10F, true);
 		}
 	}
 
@@ -150,7 +150,7 @@ public class EntityTransformiumSeed extends Entity {
 	@Override
 	@SideOnly(Side.CLIENT)
 	public float getShadowSize() {
-		return 0.0F;
+		return 0F;
 	}
 
 	@Override

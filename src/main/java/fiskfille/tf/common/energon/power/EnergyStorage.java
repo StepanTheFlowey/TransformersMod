@@ -89,7 +89,7 @@ public class EnergyStorage {
 	}
 
 	public float set(final float amount) {
-		energy = Math.min(getMaxEnergy(), Math.max(0.0F, amount));
+		energy = Math.min(getMaxEnergy(), Math.max(0F, amount));
 		return energy;
 	}
 

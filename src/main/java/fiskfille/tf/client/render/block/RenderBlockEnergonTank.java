@@ -48,7 +48,7 @@ public class RenderBlockEnergonTank implements ISimpleBlockRenderingHandler {
 			}
 
 			final float min = 0.001F;
-			final float max = 1.0F - min;
+			final float max = 1F - min;
 			renderer.setRenderBounds(min, min, min, max, max, max);
 			flag |= renderer.renderStandardBlock(block, x, y, z);
 			renderer.setRenderBoundsFromBlock(block);
@@ -85,7 +85,7 @@ public class RenderBlockEnergonTank implements ISimpleBlockRenderingHandler {
 		}
 
 		final float min = connectAbove || connectBelow ? 0.002F : 0.002F;
-		final float max = 1.0F - min;
+		final float max = 1F - min;
 
 		for(int i = 0; i < 2; ++i) {
 			BlockEnergonTank.renderingInside = i != 0;
@@ -135,7 +135,7 @@ public class RenderBlockEnergonTank implements ISimpleBlockRenderingHandler {
 	@Override
 	public void renderInventoryBlock(final Block block, final int metadata, final int modelID, final RenderBlocks renderer) {
 		final float min = 0.0001F;
-		final float max = 1.0F - min;
+		final float max = 1F - min;
 		BlockEnergonTank.renderSide = 4;
 		renderer.setRenderBounds(min, min, min, max, max, max);
 		TFRenderHelper.renderBlock(block, metadata, renderer);

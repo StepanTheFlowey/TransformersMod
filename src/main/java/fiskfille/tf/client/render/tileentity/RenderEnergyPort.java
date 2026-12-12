@@ -20,7 +20,7 @@ public class RenderEnergyPort extends TileEntitySpecialRenderer {
 	public void render(final TileEntityEnergyPort tile, final double x, final double y, final double z, final float partialTicks) {
 		GL11.glPushMatrix();
 		GL11.glTranslatef((float) x + 0.5F, (float) y + 0.5F, (float) z + 0.5F);
-		GL11.glScalef(1.0F, -1F, -1F);
+		GL11.glScalef(1F, -1F, -1F);
 		adjustRotation(tile, x, y, z, partialTicks);
 		bindTexture(texture);
 		model.setBreaking(false);
