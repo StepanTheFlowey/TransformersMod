@@ -50,7 +50,8 @@ public abstract class TileEntityMachine extends TileEntityTF implements ITileDat
 				}
 
 				for(final ForgeDirection dir : list) {
-					final IEnergyContainer receiver = (IEnergyContainer) TFTileHelper.getTileBase(worldObj.getTileEntity(xCoord + dir.offsetX, yCoord + dir.offsetY + (dir.offsetY > 0 ? getBlockType().getBlockHeight() - 1 : 0), zCoord + dir.offsetZ));
+					final TileEntity recieverTile = worldObj.getTileEntity(xCoord + dir.offsetX, yCoord + dir.offsetY + (dir.offsetY > 0 ? getBlockType().getBlockHeight() - 1 : 0), zCoord + dir.offsetZ);
+					final IEnergyContainer receiver = (IEnergyContainer) TFTileHelper.getTileBase(recieverTile);
 					float rate = getTransferRate();
 
 					if(distribution == EnumDistribution.SPREAD) {
@@ -59,10 +60,16 @@ public abstract class TileEntityMachine extends TileEntityTF implements ITileDat
 
 					switch(io[dir.ordinal()]) {
 						case PULL:
-							TFEnergyHelper.transferEnergy(container, receiver, rate, false);
+							if(TFEnergyHelper.transferEnergy(container, receiver, rate, false) > 0F) {
+								markBlockForUpdate();
+								markBlockForUpdate(recieverTile);
+							}
 							break;
 						case PUSH:
-							TFEnergyHelper.transferEnergy(receiver, container, rate, false);
+							if(TFEnergyHelper.transferEnergy(receiver, container, rate, false) > 0F) {
+								markBlockForUpdate();
+								markBlockForUpdate(recieverTile);
+							}
 							break;
 						default:
 							break;

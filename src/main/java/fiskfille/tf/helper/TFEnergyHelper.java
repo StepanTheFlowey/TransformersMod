@@ -313,8 +313,8 @@ public final class TFEnergyHelper {
 		return isPowering(transmitter, new DimensionalCoords(tile));
 	}
 
-	public static void transferEnergy(final IEnergyContainer to, final IEnergyContainer from, final float amount, final boolean simulate) {
-		to.receiveEnergy(from.extractEnergy(to.receiveEnergy(amount, true), simulate), simulate);
+	public static float transferEnergy(final IEnergyContainer to, final IEnergyContainer from, final float amount, final boolean simulate) {
+		return to.receiveEnergy(from.extractEnergy(to.receiveEnergy(amount, true), simulate), simulate);
 	}
 
 	public static void applyEnergyUsage(final EnergyStorage storage) {

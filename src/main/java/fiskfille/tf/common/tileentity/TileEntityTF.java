@@ -24,6 +24,10 @@ public abstract class TileEntityTF extends TileEntity {
 		worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
 	}
 
+	public void markBlockForUpdate(final TileEntity tile) {
+		worldObj.markBlockForUpdate(tile.xCoord, tile.yCoord, tile.zCoord);
+	}
+
 	@Override
 	public Packet getDescriptionPacket() {
 		final NBTTagCompound tag = new NBTTagCompound();
