@@ -147,7 +147,7 @@ public class GuiConfigSides extends GuiContainerTF {
 
 	@Override
 	protected void drawGuiContainerBackgroundLayer(final float partialTicks, final int mouseX, final int mouseY) {
-		GL11.glColor4f(1, 1, 1, 1);
+		GL11.glColor3f(1F, 1F, 1F);
 		mc.getTextureManager().bindTexture(guiTextures);
 		final int x = (width - xSize) / 2;
 		final int y = (height - ySize) / 2;
@@ -223,7 +223,7 @@ public class GuiConfigSides extends GuiContainerTF {
 								break;
 							}
 
-							GL11.glColor4f(1, 1, 1, 1);
+							GL11.glColor3f(1F, 1F, 1F);
 							renderBlocks.setRenderBounds(0, 0, 0, 1, 1, 1);
 							icon = TFTextureHelper.ioIcons[io.ordinal()];
 						}
@@ -236,7 +236,7 @@ public class GuiConfigSides extends GuiContainerTF {
 			}
 		}
 
-//        GL11.glColor4f(1, 1, 1, 1);
+//        GL11.glColor3f(1F, 1F, 1F);
 //        
 //        for (ForgeDirection dir : ForgeDirection.VALID_DIRECTIONS)
 //        {
@@ -290,7 +290,7 @@ public class GuiConfigSides extends GuiContainerTF {
 			final TileEntity tile = TFTileHelper.getTileBase(world.getTileEntity(coords.posX, coords.posY, coords.posZ));
 
 			if(tile != null) {
-				GL11.glColor4f(1, 1, 1, 1);
+				GL11.glColor3f(1F, 1F, 1F);
 				TileEntityRendererDispatcher.instance.renderTileEntityAt(tile, tile.xCoord + camera.x, tile.yCoord + camera.y, tile.zCoord + camera.z, 0);
 			}
 		}
@@ -321,7 +321,7 @@ public class GuiConfigSides extends GuiContainerTF {
 	}
 
 	private void setGlStateForPass(final int pass, final boolean isNeighbour) {
-		GL11.glColor4f(1, 1, 1, 1);
+		GL11.glColor3f(1F, 1F, 1F);
 
 		if(isNeighbour) {
 			final float alpha = 0.6F;

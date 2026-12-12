@@ -18,7 +18,7 @@ public class GuiButtonAlt extends GuiButton {
 		if(visible) {
 			final FontRenderer fontrenderer = mc.fontRenderer;
 			mc.getTextureManager().bindTexture(buttonTextures);
-			GL11.glColor4f(1F, 1F, 1F, 1F);
+			GL11.glColor3f(1F, 1F, 1F);
 			field_146123_n = new Rectangle(xPosition, yPosition, width, height).contains(mouseX, mouseY);
 			final int k = getHoverState(field_146123_n);
 			GL11.glEnable(GL11.GL_BLEND);

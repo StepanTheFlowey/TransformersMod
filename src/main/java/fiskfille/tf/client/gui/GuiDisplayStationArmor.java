@@ -52,7 +52,7 @@ public class GuiDisplayStationArmor extends GuiContainer {
 
 	@Override
 	protected void drawGuiContainerBackgroundLayer(final float partialTicks, final int mouseX, final int mouseY) {
-		GL11.glColor4f(1F, 1F, 1F, 1F);
+		GL11.glColor3f(1F, 1F, 1F);
 		mc.getTextureManager().bindTexture(guiTextures);
 		final int x = (width - xSize) / 2;
 		final int y = (height - ySize) / 2;
@@ -102,7 +102,7 @@ public class GuiDisplayStationArmor extends GuiContainer {
 			}
 
 			itemRender.renderWithColor = prevColor;
-			GL11.glColor4f(1, 1, 1, 1);
+			GL11.glColor3f(1F, 1F, 1F);
 			TFRenderHelper.finishRenderItemIntoGUI();
 		}
 	}

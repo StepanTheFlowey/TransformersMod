@@ -18,7 +18,7 @@ public class GuiButtonSwapColors extends GuiButton {
 	public void drawButton(final Minecraft mc, final int mouseX, final int mouseY) {
 		if(visible) {
 			mc.getTextureManager().bindTexture(GuiButtonFlat.tfButtonTextures);
-			GL11.glColor4f(1, 1, 1, 1);
+			GL11.glColor3f(1F, 1F, 1F);
 			final boolean flag = new Rectangle(xPosition, yPosition, width, height).contains(mouseX, mouseY);
 			drawTexturedModalRect(xPosition, yPosition, 0, 200 + (flag ? height : 0), width, height);
 		}
