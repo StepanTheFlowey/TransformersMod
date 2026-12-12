@@ -111,7 +111,7 @@ public final class TFMotionManager {
 		}
 
 		if(forwardVelocity < 1 && forwardVelocity > -1) {
-			forwardVelocity = 0.0D;
+			forwardVelocity = 0D;
 		}
 		else if(forwardVelocity < -reversingSpeedLimit) {
 			forwardVelocity = -reversingSpeedLimit;

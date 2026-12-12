@@ -235,10 +235,10 @@ public class GuiOverlay extends Gui {
 						mc.getTextureManager().bindTexture(new ResourceLocation(TransformersMod.modid, "textures/misc/sniper_scope.png"));
 						final Tessellator tessellator = Tessellator.instance;
 						tessellator.startDrawingQuads();
-						tessellator.addVertexWithUV(0.0D, height, -90.0D, 0.0D, 1.0D);
-						tessellator.addVertexWithUV(width, height, -90.0D, 1.0D, 1.0D);
-						tessellator.addVertexWithUV(width, 0.0D, -90.0D, 1.0D, 0.0D);
-						tessellator.addVertexWithUV(0.0D, 0.0D, -90.0D, 0.0D, 0.0D);
+						tessellator.addVertexWithUV(0D, height, -90D, 0D, 1D);
+						tessellator.addVertexWithUV(width, height, -90D, 1D, 1D);
+						tessellator.addVertexWithUV(width, 0D, -90D, 1D, 0D);
+						tessellator.addVertexWithUV(0D, 0D, -90D, 0D, 0D);
 						tessellator.draw();
 						GL11.glDepthMask(true);
 						GL11.glEnable(GL11.GL_DEPTH_TEST);
@@ -257,8 +257,8 @@ public class GuiOverlay extends Gui {
 				final int j = TFItems.purgesKatana.getMaxItemUseDuration(player.getHeldItem()) - player.getItemInUseCount();
 				double d = (double) j / 10;
 
-				if(d > 2.0D) {
-					d = 2.0D;
+				if(d > 2D) {
+					d = 2D;
 				}
 
 				GL11.glDisable(GL11.GL_TEXTURE_2D);

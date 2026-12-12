@@ -167,7 +167,7 @@ public class BlockGroundBridgeTeleporter extends BlockBreakable implements ITile
 
 					if(teleporter.returnPortal()) {
 						posX = data.framePos.posX + 0.5D;
-						posY = data.framePos.posY + 1.0D;
+						posY = data.framePos.posY + 1D;
 						posZ = data.framePos.posZ + 0.5D;
 						dimension = data.framePos.dimension;
 						srcYaw = data.direction;

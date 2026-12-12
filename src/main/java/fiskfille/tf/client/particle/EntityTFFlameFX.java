@@ -14,7 +14,7 @@ public class EntityTFFlameFX extends EntityFX {
 		this.motionZ = this.motionZ * 0.009999999776482582D + motionZ;
 		flameScale = particleScale;
 		particleRed = particleGreen = particleBlue = 1F;
-		particleMaxAge = (int) (8.0D / (Math.random() * 0.8D + 0.2D)) + 4;
+		particleMaxAge = (int) (8D / (Math.random() * 0.8D + 0.2D)) + 4;
 		noClip = false;
 		setParticleTextureIndex(48);
 	}

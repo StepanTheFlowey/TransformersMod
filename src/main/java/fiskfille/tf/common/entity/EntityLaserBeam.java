@@ -48,7 +48,7 @@ public class EntityLaserBeam extends EntityThrowable implements IEntityAdditiona
 				for(int i = 0; i < 5; ++i) {
 					final float f = rand.nextFloat() / 5;
 
-					worldObj.spawnParticle("reddust", posX + f, posY + 0.15F, posZ + f, blue ? -1.0D : 0.0D, 0.0D, blue ? 1.0D : 0.0D);
+					worldObj.spawnParticle("reddust", posX + f, posY + 0.15F, posZ + f, blue ? -1D : 0D, 0D, blue ? 1D : 0D);
 				}
 			}
 

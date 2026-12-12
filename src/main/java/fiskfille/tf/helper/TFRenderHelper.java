@@ -475,27 +475,27 @@ public final class TFRenderHelper {
 
 		tessellator.startDrawingQuads();
 		tessellator.setNormal(0F, -1F, 0F);
-		renderer.renderFaceYNeg(block, 0.0D, 0.0D, 0.0D, block.getIcon(0, meta));
+		renderer.renderFaceYNeg(block, 0D, 0D, 0D, block.getIcon(0, meta));
 		tessellator.draw();
 		tessellator.startDrawingQuads();
 		tessellator.setNormal(0F, 1F, 0F);
-		renderer.renderFaceYPos(block, 0.0D, 0.0D, 0.0D, block.getIcon(1, meta));
+		renderer.renderFaceYPos(block, 0D, 0D, 0D, block.getIcon(1, meta));
 		tessellator.draw();
 		tessellator.startDrawingQuads();
 		tessellator.setNormal(0F, 0F, -1F);
-		renderer.renderFaceZNeg(block, 0.0D, 0.0D, 0.0D, block.getIcon(2, meta));
+		renderer.renderFaceZNeg(block, 0D, 0D, 0D, block.getIcon(2, meta));
 		tessellator.draw();
 		tessellator.startDrawingQuads();
 		tessellator.setNormal(0F, 0F, 1F);
-		renderer.renderFaceZPos(block, 0.0D, 0.0D, 0.0D, block.getIcon(3, meta));
+		renderer.renderFaceZPos(block, 0D, 0D, 0D, block.getIcon(3, meta));
 		tessellator.draw();
 		tessellator.startDrawingQuads();
 		tessellator.setNormal(-1F, 0F, 0F);
-		renderer.renderFaceXNeg(block, 0.0D, 0.0D, 0.0D, block.getIcon(4, meta));
+		renderer.renderFaceXNeg(block, 0D, 0D, 0D, block.getIcon(4, meta));
 		tessellator.draw();
 		tessellator.startDrawingQuads();
 		tessellator.setNormal(1F, 0F, 0F);
-		renderer.renderFaceXPos(block, 0.0D, 0.0D, 0.0D, block.getIcon(5, meta));
+		renderer.renderFaceXPos(block, 0D, 0D, 0D, block.getIcon(5, meta));
 		tessellator.draw();
 	}
 

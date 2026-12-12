@@ -72,7 +72,7 @@ public class EntityTransformiumSeed extends Entity {
 		worldObj.playSoundAtEntity(this, "note.bassattack", 1, 0F + (float) ticksExisted / 50);
 
 		for(int j = 0; j < 5; ++j) {
-			worldObj.spawnParticle("flame", posX, posY, posZ, 0.0D, -0.5D, 0.0D);
+			worldObj.spawnParticle("flame", posX, posY, posZ, 0D, -0.5D, 0D);
 		}
 
 		if(ticksExisted > 100) {
@@ -102,8 +102,8 @@ public class EntityTransformiumSeed extends Entity {
 					y = worldObj.getHeightValue((int) posX, (int) posZ);
 
 					for(int depth = 0; depth < 3; ++depth) {
-						worldObj.spawnParticle("smoke", blockPosition.xCoord + rand.nextFloat() - 0.5F / 2, y + 1.2F, blockPosition.zCoord + rand.nextFloat() - 0.5F / 2, 0.0D, 0.0D, 0.0D);
-						worldObj.spawnParticle("flame", blockPosition.xCoord + rand.nextFloat() - 0.5F / 2, y + 1.2F, blockPosition.zCoord + rand.nextFloat() - 0.5F / 2, 0.0D, 0.0D, 0.0D);
+						worldObj.spawnParticle("smoke", blockPosition.xCoord + rand.nextFloat() - 0.5F / 2, y + 1.2F, blockPosition.zCoord + rand.nextFloat() - 0.5F / 2, 0D, 0D, 0D);
+						worldObj.spawnParticle("flame", blockPosition.xCoord + rand.nextFloat() - 0.5F / 2, y + 1.2F, blockPosition.zCoord + rand.nextFloat() - 0.5F / 2, 0D, 0D, 0D);
 
 						if(worldObj.getBlock((int) x, y - depth, (int) z) != TFBlocks.transformiumStone && !worldObj.isAirBlock((int) x, y - depth, (int) z) && worldObj.getBlock((int) x, y - depth, (int) z) != Blocks.bedrock) {
 							worldObj.setBlock((int) x, y - depth, (int) z, TFBlocks.transformiumStone);

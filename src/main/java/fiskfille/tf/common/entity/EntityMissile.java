@@ -67,7 +67,7 @@ public class EntityMissile extends EntityThrowable implements IEntityAdditionalS
 				if(mop.entityHit instanceof EntityBat && getThrower() instanceof EntityPlayer) {
 					final EntityPlayer player = (EntityPlayer) getThrower();
 
-					if(player.getDistanceSqToEntity(mop.entityHit) >= 25.0D) {
+					if(player.getDistanceSqToEntity(mop.entityHit) >= 25D) {
 						player.addStat(TFAchievements.sharpshooter, 1);
 					}
 				}

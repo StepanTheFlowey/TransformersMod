@@ -265,7 +265,7 @@ public class GuiColorPresets extends GuiScreen {
 				GL11.glRotatef((ticks + partialTicks) / 2, 0F, 1F, 0F);
 				RenderManager.instance.playerViewY = 180F;
 				TFRenderHelper.startGlScissor(width / 2 - 200, height / 6, 100, 150);
-				RenderManager.instance.renderEntityWithPosYaw(entity, 0.0D, 0.0D, 0.0D, 0F, 1F);
+				RenderManager.instance.renderEntityWithPosYaw(entity, 0D, 0D, 0D, 0F, 1F);
 				TFRenderHelper.endGlScissor();
 				GL11.glPopMatrix();
 				RenderHelper.disableStandardItemLighting();

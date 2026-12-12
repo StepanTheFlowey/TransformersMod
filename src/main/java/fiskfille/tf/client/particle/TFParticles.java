@@ -24,7 +24,7 @@ public final class TFParticles {
 				final double diffZ = mc.renderViewEntity.posZ - z;
 
 				EntityFX particle = null;
-				final double maxRenderDistance = 16.0D;
+				final double maxRenderDistance = 16D;
 
 				if(diffX * diffX + diffY * diffY + diffZ * diffZ > maxRenderDistance * maxRenderDistance) {
 					return null;
