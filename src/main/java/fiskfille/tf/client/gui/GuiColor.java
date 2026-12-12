@@ -2,7 +2,6 @@ package fiskfille.tf.client.gui;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import fiskfille.tf.TransformersMod;
 import fiskfille.tf.common.network.MessageColorArmor;
 import fiskfille.tf.common.network.base.TFNetworkManager;
 import fiskfille.tf.common.proxy.ClientProxy;
@@ -18,7 +17,6 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
@@ -27,7 +25,6 @@ import java.awt.*;
 
 @SideOnly(Side.CLIENT)
 public class GuiColor extends GuiScreen {
-	private static final ResourceLocation guiTextures = new ResourceLocation(TransformersMod.modid, "textures/gui/container/display_station.png");
 	private final TileEntityDisplayStation tileentity;
 
 	public static int ticks;
@@ -56,14 +53,14 @@ public class GuiColor extends GuiScreen {
 
 		if(TFArmorDyeHelper.isDyed(head) && !fromPresetMenu) {
 			final Color primary = new Color(TFArmorDyeHelper.getPrimaryColor(head));
-			final Color secondary = new Color(TFArmorDyeHelper.getSecondaryColor(head));
+			layerColors[0][0] = primary.getRed() / 255F;
+			layerColors[0][1] = primary.getGreen() / 255F;
+			layerColors[0][2] = primary.getBlue() / 255F;
 
-			layerColors[0][0] = (float) primary.getRed() / 255;
-			layerColors[0][1] = (float) primary.getGreen() / 255;
-			layerColors[0][2] = (float) primary.getBlue() / 255;
-			layerColors[1][0] = (float) secondary.getRed() / 255;
-			layerColors[1][1] = (float) secondary.getGreen() / 255;
-			layerColors[1][2] = (float) secondary.getBlue() / 255;
+			final Color secondary = new Color(TFArmorDyeHelper.getSecondaryColor(head));
+			layerColors[1][0] = secondary.getRed() / 255F;
+			layerColors[1][1] = secondary.getGreen() / 255F;
+			layerColors[1][2] = secondary.getBlue() / 255F;
 		}
 
 		fromPresetMenu = false;
@@ -96,14 +93,12 @@ public class GuiColor extends GuiScreen {
 		}
 		else {
 			try {
-				final String s = inputField.getText();
-				final int i = (int) Long.parseLong(s, 16);
-				final Color color = new Color(i);
-				sliderRed.percentage = (float) color.getRed() / 255;
-				sliderGreen.percentage = (float) color.getGreen() / 255;
-				sliderBlue.percentage = (float) color.getBlue() / 255;
+				final Color color = new Color(Integer.parseUnsignedInt(inputField.getText(), 16));
+				sliderRed.percentage = color.getRed() / 255F;
+				sliderGreen.percentage = color.getGreen() / 255F;
+				sliderBlue.percentage = color.getBlue() / 255F;
 			}
-			catch(final Exception e) {
+			catch(final Exception ignored) {
 			}
 		}
 
@@ -112,14 +107,10 @@ public class GuiColor extends GuiScreen {
 		sliderBlue.prevPercentage = sliderBlue.percentage;
 	}
 
-	public void updateSliders() {
-
-	}
-
 	@Override
 	protected void keyTyped(final char c, final int key) {
 		if(key == 1) {
-			mc.displayGuiScreen((GuiScreen) null);
+			mc.displayGuiScreen(null);
 		}
 		else {
 			inputField.textboxKeyTyped(Character.toUpperCase(c), Character.toUpperCase(key));
@@ -197,7 +188,7 @@ public class GuiColor extends GuiScreen {
 		GL11.glDisable(GL11.GL_TEXTURE_2D);
 		GL11.glEnable(GL11.GL_BLEND);
 		GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-		GL11.glColor4f(0, 0, 0, 0.4F);
+		GL11.glColor4f(0F, 0F, 0F, 0.4F);
 		drawTexturedModalRect(width / 2 - 128, height / 6, 0, 0, 100, 150);
 		GL11.glEnable(GL11.GL_TEXTURE_2D);
 
@@ -228,13 +219,13 @@ public class GuiColor extends GuiScreen {
 			GL11.glEnable(GL11.GL_COLOR_MATERIAL);
 			GL11.glPushMatrix();
 			GL11.glTranslatef(k, l, 50F);
-			GL11.glScalef(-60, 60, 60);
+			GL11.glScalef(-60F, 60F, 60F);
 			GL11.glRotatef(180F, 0F, 0F, 1F);
 			GL11.glRotatef(135F, 0F, 1F, 0F);
 			RenderHelper.enableStandardItemLighting();
 			GL11.glRotatef(-135F, 0F, 1F, 0F);
 			GL11.glTranslatef(0F, entity.yOffset, 10F);
-			GL11.glRotatef((ticks + partialTicks) / 2, 0F, 1F, 0F);
+			GL11.glRotatef((ticks + partialTicks) / 2F, 0F, 1F, 0F);
 			RenderManager.instance.playerViewY = 180F;
 			TFRenderHelper.startGlScissor(width / 2 - 128, height / 6, 100, 150);
 			RenderManager.instance.renderEntityWithPosYaw(entity, 0D, 0D, 0D, 0F, 1F);
@@ -251,20 +242,20 @@ public class GuiColor extends GuiScreen {
 		GL11.glEnable(GL11.GL_BLEND);
 		GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
 
-		GL11.glColor4f(0, 0, 0, 1);
+		GL11.glColor3f(0F, 0F, 0F);
 		drawTexturedModalRect(width / 2 - 22, height / 6 + 84, 0, 0, 66, 66);
 		drawTexturedModalRect(width / 2 - 22 + 67, height / 6 + 84, 0, 0, 66, 66);
 
-		final float opacityMax = 20;
+		final float opacityMax = 20F;
 		float opacity = (ticks + partialTicks) % opacityMax;
 		opacity = opacity > opacityMax / 2 ? opacityMax / 2 - (opacity - opacityMax / 2) : opacity;
 		GL11.glColor4f(1, 1, 0, opacity / opacityMax + 0.1F);
 		drawTexturedModalRect(width / 2 - 23 + 67 * layerSelected, height / 6 + 83, 0, 0, 68, 68);
 
-		GL11.glColor4f(layerColors[0][0], layerColors[0][1], layerColors[0][2], 1);
+		GL11.glColor3f(layerColors[0][0], layerColors[0][1], layerColors[0][2]);
 		drawTexturedModalRect(width / 2 - 21, height / 6 + 85, 0, 0, 64, 64);
 
-		GL11.glColor4f(layerColors[1][0], layerColors[1][1], layerColors[1][2], 1);
+		GL11.glColor3f(layerColors[1][0], layerColors[1][1], layerColors[1][2]);
 		drawTexturedModalRect(width / 2 - 21 + 67, height / 6 + 85, 0, 0, 64, 64);
 
 		GL11.glEnable(GL11.GL_TEXTURE_2D);
