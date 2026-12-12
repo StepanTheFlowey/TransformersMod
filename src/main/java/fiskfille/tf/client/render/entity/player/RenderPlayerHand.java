@@ -10,7 +10,6 @@ import fiskfille.tf.common.transformer.base.Transformer;
 import fiskfille.tf.helper.TFHelper;
 import fiskfille.tf.helper.TFRenderHelper;
 import fiskfille.tf.helper.TFTextureHelper;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderPlayer;
@@ -19,7 +18,6 @@ import org.lwjgl.opengl.GL11;
 
 @SideOnly(Side.CLIENT)
 public class RenderPlayerHand extends RenderPlayer {
-	private final Minecraft mc = Minecraft.getMinecraft();
 	public Render parent;
 
 	@Override
@@ -61,7 +59,7 @@ public class RenderPlayerHand extends RenderPlayer {
 					if((pass & 15) == 15) {
 						bindTexture(TFTextureHelper.RES_ITEM_GLINT);
 						GL11.glEnable(GL11.GL_BLEND);
-						GL11.glColor4f(0.5F, 0.5F, 0.5F, 1);
+						GL11.glColor3f(0.5F, 0.5F, 0.5F);
 						GL11.glDepthFunc(GL11.GL_EQUAL);
 						GL11.glDepthMask(false);
 
@@ -71,7 +69,7 @@ public class RenderPlayerHand extends RenderPlayer {
 							final float f2 = 0.33333334F;
 
 							GL11.glDisable(GL11.GL_LIGHTING);
-							GL11.glColor4f(0.5F * f, 0.25F * f, 0.8F * f, 1);
+							GL11.glColor3f(0.5F * f, 0.25F * f, 0.8F * f);
 							GL11.glBlendFunc(GL11.GL_SRC_COLOR, GL11.GL_ONE);
 							GL11.glMatrixMode(GL11.GL_TEXTURE);
 							GL11.glLoadIdentity();
