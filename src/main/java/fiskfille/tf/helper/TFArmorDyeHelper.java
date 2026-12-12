@@ -2,7 +2,6 @@ package fiskfille.tf.helper;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraftforge.common.util.Constants.NBT;
 
 public final class TFArmorDyeHelper {
 	public static boolean isDyed(final ItemStack itemstack) {
@@ -11,80 +10,49 @@ public final class TFArmorDyeHelper {
 
 	public static void removeColor(final ItemStack itemstack) {
 		if(itemstack != null) {
-			if(!itemstack.hasTagCompound()) {
-				itemstack.setTagCompound(new NBTTagCompound());
-			}
-
-			if(itemstack.getTagCompound().hasKey("CustomColor")) {
-				itemstack.getTagCompound().removeTag("CustomColor");
+			if(itemstack.hasTagCompound()) {
+				itemstack.stackTagCompound.removeTag("CustomColor");
+				if(itemstack.stackTagCompound.hasNoTags()) {
+					itemstack.stackTagCompound = null;
+				}
 			}
 		}
 	}
 
 	public static int getPrimaryColor(final ItemStack itemstack) {
-		if(itemstack != null) {
-			if(!itemstack.hasTagCompound()) {
-				itemstack.setTagCompound(new NBTTagCompound());
-			}
-
-			final NBTTagCompound nbt = itemstack.getTagCompound().getCompoundTag("CustomColor");
-
-			if(nbt != null) {
-				return nbt.getInteger("PrimaryColor");
-			}
+		if(itemstack != null && itemstack.hasTagCompound()) {
+			return itemstack.stackTagCompound.getCompoundTag("CustomColor").getInteger("PrimaryColor");
 		}
 
 		return 0;
 	}
 
 	public static int getSecondaryColor(final ItemStack itemstack) {
-		if(itemstack != null) {
-			if(!itemstack.hasTagCompound()) {
-				itemstack.setTagCompound(new NBTTagCompound());
-			}
-
-			final NBTTagCompound nbt = itemstack.getTagCompound().getCompoundTag("CustomColor");
-
-			if(nbt != null) {
-				return nbt.getInteger("SecondaryColor");
-			}
+		if(itemstack != null && itemstack.hasTagCompound()) {
+			return itemstack.stackTagCompound.getCompoundTag("CustomColor").getInteger("SecondaryColor");
 		}
 
 		return 0;
 	}
 
 	public static void setPrimaryColor(final ItemStack itemstack, final int i) {
-		NBTTagCompound nbttagcompound = itemstack.getTagCompound();
-
-		if(nbttagcompound == null) {
-			nbttagcompound = new NBTTagCompound();
-			itemstack.setTagCompound(nbttagcompound);
+		if(itemstack.stackTagCompound == null) {
+			itemstack.stackTagCompound = new NBTTagCompound();
 		}
 
-		final NBTTagCompound nbttagcompound1 = nbttagcompound.getCompoundTag("CustomColor");
-
-		if(!nbttagcompound.hasKey("CustomColor", NBT.TAG_COMPOUND)) {
-			nbttagcompound.setTag("CustomColor", nbttagcompound1);
-		}
-
-		nbttagcompound1.setInteger("PrimaryColor", i);
+		final NBTTagCompound colorNbt = itemstack.stackTagCompound.getCompoundTag("CustomColor");
+		colorNbt.setInteger("PrimaryColor", i);
+		itemstack.stackTagCompound.setTag("CustomColor", colorNbt);
 	}
 
 	public static void setSecondaryColor(final ItemStack itemstack, final int i) {
-		NBTTagCompound nbttagcompound = itemstack.getTagCompound();
-
-		if(nbttagcompound == null) {
-			nbttagcompound = new NBTTagCompound();
-			itemstack.setTagCompound(nbttagcompound);
+		if(itemstack.stackTagCompound == null) {
+			itemstack.stackTagCompound = new NBTTagCompound();
 		}
 
-		final NBTTagCompound nbttagcompound1 = nbttagcompound.getCompoundTag("CustomColor");
-
-		if(!nbttagcompound.hasKey("CustomColor", NBT.TAG_COMPOUND)) {
-			nbttagcompound.setTag("CustomColor", nbttagcompound1);
-		}
-
-		nbttagcompound1.setInteger("SecondaryColor", i);
+		final NBTTagCompound colorNbt = itemstack.stackTagCompound.getCompoundTag("CustomColor");
+		colorNbt.setInteger("SecondaryColor", i);
+		itemstack.stackTagCompound.setTag("CustomColor", colorNbt);
 	}
 
 	public static boolean areColorsIdentical(final ItemStack... itemstacks) {
