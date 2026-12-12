@@ -12,7 +12,7 @@ import net.minecraft.util.StatCollector;
 import java.util.List;
 
 public class ItemPowerCanister extends ItemEnergyContainer {
-	public final String[] tiers = {"iron", "gold", "diamond", "emerald"};
+	public static final String[] tiers = {"iron", "gold", "diamond", "emerald"};
 
 	@SideOnly(Side.CLIENT) private IIcon[] icons;
 
