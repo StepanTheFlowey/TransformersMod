@@ -11,16 +11,11 @@ import net.minecraft.util.StatCollector;
 import java.util.List;
 
 public class ItemEnergyContainer extends Item implements IEnergyContainerItem {
-	protected float capacity;
+	protected final float capacity;
 
 	public ItemEnergyContainer(final float max) {
 		setMaxStackSize(1);
 		capacity = max;
-	}
-
-	public ItemEnergyContainer setCapacity(final float max) {
-		capacity = max;
-		return this;
 	}
 
 	@Override
