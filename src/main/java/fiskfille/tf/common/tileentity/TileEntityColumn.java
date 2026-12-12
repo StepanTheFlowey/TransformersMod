@@ -13,7 +13,7 @@ import net.minecraft.util.Vec3;
 
 public class TileEntityColumn extends TileEntityMachineContainer implements IEnergyReceiver, IMultiTile {
 	public final ReceiverHandler receiverHandler = new ReceiverHandler(this);
-	public final EnergyStorage storage = new EnergyStorageInventory(this, this);
+	public final EnergyStorageInventory storage = new EnergyStorageInventory(this, this);
 
 	@Override
 	public void updateEntity() {
@@ -25,7 +25,7 @@ public class TileEntityColumn extends TileEntityMachineContainer implements IEne
 
 	@Override
 	public AxisAlignedBB getRenderBoundingBox() {
-		return super.getRenderBoundingBox().addCoord(0, 1, 0).expand(0.25F, 0, 0.25F);
+		return super.getRenderBoundingBox().addCoord(0D, 1D, 0D).expand(0.25D, 0D, 0.25D);
 	}
 
 	@Override
@@ -90,7 +90,7 @@ public class TileEntityColumn extends TileEntityMachineContainer implements IEne
 
 	@Override
 	public Vec3 getEnergyInputOffset() {
-		return Vec3.createVectorHelper(0, 1.5D, 0);
+		return Vec3.createVectorHelper(0D, 1.5D, 0D);
 	}
 
 	@Override
