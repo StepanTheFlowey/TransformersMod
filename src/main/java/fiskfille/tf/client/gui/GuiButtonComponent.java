@@ -5,7 +5,7 @@ import net.minecraft.client.resources.I18n;
 import org.lwjgl.opengl.GL11;
 
 import java.awt.*;
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class GuiButtonComponent extends GuiButtonFlat {
@@ -29,9 +29,9 @@ public class GuiButtonComponent extends GuiButtonFlat {
 	@Override
 	public List<String> getHoverText() {
 		if(enabled) {
-			return Arrays.asList(I18n.format("gui.display_station.component"));
+			return Collections.singletonList(I18n.format("gui.display_station.component"));
 		}
 
-		return Arrays.asList();
+		return Collections.emptyList();
 	}
 }
