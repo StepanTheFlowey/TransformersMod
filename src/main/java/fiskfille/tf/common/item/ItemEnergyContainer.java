@@ -26,16 +26,21 @@ public class ItemEnergyContainer extends Item implements IEnergyContainerItem {
 
 	@Override
 	public float receiveEnergy(final ItemStack itemstack, final float amount, final boolean simulate) {
-		if(!itemstack.hasTagCompound()) {
-			itemstack.setTagCompound(new NBTTagCompound());
+		if(amount <= EnergyStorage.quant) {
+			return 0F;
 		}
 
-		float energy = itemstack.getTagCompound().getFloat("Energy");
+		NBTTagCompound nbt = itemstack.getTagCompound();
+		if(nbt == null) {
+			itemstack.setTagCompound(nbt = new NBTTagCompound());
+		}
+
+		float energy = nbt.getFloat("Energy");
 		final float energyReceived = Math.min(getEnergyCapacity(itemstack) - energy, amount);
 
 		if(!simulate) {
 			energy += energyReceived;
-			itemstack.getTagCompound().setFloat("Energy", energy);
+			nbt.setFloat("Energy", energy);
 		}
 
 		return energyReceived;
@@ -43,16 +48,26 @@ public class ItemEnergyContainer extends Item implements IEnergyContainerItem {
 
 	@Override
 	public float extractEnergy(final ItemStack itemstack, final float amount, final boolean simulate) {
-		if(!itemstack.hasTagCompound() || !itemstack.getTagCompound().hasKey("Energy")) {
-			return 0;
+		final NBTTagCompound nbt = itemstack.getTagCompound();
+		if(nbt == null || !nbt.hasKey("Energy")) {
+			return 0F;
 		}
 
-		float energy = itemstack.getTagCompound().getFloat("Energy");
+		float energy = nbt.getFloat("Energy");
 		final float energyExtracted = Math.min(energy, amount);
 
 		if(!simulate) {
 			energy -= energyExtracted;
-			itemstack.getTagCompound().setFloat("Energy", energy);
+
+			if(energy < EnergyStorage.quant) {
+				nbt.removeTag("Energy");
+				if(nbt.hasNoTags()) {
+					itemstack.setTagCompound(null);
+				}
+			}
+			else {
+				nbt.setFloat("Energy", energy);
+			}
 		}
 
 		return energyExtracted;
@@ -61,16 +76,10 @@ public class ItemEnergyContainer extends Item implements IEnergyContainerItem {
 	@Override
 	public float getEnergyStored(final ItemStack itemstack) {
 		if(!itemstack.hasTagCompound() || !itemstack.getTagCompound().hasKey("Energy")) {
-			return 0;
+			return 0F;
 		}
 
-		float energy = itemstack.getTagCompound().getFloat("Energy");
-
-		if(energy <= EnergyStorage.quant) {
-			itemstack.getTagCompound().setFloat("Energy", energy = 0);
-		}
-
-		return energy;
+		return itemstack.getTagCompound().getFloat("Energy");
 	}
 
 	@Override
