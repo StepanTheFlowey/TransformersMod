@@ -21,7 +21,7 @@ public class EnergyStorageInventory extends EnergyStorage {
 
 	@Override
 	public float remove(final float amount, final boolean simulate) {
-		if(amount <= 0) {
+		if(amount <= quant) {
 			return 0;
 		}
 
@@ -52,7 +52,7 @@ public class EnergyStorageInventory extends EnergyStorage {
 
 	@Override
 	public float add(final float amount, final boolean simulate) {
-		if(amount <= 0) {
+		if(amount <= quant) {
 			return 0;
 		}
 

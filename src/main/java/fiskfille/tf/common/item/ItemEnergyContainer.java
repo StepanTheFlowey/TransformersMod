@@ -1,5 +1,6 @@
 package fiskfille.tf.common.item;
 
+import fiskfille.tf.common.energon.power.EnergyStorage;
 import fiskfille.tf.common.energon.power.IEnergyContainerItem;
 import fiskfille.tf.helper.TFFormatHelper;
 import net.minecraft.entity.player.EntityPlayer;
@@ -65,7 +66,7 @@ public class ItemEnergyContainer extends Item implements IEnergyContainerItem {
 
 		float energy = itemstack.getTagCompound().getFloat("Energy");
 
-		if(energy <= 1E-16) {
+		if(energy <= EnergyStorage.quant) {
 			itemstack.getTagCompound().setFloat("Energy", energy = 0);
 		}
 

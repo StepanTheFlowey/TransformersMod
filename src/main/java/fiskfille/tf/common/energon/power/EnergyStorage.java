@@ -18,6 +18,8 @@ public class EnergyStorage {
 	protected float energyUsage;
 	protected float lastEnergy;
 
+	public static final float quant = 1E-10F;
+
 	public EnergyStorage(final float max) {
 		maxEnergy = max;
 	}
@@ -77,7 +79,7 @@ public class EnergyStorage {
 	}
 
 	public float getEnergy() {
-		if(energy <= 1E-16) {
+		if(energy <= quant) {
 			energy = 0;
 		}
 
