@@ -27,10 +27,10 @@ import net.minecraftforge.common.util.FakePlayerFactory;
 import java.util.UUID;
 
 public class TileEntityDisplayStation extends TileEntityContainer implements IMultiTile, ITileDataCallback {
-	public boolean isRedstonePowered = false;
+	protected final GameProfile username;
 
-	public final GameProfile username;
 	public EntityPlayer fakePlayer;
+	public boolean isRedstonePowered = false;
 
 	public TileEntityDisplayStation() {
 		username = new GameProfile(UUID.randomUUID(), String.format("[%s]", new DimensionalCoords(this)));
@@ -62,8 +62,8 @@ public class TileEntityDisplayStation extends TileEntityContainer implements IMu
 		if(fakePlayer == null) {
 			final Minecraft mc = Minecraft.getMinecraft();
 
-			if(mc != null && mc.playerController != null && getWorldObj() != null) {
-				final EntityClientPlayerMP player = new EntityClientPlayerMP(mc, getWorldObj(), mc.getSession(), mc.getNetHandler(), new StatFileWriter()) {
+			if(mc != null && mc.playerController != null && worldObj != null) {
+				final EntityClientPlayerMP player = new EntityClientPlayerMP(mc, worldObj, mc.getSession(), mc.getNetHandler(), new StatFileWriter()) {
 					@Override
 					public boolean isInvisibleToPlayer(final EntityPlayer player) {
 						return true;
@@ -77,8 +77,6 @@ public class TileEntityDisplayStation extends TileEntityContainer implements IMu
 	}
 
 	public boolean canTransform() {
-		final ItemStack vehicle = getStackInSlot(6);
-
 		if(getStackInSlot(6) != null) {
 			for(int i = 0; i < 4; ++i) {
 				if(getStackInSlot(i) != null) {
