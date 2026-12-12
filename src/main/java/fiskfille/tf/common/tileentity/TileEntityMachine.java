@@ -16,6 +16,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraftforge.common.util.Constants.NBT;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import java.util.Arrays;
 import java.util.List;
 
 public abstract class TileEntityMachine extends TileEntityTF implements ITileDataCallback {
@@ -26,9 +27,7 @@ public abstract class TileEntityMachine extends TileEntityTF implements ITileDat
 	public TileEntityMachine() {
 		io = new EnumIO[ForgeDirection.VALID_DIRECTIONS.length];
 
-		for(int i = 0; i < io.length; ++i) {
-			io[i] = EnumIO.NONE;
-		}
+		Arrays.fill(io, EnumIO.NONE);
 	}
 
 	@Override
@@ -52,7 +51,7 @@ public abstract class TileEntityMachine extends TileEntityTF implements ITileDat
 
 				for(final ForgeDirection dir : list) {
 					final IEnergyContainer receiver = (IEnergyContainer) TFTileHelper.getTileBase(worldObj.getTileEntity(xCoord + dir.offsetX, yCoord + dir.offsetY + (dir.offsetY > 0 ? getBlockType().getBlockHeight() - 1 : 0), zCoord + dir.offsetZ));
-					float rate = getTransferRate(dir, io[dir.ordinal()]);
+					float rate = getTransferRate();
 
 					if(distribution == EnumDistribution.SPREAD) {
 						rate /= list.size();
@@ -115,8 +114,8 @@ public abstract class TileEntityMachine extends TileEntityTF implements ITileDat
 	}
 
 	public boolean isConfigured() {
-		for(int i = 0; i < io.length; ++i) {
-			if(io[i].ordinal() > 0) {
+		for(EnumIO enumIO : io) {
+			if(enumIO.ordinal() > 0) {
 				return true;
 			}
 		}
@@ -150,13 +149,13 @@ public abstract class TileEntityMachine extends TileEntityTF implements ITileDat
 		}
 	}
 
-	public float getTransferRate(final ForgeDirection dir, final EnumIO mode) {
+	public float getTransferRate() {
 		return 10;
 	}
 
 	public boolean canTransfer(final ForgeDirection dir) {
 		final int x = xCoord + dir.offsetX;
-		final int y = yCoord + dir.offsetY + (dir.offsetY > 0 ? ((BlockMachineBase) getBlockType()).getBlockHeight() - 1 : 0);
+		final int y = yCoord + dir.offsetY + (dir.offsetY > 0 ? getBlockType().getBlockHeight() - 1 : 0);
 		final int z = zCoord + dir.offsetZ;
 		final float f = 0.001F;
 
