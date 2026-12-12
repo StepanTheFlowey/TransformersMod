@@ -99,14 +99,13 @@ public class EnergyStorageInventory extends EnergyStorage {
 
 	@Override
 	public float getMaxEnergy() {
-		int max = 0;
+		float max = 0;
 
 		for(int i = 0; i < energyInventory.getSizeInventory(); ++i) {
 			final ItemStack stack = energyInventory.getStackInSlot(i);
 
 			if(stack != null && stack.getItem() instanceof IEnergyContainerItem) {
-				final IEnergyContainerItem container = (IEnergyContainerItem) stack.getItem();
-				max += container.getEnergyCapacity(stack);
+				max += ((IEnergyContainerItem) stack.getItem()).getEnergyCapacity(stack);
 			}
 		}
 
@@ -115,8 +114,7 @@ public class EnergyStorageInventory extends EnergyStorage {
 
 	@Override
 	public float set(final float amount) {
-		energy = Math.min(getMaxEnergy(), Math.max(0, amount));
-		return energy;
+		return energy = Math.min(getMaxEnergy(), Math.max(0, amount));
 	}
 
 	@Override
