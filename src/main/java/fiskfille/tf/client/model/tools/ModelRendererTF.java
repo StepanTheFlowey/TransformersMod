@@ -41,19 +41,11 @@ public class ModelRendererTF extends MowzieModelRenderer {
 				GL11.glTranslatef(-rotationPointX * f, -rotationPointY * f, -rotationPointZ * f);
 
 				if(rotateAngleX == 0F && rotateAngleY == 0F && rotateAngleZ == 0F) {
-					if(rotationPointX == 0F && rotationPointY == 0F && rotationPointZ == 0F) {
-						renderThis(f);
-						renderChildren(f);
-					}
-					else {
+					if(rotationPointX != 0F || rotationPointY != 0F || rotationPointZ != 0F) {
 						GL11.glTranslatef(rotationPointX * f, rotationPointY * f, rotationPointZ * f);
-						renderThis(f);
-						renderChildren(f);
-						GL11.glTranslatef(-rotationPointX * f, -rotationPointY * f, -rotationPointZ * f);
 					}
 				}
 				else {
-					GL11.glPushMatrix();
 					GL11.glTranslatef(rotationPointX * f, rotationPointY * f, rotationPointZ * f);
 
 					if(rotateAngleZ != 0F) {
@@ -67,14 +59,10 @@ public class ModelRendererTF extends MowzieModelRenderer {
 					if(rotateAngleX != 0F) {
 						GL11.glRotatef(rotateAngleX * (180F / (float) Math.PI), 1F, 0F, 0F);
 					}
-
-					renderThis(f);
-					renderChildren(f);
-					GL11.glPopMatrix();
 				}
 
-				GL11.glTranslatef(-offsetX, -offsetY, -offsetZ);
-				GL11.glScalef(1F / scaleX, 1F / scaleY, 1F / scaleZ);
+				renderThis(f);
+				renderChildren(f);
 			}
 		}
 
