@@ -257,30 +257,11 @@ public class MowzieModelRenderer extends ModelRenderer {
 				int i;
 
 				if(rotateAngleX == 0F && rotateAngleY == 0F && rotateAngleZ == 0F) {
-					if(rotationPointX == 0F && rotationPointY == 0F && rotationPointZ == 0F) {
-						GL11.glCallList(displayList);
-
-						if(childModels != null) {
-							for(i = 0; i < childModels.size(); ++i) {
-								((MowzieModelRenderer) childModels.get(i)).render(f);
-							}
-						}
-					}
-					else {
+					if(rotationPointX != 0F || rotationPointY != 0F || rotationPointZ != 0F) {
 						GL11.glTranslatef(rotationPointX * f, rotationPointY * f, rotationPointZ * f);
-						GL11.glCallList(displayList);
-
-						if(childModels != null) {
-							for(i = 0; i < childModels.size(); ++i) {
-								((MowzieModelRenderer) childModels.get(i)).render(f);
-							}
-						}
-
-						GL11.glTranslatef(-rotationPointX * f, -rotationPointY * f, -rotationPointZ * f);
 					}
 				}
 				else {
-					GL11.glPushMatrix();
 					GL11.glTranslatef(rotationPointX * f, rotationPointY * f, rotationPointZ * f);
 
 					if(rotateAngleZ != 0F) {
@@ -294,20 +275,14 @@ public class MowzieModelRenderer extends ModelRenderer {
 					if(rotateAngleX != 0F) {
 						GL11.glRotatef(rotateAngleX * (180F / (float) Math.PI), 1F, 0F, 0F);
 					}
-
-					GL11.glCallList(displayList);
-
-					if(childModels != null) {
-						for(i = 0; i < childModels.size(); ++i) {
-							((MowzieModelRenderer) childModels.get(i)).render(f);
-						}
-					}
-
-					GL11.glPopMatrix();
 				}
 
-				GL11.glTranslatef(-offsetX, -offsetY, -offsetZ);
-				GL11.glScalef(1F / scaleX, 1F / scaleY, 1F / scaleZ);
+				GL11.glCallList(displayList);
+				if(childModels != null) {
+					for(i = 0; i < childModels.size(); ++i) {
+						((MowzieModelRenderer) childModels.get(i)).render(f);
+					}
+				}
 			}
 		}
 
