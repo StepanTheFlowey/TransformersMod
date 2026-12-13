@@ -27,7 +27,7 @@ public class MowzieModelBase extends ModelBiped {
 
 	@Override
 	public ModelRenderer getRandomModelBox(final Random rand) {
-		if(parts.size() > 0) {
+		if(!parts.isEmpty()) {
 			return parts.get(rand.nextInt(parts.size()));
 		}
 
@@ -84,8 +84,6 @@ public class MowzieModelBase extends ModelBiped {
 	 * Don't use this yet. I'm trying to refine the parenting method, but it's not ready yet.
 	 */
 	protected void newAddChildTo(final ModelRenderer child, final ModelRenderer parent) {
-		Math.sqrt(Math.pow(child.rotationPointZ - parent.rotationPointZ, 2) + Math.pow(child.rotationPointY - parent.rotationPointY, 2));
-		Math.atan2(child.rotationPointY - parent.rotationPointY, child.rotationPointZ - parent.rotationPointZ);
 		parent.addChild(child);
 		child.rotateAngleX -= parent.rotateAngleX;
 		child.rotateAngleY -= parent.rotateAngleY;
@@ -227,9 +225,10 @@ public class MowzieModelBase extends ModelBiped {
 	 * @param f1     is the walk speed.
 	 */
 	public void bob(final MowzieModelRenderer box, final float speed, final float degree, final boolean bounce, final float f, final float f1) {
-		float bob = (float) (Math.sin(f * speed) * f1 * degree - f1 * degree);
+		final double v = Math.sin(f * speed) * f1 * degree;
+		float bob = (float) (v - f1 * degree);
 		if(bounce) {
-			bob = (float) -Math.abs(Math.sin(f * speed) * f1 * degree);
+			bob = (float) -Math.abs(v);
 		}
 		box.rotationPointY += bob;
 	}
@@ -311,7 +310,7 @@ public class MowzieModelBase extends ModelBiped {
 				moveY = ((AxisAlignedBB) collidingEntity).calculateYOffset(entity.boundingBox, moveY);
 			}
 
-			onGround = actualMoveY != moveY && actualMoveY < 0D;
+			onGround = actualMoveY != moveY;
 		}
 
 		return onGround || isRiding;
@@ -350,7 +349,7 @@ public class MowzieModelBase extends ModelBiped {
 
 	public void addPart(final MowzieModelRenderer mowzieModelRenderer) {
 		if(parts == null) {
-			parts = new ArrayList<MowzieModelRenderer>();
+			parts = new ArrayList<>();
 		}
 
 		parts.add(mowzieModelRenderer);
