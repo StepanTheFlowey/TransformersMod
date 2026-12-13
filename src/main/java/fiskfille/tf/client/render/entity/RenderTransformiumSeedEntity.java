@@ -17,17 +17,20 @@ public class RenderTransformiumSeedEntity extends Render {
 		shadowSize = 0.5F;
 	}
 
-	public void doRender(final EntityTransformiumSeed seed, final double x, final double y, final double z, final float rotationYaw, final float p_76986_9_) {
+	public void doRender(final EntityTransformiumSeed seed, final double x, final double y, final double z) {
 		bindTexture(getEntityTexture(seed));
 		GL11.glPushMatrix();
-		GL11.glTranslatef((float) x, (float) y, (float) z);
-		GL11.glRotatef(180, 1, 0, 0);
+		GL11.glTranslated(x, y, z);
+		GL11.glRotatef(180F, 1F, 0F, 0F);
+
 		model.render(seed);
 
+		bindTexture(new ResourceLocation(TransformersMod.modid + ":textures/models/tiles/transformium_seed_lights.png"));
 		GL11.glDisable(GL11.GL_LIGHTING);
 		TFRenderHelper.setLighting(TFRenderHelper.LIGHTING_LUMINOUS);
-		bindTexture(new ResourceLocation(TransformersMod.modid + ":textures/models/tiles/transformium_seed_lights.png"));
+
 		model.render(seed);
+
 		TFRenderHelper.resetLighting();
 		GL11.glEnable(GL11.GL_LIGHTING);
 		GL11.glPopMatrix();
@@ -40,6 +43,6 @@ public class RenderTransformiumSeedEntity extends Render {
 
 	@Override
 	public void doRender(final Entity p_76986_1_, final double p_76986_2_, final double p_76986_4_, final double p_76986_6_, final float p_76986_8_, final float p_76986_9_) {
-		this.doRender((EntityTransformiumSeed) p_76986_1_, p_76986_2_, p_76986_4_, p_76986_6_, p_76986_8_, p_76986_9_);
+		this.doRender((EntityTransformiumSeed) p_76986_1_, p_76986_2_, p_76986_4_, p_76986_6_);
 	}
 }
