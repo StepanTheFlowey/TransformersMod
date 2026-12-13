@@ -47,7 +47,7 @@ public class GuiColorSlider extends GuiSliderBase {
 			GL11.glDisable(GL11.GL_TEXTURE_2D);
 			GL11.glShadeModel(GL11.GL_SMOOTH);
 			GL11.glPushMatrix();
-			GL11.glTranslatef(xPosition + 1, yPosition + 1, 0);
+			GL11.glTranslatef(xPosition + 1, yPosition + 1, 0F);
 			tessellator.draw();
 			GL11.glPopMatrix();
 			GL11.glEnable(GL11.GL_TEXTURE_2D);
@@ -66,27 +66,6 @@ public class GuiColorSlider extends GuiSliderBase {
 			}
 
 			drawCenteredString(fontrenderer, I18n.format("gui.display_station.color.amount", displayString, (int) (percentage * 100)), xPosition + width / 2, yPosition + (height - 8) / 2, l);
-		}
-	}
-
-	@Override
-	protected void mouseDragged(final Minecraft mc, final int mouseX, final int mouseY) {
-		if(visible) {
-			if(dragging) {
-				percentage = (float) (mouseX - (xPosition + 4)) / (float) (width - 8);
-
-				if(percentage < 0F) {
-					percentage = 0F;
-				}
-
-				if(percentage > 1F) {
-					percentage = 1F;
-				}
-			}
-
-			GL11.glColor3f(1F, 1F, 1F);
-			drawTexturedModalRect(xPosition + (int) (percentage * (width - 8)), yPosition, 0, 66, 4, 20);
-			drawTexturedModalRect(xPosition + (int) (percentage * (width - 8)) + 4, yPosition, 196, 66, 4, 20);
 		}
 	}
 }
