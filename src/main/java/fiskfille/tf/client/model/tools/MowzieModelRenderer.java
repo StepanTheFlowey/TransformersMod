@@ -332,10 +332,9 @@ public class MowzieModelRenderer extends ModelRenderer {
 	protected void compileDisplayList(final float f) {
 		displayList = GLAllocation.generateDisplayLists(1);
 		GL11.glNewList(displayList, GL11.GL_COMPILE);
-		final Tessellator tessellator = Tessellator.instance;
 
 		for(final Object cube : cubeList) {
-			((ModelBox) cube).render(tessellator, f);
+			((ModelBox) cube).render(Tessellator.instance, f);
 		}
 
 		GL11.glEndList();
