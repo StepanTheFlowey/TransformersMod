@@ -1,7 +1,5 @@
 package fiskfille.tf.client.gui;
 
-import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import fiskfille.tf.TransformersMod;
@@ -22,8 +20,8 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.util.ForgeDirection;
 import org.lwjgl.opengl.GL11;
 
-import java.util.List;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 @SideOnly(Side.CLIENT)
 public class GuiIsoCondenser extends GuiContainerTF {
@@ -56,31 +54,29 @@ public class GuiIsoCondenser extends GuiContainerTF {
 
 	@Override
 	protected void actionPerformed(final GuiButton button) {
-		final int id = button.id;
-
-		if(id == 0) {
-			mc.displayGuiScreen(new GuiConfigSides(mc.thePlayer.inventory, this, tileentity));
-			TFNetworkManager.networkWrapper.sendToServer(new MessageTileTrigger(new DimensionalCoords(tileentity), mc.thePlayer, -tileentity.io.length - 1));
-		}
-		else if(id == 1) {
-			TFNetworkManager.networkWrapper.sendToServer(new MessageTileTrigger(new DimensionalCoords(tileentity), mc.thePlayer, -tileentity.io.length - 2));
+		switch(button.id) {
+			case 0:
+				mc.displayGuiScreen(new GuiConfigSides(mc.thePlayer.inventory, this, tileentity));
+				TFNetworkManager.networkWrapper.sendToServer(new MessageTileTrigger(new DimensionalCoords(tileentity), mc.thePlayer, -tileentity.io.length - 1));
+				break;
+			case 1:
+				TFNetworkManager.networkWrapper.sendToServer(new MessageTileTrigger(new DimensionalCoords(tileentity), mc.thePlayer, -tileentity.io.length - 2));
+				break;
 		}
 	}
 
 	@Override
 	protected void drawGuiContainerForegroundLayer(final int mouseX, final int mouseY) {
-		final int x = (width - xSize) / 2;
-		final int y = (height - ySize) / 2;
 		final int[][] aint = {{37, 35}, {37, 53}, {88, 35}, {88, 53}};
 
 		final String s = I18n.format("gui.isotopic_condenser");
 		fontRendererObj.drawString(s, xSize / 2 - fontRendererObj.getStringWidth(s) / 2, 6, 4210752);
 		fontRendererObj.drawString(I18n.format("container.inventory"), 8, ySize - 94, 4210752);
 
-		final Map<Block, Integer> map = Maps.newHashMap();
-		final List<Block> blocks = Lists.newArrayList();
+		final HashMap<Block, Integer> map = new HashMap<>();
+		final ArrayList<Block> blocks = new ArrayList<>();
 
-		for(final Map.Entry<ForgeDirection, Block> e : tileentity.providers.entrySet()) {
+		for(final HashMap.Entry<ForgeDirection, Block> e : tileentity.providers.entrySet()) {
 			if(!map.containsKey(e.getValue())) {
 				map.put(e.getValue(), 1);
 				blocks.add(e.getValue());
@@ -117,8 +113,9 @@ public class GuiIsoCondenser extends GuiContainerTF {
 
 	@Override
 	protected void drawGuiContainerBackgroundLayer(final float partialTicks, final int mouseX, final int mouseY) {
-		GL11.glColor3f(1F, 1F, 1F);
 		mc.getTextureManager().bindTexture(guiTextures);
+		GL11.glColor3f(1F, 1F, 1F);
+
 		final int x = (width - xSize) / 2;
 		final int y = (height - ySize) / 2;
 		drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
