@@ -20,19 +20,19 @@ public class GuiTextFieldFlat extends GuiTextField {
 	public final int width;
 	public final int height;
 
-	private String text = "";
+	private String text;
 	private int maxStringLength = 32;
 	private int cursorCounter;
-	private boolean enableBackgroundDrawing = true;
-	private boolean canLoseFocus = true;
-	private boolean isFocused;
-	private boolean isEnabled = true;
 	private int lineScrollOffset;
 	private int cursorPosition;
 	private int selectionEnd;
 	private int enabledColor = 0x373737;
 	private int disabledColor = 0x7F7F7F;
 	private boolean visible = true;
+	private boolean enableBackgroundDrawing = true;
+	private boolean canLoseFocus = true;
+	private boolean isFocused;
+	private boolean isEnabled = true;
 
 	public GuiTextFieldFlat(final FontRenderer fontRenderer, final int x, final int y, final int w) {
 		super(fontRenderer, x, y, w, 13);
@@ -67,8 +67,8 @@ public class GuiTextFieldFlat extends GuiTextField {
 
 	@Override
 	public String getSelectedText() {
-		final int start = cursorPosition < selectionEnd ? cursorPosition : selectionEnd;
-		final int end = cursorPosition < selectionEnd ? selectionEnd : cursorPosition;
+		final int start = Math.min(cursorPosition, selectionEnd);
+		final int end = Math.max(cursorPosition, selectionEnd);
 		return text.substring(start, end);
 	}
 
@@ -76,10 +76,10 @@ public class GuiTextFieldFlat extends GuiTextField {
 	public void writeText(final String s) {
 		String s1 = "";
 		final String s2 = ChatAllowedCharacters.filerAllowedCharacters(s);
-		final int i = cursorPosition < selectionEnd ? cursorPosition : selectionEnd;
-		final int j = cursorPosition < selectionEnd ? selectionEnd : cursorPosition;
+		final int i = Math.min(cursorPosition, selectionEnd);
+		final int j = Math.max(cursorPosition, selectionEnd);
 		final int k = maxStringLength - text.length() - (i - selectionEnd);
-		if(text.length() > 0) {
+		if(!text.isEmpty()) {
 			s1 = s1 + text.substring(0, i);
 		}
 
@@ -94,7 +94,7 @@ public class GuiTextFieldFlat extends GuiTextField {
 			l = s2.length();
 		}
 
-		if(text.length() > 0 && j < text.length()) {
+		if(!text.isEmpty() && j < text.length()) {
 			s1 = s1 + text.substring(j);
 		}
 
@@ -104,7 +104,7 @@ public class GuiTextFieldFlat extends GuiTextField {
 
 	@Override
 	public void deleteWords(final int num) {
-		if(text.length() != 0) {
+		if(!text.isEmpty()) {
 			if(selectionEnd != cursorPosition) {
 				writeText("");
 			}
@@ -116,7 +116,7 @@ public class GuiTextFieldFlat extends GuiTextField {
 
 	@Override
 	public void deleteFromCursor(final int num) {
-		if(text.length() != 0) {
+		if(!text.isEmpty()) {
 			if(selectionEnd != cursorPosition) {
 				writeText("");
 			}
@@ -195,12 +195,11 @@ public class GuiTextFieldFlat extends GuiTextField {
 	@Override
 	public void setCursorPosition(final int pos) {
 		cursorPosition = pos;
-		final int j = text.length();
-
 		if(cursorPosition < 0) {
 			cursorPosition = 0;
 		}
 
+		final int j = text.length();
 		if(cursorPosition > j) {
 			cursorPosition = j;
 		}
@@ -396,7 +395,7 @@ public class GuiTextFieldFlat extends GuiTextField {
 				k = s.length();
 			}
 
-			if(s.length() > 0) {
+			if(!s.isEmpty()) {
 				final String s1 = flag ? s.substring(0, j) : s;
 				j1 = fontRendererObj.drawString(s1, l, i1, i);
 			}
@@ -412,7 +411,7 @@ public class GuiTextFieldFlat extends GuiTextField {
 				--j1;
 			}
 
-			if(s.length() > 0 && flag && j < s.length()) {
+			if(!s.isEmpty() && flag && j < s.length()) {
 				fontRendererObj.drawString(s.substring(j), j1, i1, i);
 			}
 
@@ -456,7 +455,7 @@ public class GuiTextFieldFlat extends GuiTextField {
 		}
 
 		final Tessellator tessellator = Tessellator.instance;
-		GL11.glColor4f(0F, 0F, 255F, 255F);
+		GL11.glColor3f(0F, 0F, 1F);
 		GL11.glDisable(GL11.GL_TEXTURE_2D);
 		GL11.glEnable(GL11.GL_COLOR_LOGIC_OP);
 		GL11.glLogicOp(GL11.GL_OR_REVERSE);
