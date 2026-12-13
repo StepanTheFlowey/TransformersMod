@@ -15,6 +15,5 @@ public class RenderBlank extends Render {
 	}
 
 	@Override
-	public void doRender(final Entity entity, final double x, final double y, final double z, final float yaw, final float partialTicks) {
-	}
+	public void doRender(final Entity entity, final double x, final double y, final double z, final float yaw, final float partialTicks) {}
 }
