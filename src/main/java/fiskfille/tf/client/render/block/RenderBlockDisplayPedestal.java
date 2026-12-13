@@ -44,12 +44,11 @@ public class RenderBlockDisplayPedestal implements ISimpleBlockRenderingHandler 
 
 	@Override
 	public void renderInventoryBlock(final Block block, final int metadata, final int modelID, final RenderBlocks renderer) {
-		final BlockIcon[] icons = BlockDisplayPedestal.getTexture(metadata);
-		final AxisAlignedBB[] bounds = BlockDisplayPedestal.getBounds();
-
 		GL11.glRotatef(90F, 0F, 1F, 0F);
 		GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
 
+		final BlockIcon[] icons = BlockDisplayPedestal.getTexture(metadata);
+		final AxisAlignedBB[] bounds = BlockDisplayPedestal.getBounds();
 		for(int i = 0; i < Math.min(icons.length, bounds.length); ++i) {
 			final AxisAlignedBB aabb = bounds[i];
 
@@ -59,7 +58,6 @@ public class RenderBlockDisplayPedestal implements ISimpleBlockRenderingHandler 
 		}
 
 		renderer.clearOverrideBlockTexture();
-		GL11.glTranslatef(0.5F, 0.5F, 0.5F);
 	}
 
 	@Override

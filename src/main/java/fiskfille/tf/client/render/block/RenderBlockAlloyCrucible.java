@@ -37,8 +37,6 @@ public class RenderBlockAlloyCrucible implements ISimpleBlockRenderingHandler {
 		block.setBlockBoundsForItemRender();
 		renderer.setRenderBoundsFromBlock(block);
 		TFRenderHelper.renderBlock(block, metadata, renderer);
-
-		GL11.glTranslatef(0.5F, 0.5F, 0.5F);
 	}
 
 	@Override

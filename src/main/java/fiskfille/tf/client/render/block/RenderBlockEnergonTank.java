@@ -84,7 +84,7 @@ public class RenderBlockEnergonTank implements ISimpleBlockRenderingHandler {
 			renderer.uvRotateBottom = 1;
 		}
 
-		final float min = connectAbove || connectBelow ? 0.002F : 0.002F;
+		final float min = 0.002F;
 		final float max = 1F - min;
 
 		for(int i = 0; i < 2; ++i) {
