@@ -19,11 +19,11 @@ public class RenderBassCharge extends Render {
 		final float yaw = entity.prevRotationYaw + (entity.rotationYaw - entity.prevRotationYaw) * partialTicks;
 
 		GL11.glPushMatrix();
-		GL11.glTranslatef((float) x, (float) y, (float) z);
+		GL11.glTranslated(x, y, z);
 		GL11.glRotatef(pitch, 1F, 0F, 0F);
 		GL11.glRotatef(yaw, 0F, 1F, 0F);
 
-		final float f1 = 0.2F + (float) entity.ticksExisted / 10;
+		final float f1 = 0.2F + entity.ticksExisted / 10F;
 		GL11.glScalef(f1, f1, f1);
 
 		GL11.glDepthMask(false);
@@ -32,12 +32,8 @@ public class RenderBassCharge extends Render {
 		GL11.glAlphaFunc(GL11.GL_GREATER, 0.003921569F);
 		GL11.glDisable(GL11.GL_TEXTURE_2D);
 		GL11.glDisable(GL11.GL_LIGHTING);
+		GL11.glColor4f(112F / 255F, 145F / 255F, 1F, (20 - entity.ticksExisted) / 20F);
 
-		final float r = 112F / 255;
-		final float g = 145F / 255;
-		final float b = 1F;
-		final float a = (float) (20 - entity.ticksExisted) / 20;
-		GL11.glColor4f(r, g, b, a);
 		model.render();
 
 		GL11.glEnable(GL11.GL_TEXTURE_2D);
