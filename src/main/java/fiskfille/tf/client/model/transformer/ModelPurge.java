@@ -1129,11 +1129,11 @@ public class ModelPurge extends ModelTransformerBase {
 			faceTarget(headbase, 1, rotationYaw, rotationPitch);
 
 			if(!wearingChest) {
-				headbase.rotationPointY += 0.5;
-				headbase.rotationPointZ -= 0.5;
+				headbase.rotationPointY += 0.5F;
+				headbase.rotationPointZ -= 0.5F;
 
 				if(TFHelper.getTransformerFromArmor(player, 2) instanceof TransformerSkystrike) {
-					headbase.rotationPointY -= 1.5;
+					headbase.rotationPointY -= 1.5F;
 				}
 			}
 		}
@@ -1175,30 +1175,27 @@ public class ModelPurge extends ModelTransformerBase {
 		upperArmL.rotateAngleZ -= 0.05F;
 		lowerArmR.rotateAngleX -= 0.1F;
 		lowerArmL.rotateAngleX -= 0.1F;
-		upperLegR.rotateAngleY += 0.2;
-		upperLegL.rotateAngleY -= 0.2;
-		upperLegR.rotateAngleX -= 0.2;
-		upperLegL.rotateAngleX -= 0.2;
-		lowerlegR1.rotateAngleX += 0.15;
-		lowerlegL1.rotateAngleX += 0.15;
+		upperLegR.rotateAngleY += 0.2F;
+		upperLegL.rotateAngleY -= 0.2F;
+		upperLegR.rotateAngleX -= 0.2F;
+		upperLegL.rotateAngleX -= 0.2F;
+		lowerlegR1.rotateAngleX += 0.15F;
+		lowerlegL1.rotateAngleX += 0.15F;
 		waist.rotateAngleX += 0.1F;
 		skirtR1.rotateAngleZ += 0.1F;
 		skirtL1.rotateAngleZ -= 0.1F;
 
-		final ModelRendererTF armR = torsobaseR;
-		final ModelRendererTF armL = torsobaseL;
-
-		bob(waist, 1F * globalSpeed, 1.7F * globalDegree, false, limbSwing, limbSwingAmount);
-		waist.rotationPointY += 1.2 * limbSwingAmount;
-		walk(waist, 1F * globalSpeed, 0.05F * globalDegree, false, 1, 0.15F * limbSwingAmount * backwardInverter, limbSwing, limbSwingAmount);
-		walk(torsobase, 1F * globalSpeed, 0.05F * globalDegree, false, 1, 0.15F * limbSwingAmount * backwardInverter, limbSwing, limbSwingAmount);
+		bob(waist, globalSpeed, 1.7F * globalDegree, false, limbSwing, limbSwingAmount);
+		waist.rotationPointY += 1.2F * limbSwingAmount;
+		walk(waist, globalSpeed, 0.05F * globalDegree, false, 1, 0.15F * limbSwingAmount * backwardInverter, limbSwing, limbSwingAmount);
+		walk(torsobase, globalSpeed, 0.05F * globalDegree, false, 1, 0.15F * limbSwingAmount * backwardInverter, limbSwing, limbSwingAmount);
 		swing(torsobase, 0.5F * globalSpeed, 0.4F * globalDegree, true, 0, 0, limbSwing, limbSwingAmount);
 		swing(waist, 0.5F * globalSpeed, 0.2F * globalDegree, false, 0, 0, limbSwing, limbSwingAmount);
 		swing(headbase, 0.5F * globalSpeed, 0.2F * globalDegree, true, 0, 0, limbSwing, limbSwingAmount);
-		walk(headbase, 1F * globalSpeed, -0.1F * globalDegree, false, 1F, -0.3F * limbSwingAmount * backwardInverter, limbSwing, limbSwingAmount);
+		walk(headbase, globalSpeed, -0.1F * globalDegree, false, 1, -0.3F * limbSwingAmount * backwardInverter, limbSwing, limbSwingAmount);
 
 		swing(headbase, 0.5F * globalSpeed, 0.4F * globalDegree, false, 0, 0, limbSwing, limbSwingAmount);
-		headbase.rotationPointX += 0.6 * globalDegree * limbSwingAmount * Math.cos(limbSwing * 0.5F * globalSpeed);
+		headbase.rotationPointX += 0.6F * globalDegree * limbSwingAmount * Math.cos(limbSwing * 0.5F * globalSpeed);
 
 		swing(upperLegR, 0.5F * globalSpeed, 0F * globalDegree, false, 0, -0.15F, limbSwing, limbSwingAmount);
 		swing(upperLegL, 0.5F * globalSpeed, 0F * globalDegree, false, 0, 0.15F, limbSwing, limbSwingAmount);
@@ -1206,51 +1203,51 @@ public class ModelPurge extends ModelTransformerBase {
 		walk(upperLegL, 0.5F * globalSpeed, 1.2F * globalDegree, true, 0, 0, limbSwing, limbSwingAmount);
 		walk(lowerlegR1, 0.5F * globalSpeed, 1.2F * globalDegree, false, -2.2F * backwardInverter, 0.6F, limbSwing, limbSwingAmount);
 		walk(lowerlegL1, 0.5F * globalSpeed, 1.2F * globalDegree, true, -2.2F * backwardInverter, 0.6F, limbSwing, limbSwingAmount);
-		walk(armR, 0.5F * globalSpeed, 0.5F * globalDegree, true, 0F, -0.3F * limbSwingAmount * backwardInverter, limbSwing, limbSwingAmount);
-		walk(armL, 0.5F * globalSpeed, 0.5F * globalDegree, false, 0F, -0.3F * limbSwingAmount * backwardInverter, limbSwing, limbSwingAmount);
+		walk(torsobaseR, 0.5F * globalSpeed, 0.5F * globalDegree, true, 0F, -0.3F * limbSwingAmount * backwardInverter, limbSwing, limbSwingAmount);
+		walk(torsobaseL, 0.5F * globalSpeed, 0.5F * globalDegree, false, 0F, -0.3F * limbSwingAmount * backwardInverter, limbSwing, limbSwingAmount);
 		walk(lowerArmR, 0.5F * globalSpeed, 0.5F * globalDegree, true, -1F * backwardInverter, -0.5F * limbSwingAmount, limbSwing, limbSwingAmount);
 		walk(lowerArmL, 0.5F * globalSpeed, 0.5F * globalDegree, false, -1F * backwardInverter, -0.5F * limbSwingAmount, limbSwing, limbSwingAmount);
 
-		flap(skirtR1, 1F * globalSpeed, 0.2F * globalDegree, false, -1, 0, limbSwing, limbSwingAmount);
-		flap(skirtL1, 1F * globalSpeed, 0.2F * globalDegree, true, -1, 0, limbSwing, limbSwingAmount);
-		walk(barrelbase1, 1F * globalSpeed, -0.3F * globalDegree, false, -1, 0, limbSwing, limbSwingAmount);
+		flap(skirtR1, globalSpeed, 0.2F * globalDegree, false, -1, 0, limbSwing, limbSwingAmount);
+		flap(skirtL1, globalSpeed, 0.2F * globalDegree, true, -1, 0, limbSwing, limbSwingAmount);
+		walk(barrelbase1, globalSpeed, -0.3F * globalDegree, false, -1, 0, limbSwing, limbSwingAmount);
 
 		if(player.isSneaking()) {
 			waist.rotationPointY += 1.8F;
 			waist.rotateAngleX -= 0.1F;
-			torsoconnector.rotateAngleX += 0.5;
-			headbase.rotateAngleX -= 0.5;
-			upperLegR.rotateAngleX -= 0.7;
-			upperLegL.rotateAngleX -= 0.7;
-			upperLegR.rotateAngleY += 0.2;
-			upperLegL.rotateAngleY -= 0.2;
-			lowerlegR1.rotateAngleX += 1.1;
-			lowerlegL1.rotateAngleX += 1.1;
-			feetbaseR1.rotateAngleX -= 0.3;
-			feetbaseL1.rotateAngleX -= 0.3;
-			upperArmR.rotateAngleX -= 0.5;
-			upperArmL.rotateAngleX -= 0.5;
-			upperArmR.rotateAngleZ += 0.5;
-			upperArmL.rotateAngleZ -= 0.5;
-			lowerArmR.rotateAngleZ -= 0.5;
-			lowerArmL.rotateAngleZ += 0.5;
+			torsoconnector.rotateAngleX += 0.5F;
+			headbase.rotateAngleX -= 0.5F;
+			upperLegR.rotateAngleX -= 0.7F;
+			upperLegL.rotateAngleX -= 0.7F;
+			upperLegR.rotateAngleY += 0.2F;
+			upperLegL.rotateAngleY -= 0.2F;
+			lowerlegR1.rotateAngleX += 1.1F;
+			lowerlegL1.rotateAngleX += 1.1F;
+			feetbaseR1.rotateAngleX -= 0.3F;
+			feetbaseL1.rotateAngleX -= 0.3F;
+			upperArmR.rotateAngleX -= 0.5F;
+			upperArmL.rotateAngleX -= 0.5F;
+			upperArmR.rotateAngleZ += 0.5F;
+			upperArmL.rotateAngleZ -= 0.5F;
+			lowerArmR.rotateAngleZ -= 0.5F;
+			lowerArmL.rotateAngleZ += 0.5F;
 		}
 	}
 
 	@Override
 	public void doIdleAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {
-		walk(torsoconnector, 0.08F, 0.1F, true, 1, 0, ticks, 1F);
-		walk(torsobase, 0.08F, 0.15F, false, 1, 0, ticks, 1F);
-		flap(trackconnectorR3, 0.08F, 0.1F, false, 1, 0, ticks, 1F);
-		flap(trackconnectorL3, 0.08F, 0.1F, true, 1, 0, ticks, 1F);
-		walk(headbase, 0.08F, 0.05F, true, 1, 0, ticks, 1F);
-		walk(upperArmR, 0.08F, 0.05F, true, 1, 0, ticks, 1F);
-		walk(upperArmL, 0.08F, 0.05F, true, 1, 0, ticks, 1F);
+		walk(torsoconnector, 0.08F, 0.1F, true, 1, 0, ticks, 1);
+		walk(torsobase, 0.08F, 0.15F, false, 1, 0, ticks, 1);
+		flap(trackconnectorR3, 0.08F, 0.1F, false, 1, 0, ticks, 1);
+		flap(trackconnectorL3, 0.08F, 0.1F, true, 1, 0, ticks, 1);
+		walk(headbase, 0.08F, 0.05F, true, 1, 0, ticks, 1);
+		walk(upperArmR, 0.08F, 0.05F, true, 1, 0, ticks, 1);
+		walk(upperArmL, 0.08F, 0.05F, true, 1, 0, ticks, 1);
 
-		flap(upperArmR, 0.08F, 0.05F, true, 1, 0, ticks, 1F);
-		flap(upperArmL, 0.08F, 0.05F, false, 1, 0, ticks, 1F);
-		walk(lowerArmR, 0.08F, 0.1F, true, 1, 0, ticks, 1F);
-		walk(lowerArmL, 0.08F, 0.1F, true, 1, 0, ticks, 1F);
+		flap(upperArmR, 0.08F, 0.05F, true, 1, 0, ticks, 1);
+		flap(upperArmL, 0.08F, 0.05F, false, 1, 0, ticks, 1);
+		walk(lowerArmR, 0.08F, 0.1F, true, 1, 0, ticks, 1);
+		walk(lowerArmL, 0.08F, 0.1F, true, 1, 0, ticks, 1);
 	}
 
 	@Override
@@ -1260,41 +1257,41 @@ public class ModelPurge extends ModelTransformerBase {
 		final float upwardPose = (float) (1 / (1 + Math.exp(-20 * (motionY + 0.2))));
 		final float downwardPose = (float) (1 / (1 + Math.exp(10 * (motionY + 0.2))));
 
-		waist.rotateAngleX += 0.2 * limbSwingAmount * backwardInverter;
+		waist.rotateAngleX += 0.2F * limbSwingAmount * backwardInverter;
 
-		stomach1.rotateAngleX += 0.2 * upwardPose;
-		chestplate1.rotateAngleX -= 0.4 * upwardPose;
-		headbase.rotateAngleX += 0.6 * upwardPose;
+		stomach1.rotateAngleX += 0.2F * upwardPose;
+		chestplate1.rotateAngleX -= 0.4F * upwardPose;
+		headbase.rotateAngleX += 0.6F * upwardPose;
 
-		upperArmR.rotateAngleX += 0.1 * upwardPose;
-		upperArmL.rotateAngleX += 0.1 * upwardPose;
-		upperArmR.rotateAngleZ -= 0.1 * upwardPose;
-		upperArmL.rotateAngleZ += 0.1 * upwardPose;
-		lowerArmR.rotateAngleX += 0.2 * upwardPose;
-		lowerArmL.rotateAngleX += 0.2 * upwardPose;
+		upperArmR.rotateAngleX += 0.1F * upwardPose;
+		upperArmL.rotateAngleX += 0.1F * upwardPose;
+		upperArmR.rotateAngleZ -= 0.1F * upwardPose;
+		upperArmL.rotateAngleZ += 0.1F * upwardPose;
+		lowerArmR.rotateAngleX += 0.2F * upwardPose;
+		lowerArmL.rotateAngleX += 0.2F * upwardPose;
 
-		upperLegR.rotateAngleX += 0.2 * upwardPose;
-		upperLegL.rotateAngleX -= 1 * upwardPose;
-		lowerlegR1.rotateAngleX += 0.3 * upwardPose;
-		lowerlegL1.rotateAngleX += 1.5 * upwardPose;
+		upperLegR.rotateAngleX += 0.2F * upwardPose;
+		upperLegL.rotateAngleX -= upwardPose;
+		lowerlegR1.rotateAngleX += 0.3F * upwardPose;
+		lowerlegL1.rotateAngleX += 1.5F * upwardPose;
 
 		walk(upperLegR, 0.5F * globalSpeed, 0.2F * globalDegree * downwardPose, false, 0, 0, limbSwing, limbSwingAmount);
 		walk(upperLegL, 0.5F * globalSpeed, 0.2F * globalDegree * downwardPose, true, 0, 0, limbSwing, limbSwingAmount);
 		walk(lowerlegR1, 0.5F * globalSpeed, 0.2F * globalDegree * downwardPose, false, -2.2F * backwardInverter, 0F, limbSwing, limbSwingAmount);
 		walk(lowerlegL1, 0.5F * globalSpeed, 0.2F * globalDegree * downwardPose, true, -2.2F * backwardInverter, 0F, limbSwing, limbSwingAmount);
 
-		waist.rotateAngleX -= 0.2 * downwardPose;
-		stomach1.rotateAngleX += 0.3 * downwardPose;
-		chestplate1.rotateAngleX += 0.3 * downwardPose;
-		headbase.rotateAngleX += 0.3 * downwardPose;
-		upperLegR.rotateAngleX -= 1.2 * downwardPose;
-		upperLegL.rotateAngleX -= 0.2 * downwardPose;
+		waist.rotateAngleX -= 0.2F * downwardPose;
+		stomach1.rotateAngleX += 0.3F * downwardPose;
+		chestplate1.rotateAngleX += 0.3F * downwardPose;
+		headbase.rotateAngleX += 0.3F * downwardPose;
+		upperLegR.rotateAngleX -= 1.2F * downwardPose;
+		upperLegL.rotateAngleX -= 0.2F * downwardPose;
 		lowerlegR1.rotateAngleX += 2 * downwardPose;
-		lowerlegL1.rotateAngleX += 0.5 * downwardPose;
-		upperArmR.rotateAngleZ += 1 * downwardPose;
-		upperArmL.rotateAngleZ -= 1 * downwardPose;
-		lowerArmR.rotateAngleX -= 1 * downwardPose;
-		lowerArmL.rotateAngleX -= 1 * downwardPose;
+		lowerlegL1.rotateAngleX += 0.5F * downwardPose;
+		upperArmR.rotateAngleZ += downwardPose;
+		upperArmL.rotateAngleZ -= downwardPose;
+		lowerArmR.rotateAngleX -= downwardPose;
+		lowerArmL.rotateAngleX -= downwardPose;
 	}
 
 	@Override
