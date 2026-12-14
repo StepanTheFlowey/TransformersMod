@@ -44,7 +44,6 @@ public class RenderItemDataCore implements IItemRenderer {
 	public void render(final ItemStack itemstack) {
 		final Block block = TFBlocks.groundBridgeControlPanel;
 		final Tessellator tessellator = Tessellator.instance;
-		final float colorMultiplier = 1;
 
 		GL11.glEnable(GL11.GL_BLEND);
 		GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
@@ -53,9 +52,9 @@ public class RenderItemDataCore implements IItemRenderer {
 		for(int i = 0; i < 2; ++i) {
 			final IIcon icon = itemstack.getItem().getIcon(itemstack, i);
 			final int color = itemstack.getItem().getColorFromItemStack(itemstack, i);
-			final float f1 = (float) (color >> 16 & 255) / 255;
-			final float f2 = (float) (color >> 8 & 255) / 255;
-			final float f3 = (float) (color & 255) / 255;
+			final float r = (color >> 16 & 255) / 255F;
+			final float g = (color >> 8 & 255) / 255F;
+			final float b = (color & 255) / 255F;
 
 			if(i == 1) {
 				GL11.glDisable(GL11.GL_LIGHTING);
@@ -63,7 +62,7 @@ public class RenderItemDataCore implements IItemRenderer {
 			}
 
 			if(renderBlocks.useInventoryTint) {
-				GL11.glColor4f(f1 * colorMultiplier, f2 * colorMultiplier, f3 * colorMultiplier, 1);
+				GL11.glColor3f(r, g, b);
 			}
 
 			renderBlocks.setRenderBounds(0, 0, 0, 1, 1, 1);
