@@ -1,6 +1,5 @@
 package fiskfille.tf.common.tileentity;
 
-import com.google.common.collect.Maps;
 import fiskfille.tf.common.chunk.ForcedChunk;
 import fiskfille.tf.common.chunk.SubTicket;
 import fiskfille.tf.common.chunk.TFChunkManager;
@@ -17,8 +16,8 @@ import net.minecraft.util.Vec3;
 import net.minecraftforge.common.ForgeChunkManager.Ticket;
 import net.minecraftforge.common.util.Constants.NBT;
 
-import java.util.Map;
-import java.util.Set;
+import java.util.HashMap;
+import java.util.HashSet;
 
 public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmitter, IEnergyReceiver, IChunkLoaderTile, IMultiTile {
 	public final ReceiverHandler receiverHandler = new ReceiverHandler(this);
@@ -26,7 +25,7 @@ public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmi
 
 	public final EnergyStorage storage = new EnergyStorageRelay(this);
 
-	public final Map<DimensionalCoords, Float> netEnergyTransfer = Maps.newHashMap();
+	public final HashMap<DimensionalCoords, Float> netEnergyTransfer = new HashMap<>();
 	public float energyTransfer;
 	public float energyReceived;
 	public float energyExtracted;
@@ -56,7 +55,7 @@ public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmi
 				data.isPowered = energyTransfer > 0 || TFEnergyHelper.canPowerChainReach(this);
 				data.invertCurrent.clear();
 
-				for(final Map.Entry<DimensionalCoords, Float> e : netEnergyTransfer.entrySet()) {
+				for(final HashMap.Entry<DimensionalCoords, Float> e : netEnergyTransfer.entrySet()) {
 					if(e.getValue() < 0) {
 						data.invertCurrent.add(e.getKey());
 					}
@@ -91,7 +90,7 @@ public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmi
 		AxisAlignedBB bounds = AxisAlignedBB.getBoundingBox(xCoord, yCoord, zCoord, xCoord + 1, yCoord + 1, zCoord + 1).addCoord(0, 1.25F, 0);
 
 		if(isValid(getBlockMetadata())) {
-			final Set<ReceiverEntry> receivers = data.transmissionHandler.getReceivers();
+			final HashSet<ReceiverEntry> receivers = data.transmissionHandler.getReceivers();
 
 			for(final ReceiverEntry entry : receivers) {
 				final TileEntity tile = entry.getTile();
