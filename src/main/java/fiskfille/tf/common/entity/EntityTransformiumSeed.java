@@ -20,7 +20,6 @@ import java.util.List;
 public class EntityTransformiumSeed extends Entity {
 	public int fuse;
 	public int maxFuse;
-	private EntityLivingBase placedBye;
 
 	public EntityTransformiumSeed(final World world) {
 		super(world);
@@ -36,12 +35,10 @@ public class EntityTransformiumSeed extends Entity {
 		prevPosX = x;
 		prevPosY = y;
 		prevPosZ = z;
-		placedBye = entity;
 	}
 
 	@Override
-	protected void entityInit() {
-	}
+	protected void entityInit() {}
 
 	@Override
 	protected boolean canTriggerWalking() {
@@ -154,10 +151,5 @@ public class EntityTransformiumSeed extends Entity {
 	}
 
 	@Override
-	public void setPositionAndRotation2(final double x, final double y, final double z, final float yaw, final float pitch, final int steps) {
-	}
-
-	public EntityLivingBase getSeedPlacedBy() {
-		return placedBye;
-	}
+	public void setPositionAndRotation2(final double x, final double y, final double z, final float yaw, final float pitch, final int steps) {}
 }
