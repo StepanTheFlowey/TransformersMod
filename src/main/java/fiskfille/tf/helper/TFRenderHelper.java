@@ -8,9 +8,7 @@ import fiskfille.tf.common.energon.power.*;
 import fiskfille.tf.common.item.ItemCSD.DimensionalCoords;
 import fiskfille.tf.common.item.armor.ItemTransformerArmor;
 import fiskfille.tf.common.tick.ClientTickHandler;
-import fiskfille.tf.common.tileentity.TileEntityMachine;
 import fiskfille.tf.common.tileentity.TileEntityRelayTower;
-import fiskfille.tf.common.transformer.base.Transformer;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
@@ -185,7 +183,7 @@ public final class TFRenderHelper {
 		GL11.glRotated(pitch, 1, 0, 0);
 	}
 
-	public static void renderEnergyTransmissions(final TileEntity transmitterTile, final double x, final double y, final double z, final float partialTicks) {
+	public static void renderEnergyTransmissions(final TileEntity transmitterTile, final double x, final double y, final double z) {
 		GL11.glPushMatrix();
 		GL11.glDisable(GL11.GL_LIGHTING);
 		GL11.glDisable(GL11.GL_TEXTURE_2D);
