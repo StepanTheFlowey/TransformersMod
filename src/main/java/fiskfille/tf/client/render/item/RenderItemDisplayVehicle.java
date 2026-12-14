@@ -59,8 +59,6 @@ public class RenderItemDisplayVehicle implements IItemRenderer {
 		else if(type == ItemRenderType.INVENTORY) {
 			GL11.glPushMatrix();
 			GL11.glRotatef(180, 1, 0, 0);
-			GL11.glRotatef(0, 0, 1, 0);
-			GL11.glRotatef(0, 0, 0, 1);
 			GL11.glTranslatef(0, -1, 0);
 
 			vehicleModel.renderDisplayVehicle(item);
@@ -69,8 +67,6 @@ public class RenderItemDisplayVehicle implements IItemRenderer {
 		else if(type == ItemRenderType.ENTITY) {
 			GL11.glPushMatrix();
 			GL11.glRotatef(180, 1, 0, 0);
-			GL11.glRotatef(0, 0, 1, 0);
-			GL11.glRotatef(0, 0, 0, 1);
 			GL11.glTranslatef(0, -0.5F, 0);
 
 			final float scale = 0.5F;

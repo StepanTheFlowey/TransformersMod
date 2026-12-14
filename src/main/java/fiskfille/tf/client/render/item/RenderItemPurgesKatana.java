@@ -27,8 +27,6 @@ public class RenderItemPurgesKatana implements IItemRenderer {
 
 		if(type == ItemRenderType.EQUIPPED_FIRST_PERSON || type == ItemRenderType.FIRST_PERSON_MAP) {
 			GL11.glPushMatrix();
-			GL11.glRotatef(0, 1F, 0F, 0F);
-			GL11.glRotatef(0, 0F, 1F, 0F);
 			GL11.glRotatef(210, 0F, 0F, 1F);
 			GL11.glTranslatef(-0.7F, 0.2F, -0F);
 

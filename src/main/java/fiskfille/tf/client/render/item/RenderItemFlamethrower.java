@@ -52,7 +52,6 @@ public class RenderItemFlamethrower implements IItemRenderer {
 			GL11.glPushMatrix();
 			GL11.glTranslatef(0.8F, 0.3F, -0.025F);
 			GL11.glRotatef(-135, 0, 0, 1);
-			GL11.glRotatef(0, 0, 0, 1);
 			GL11.glRotatef(185, 0, 1, 0);
 
 			final float f = 0.9F;

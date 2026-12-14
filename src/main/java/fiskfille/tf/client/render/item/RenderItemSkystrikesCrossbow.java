@@ -39,7 +39,6 @@ public class RenderItemSkystrikesCrossbow implements IItemRenderer {
 					GL11.glTranslatef(0.4F, 0.3F, -0.4F);
 				}
 				else {
-					GL11.glRotatef(0, 1F, 0F, 0F);
 					GL11.glRotatef(-10, 0F, 1F, 0F);
 					GL11.glRotatef(40, 0F, 0F, 1F);
 					GL11.glTranslatef(0.8F, -0.2F, -0.1F);
