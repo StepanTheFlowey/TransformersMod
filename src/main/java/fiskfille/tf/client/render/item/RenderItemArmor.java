@@ -8,9 +8,7 @@ import fiskfille.tf.helper.TFArmorDyeHelper;
 import fiskfille.tf.helper.TFRenderHelper;
 import fiskfille.tf.helper.TFTextureHelper;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.client.IItemRenderer;
 import org.lwjgl.opengl.GL11;
@@ -46,10 +44,6 @@ public class RenderItemArmor implements IItemRenderer {
 				break;
 			case 1:
 				GL11.glScalef(0.8F, 0.8F, 0.8F);
-				break;
-			case 2:
-			case 3:
-				GL11.glScalef(1F, 1F, 1F);
 				break;
 		}
 
@@ -120,31 +114,6 @@ public class RenderItemArmor implements IItemRenderer {
 		}
 
 		GL11.glDisable(GL11.GL_BLEND);
-	}
-
-	private void renderGlint(final int p_77018_1_, final int x, final int y, final int width, final int height) {
-		final float zLevel = 0;
-
-		for(int j1 = 0; j1 < 2; ++j1) {
-			OpenGlHelper.glBlendFunc(772, 1, 0, 0);
-			final float f = 0.00390625F;
-			final float f1 = 0.00390625F;
-			final float f2 = Minecraft.getSystemTime() % (3000 + j1 * 1873) / (3000 + j1 * 1873) * 256;
-			final float f3 = 0;
-			final Tessellator tessellator = Tessellator.instance;
-			float f4 = 4;
-
-			if(j1 == 1) {
-				f4 = -1;
-			}
-
-			tessellator.startDrawingQuads();
-			tessellator.addVertexWithUV(x, y + height, zLevel, (f2 + height * f4) * f, (f3 + height) * f1);
-			tessellator.addVertexWithUV(x + width, y + height, zLevel, (f2 + width + height * f4) * f, (f3 + height) * f1);
-			tessellator.addVertexWithUV(x + width, y, zLevel, (f2 + width) * f, f3 * f1);
-			tessellator.addVertexWithUV(x, y, zLevel, f2 * f, f3 * f1);
-			tessellator.draw();
-		}
 	}
 
 	private void renderArmor(final ItemRenderType type, final ModelTransformerBase model) {
