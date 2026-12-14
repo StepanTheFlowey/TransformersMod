@@ -18,18 +18,14 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.DimensionManager;
 
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class MessagePlayerJoin extends MessageSyncBase {
 	private Map<Transformer, Boolean> canTransform;
-	private Map<Integer, String> dimensionNames = Maps.newHashMap();
+	private Map<Integer, String> dimensionNames = new HashMap<>();
 	private Integer[] dimensionIDs;
 
-	public MessagePlayerJoin() {
-	}
+	public MessagePlayerJoin() {}
 
 	public MessagePlayerJoin(final EntityPlayer player) {
 		super(player);
@@ -46,8 +42,7 @@ public class MessagePlayerJoin extends MessageSyncBase {
 		final Integer[] ids = DimensionManager.getIDs();
 		dimensionNames = TFDimensionHelper.dimensionNames;
 
-		for(int i = 0; i < ids.length; ++i) {
-			final int id = ids[i];
+		for(final int id : ids) {
 			final WorldServer world = MinecraftServer.getServer().worldServerForDimension(id);
 
 			if(world != null && world.provider != null) {
@@ -57,20 +52,13 @@ public class MessagePlayerJoin extends MessageSyncBase {
 
 		final List<Integer> list = Lists.newArrayList();
 
-		for(int i = 0; i < ids.length; ++i) {
-			final int id = ids[i];
-
+		for(final int id : ids) {
 			if(DimensionManager.shouldLoadSpawn(id)) {
 				list.add(id);
 			}
 		}
 
-		Collections.sort(list, new Comparator<Integer>() {
-			@Override
-			public int compare(final Integer arg0, final Integer arg1) {
-				return Double.valueOf(arg0).compareTo(Double.valueOf(arg1));
-			}
-		});
+		list.sort(Comparator.comparing(Double::valueOf));
 
 		TFDimensionHelper.dimensionIDs = dimensionIDs = list.toArray(new Integer[list.size()]);
 	}
@@ -114,8 +102,8 @@ public class MessagePlayerJoin extends MessageSyncBase {
 
 		buf.writeInt(dimensionIDs.length);
 
-		for(int i = 0; i < dimensionIDs.length; ++i) {
-			buf.writeInt(dimensionIDs[i]);
+		for(Integer dimensionID : dimensionIDs) {
+			buf.writeInt(dimensionID);
 		}
 	}
 
