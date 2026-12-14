@@ -121,7 +121,7 @@ public abstract class TileEntityMachine extends TileEntityTF implements ITileDat
 	}
 
 	public boolean isConfigured() {
-		for(EnumIO enumIO : io) {
+		for(final EnumIO enumIO : io) {
 			if(enumIO.ordinal() > 0) {
 				return true;
 			}
