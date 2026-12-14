@@ -63,8 +63,7 @@ public abstract class TransformerTruck extends Transformer {
 
 	@Override
 	public Entity getShootEntity(final EntityPlayer player, final int altMode) {
-		final EntityMissile entityMissile = new EntityMissile(player.worldObj, player, TFConfig.allowMissileExplosions, TFHelper.isInStealthMode(player));
-		return entityMissile;
+		return new EntityMissile(player.worldObj, player, TFConfig.allowMissileExplosions, TFHelper.isInStealthMode(player));
 	}
 
 	@Override
