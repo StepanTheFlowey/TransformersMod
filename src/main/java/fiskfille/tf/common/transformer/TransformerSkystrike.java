@@ -40,11 +40,6 @@ public class TransformerSkystrike extends TransformerJet {
 	}
 
 	@Override
-	public float getVehicleHeightOffset(final EntityPlayer player, final int altMode) {
-		return -1.25F;
-	}
-
-	@Override
 	public boolean onJump(final EntityPlayer player) {
 		player.motionY += 0.205D;
 		return true;
