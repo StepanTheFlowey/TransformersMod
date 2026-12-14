@@ -57,7 +57,7 @@ public class RenderItemPowerCanister implements IItemRenderer {
 					TFRenderHelper.resetLighting();
 				}
 
-				final int shade = Math.round(255);
+				final int shade = 255;
 
 				GL11.glDisable(GL11.GL_LIGHTING);
 				GL11.glDisable(GL11.GL_DEPTH_TEST);
