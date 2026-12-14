@@ -55,7 +55,6 @@ public abstract class TileEntityContainer extends TileEntityTF implements IInven
 			if(getItemStacks()[slot].stackSize <= amount) {
 				itemstack = getItemStacks()[slot];
 				getItemStacks()[slot] = null;
-				return itemstack;
 			}
 			else {
 				itemstack = getItemStacks()[slot].splitStack(amount);
@@ -63,13 +62,11 @@ public abstract class TileEntityContainer extends TileEntityTF implements IInven
 				if(getItemStacks()[slot].stackSize == 0) {
 					getItemStacks()[slot] = null;
 				}
-
-				return itemstack;
 			}
+			return itemstack;
 		}
-		else {
-			return null;
-		}
+
+		return null;
 	}
 
 	@Override
@@ -79,9 +76,8 @@ public abstract class TileEntityContainer extends TileEntityTF implements IInven
 			getItemStacks()[slot] = null;
 			return itemstack;
 		}
-		else {
-			return null;
-		}
+
+		return null;
 	}
 
 	@Override
@@ -147,12 +143,10 @@ public abstract class TileEntityContainer extends TileEntityTF implements IInven
 	}
 
 	@Override
-	public void openInventory() {
-	}
+	public void openInventory() {}
 
 	@Override
-	public void closeInventory() {
-	}
+	public void closeInventory() {}
 
 	@Override
 	public boolean isItemValidForSlot(final int slot, final ItemStack stack) {
