@@ -195,22 +195,7 @@ public final class TFRenderHelper {
 
 		final IEnergyTransmitter transmitter = (IEnergyTransmitter) transmitterTile;
 		final TransmissionHandler transmissionHandler = transmitter.getTransmissionHandler();
-		boolean renderBeams;
-
-		if(transmitterTile instanceof TileEntityRelayTower) {
-			final TileEntityRelayTower relay = (TileEntityRelayTower) transmitterTile;
-			renderBeams = relay.data.isPowered;
-		}
-		else {
-			renderBeams = transmitter.getEnergy() > 0;
-		}
-
-		if(transmitterTile instanceof TileEntityMachine) {
-			final TileEntityMachine machine = (TileEntityMachine) transmitterTile;
-			renderBeams &= machine.canActivate();
-		}
-
-		if(renderBeams) {
+		{
 			for(ReceiverEntry entry : transmissionHandler.getReceivers()) {
 				final boolean invertCurrent = transmitterTile instanceof TileEntityRelayTower && ((TileEntityRelayTower) transmitterTile).data.invertCurrent.contains(entry.getCoords());
 				final boolean canReach = entry.canReach();
