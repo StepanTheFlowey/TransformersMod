@@ -55,7 +55,6 @@ public abstract class TileEntityMachineContainer extends TileEntityMachine imple
 			if(getItemStacks()[slot].stackSize <= amount) {
 				itemstack = getItemStacks()[slot];
 				getItemStacks()[slot] = null;
-				return itemstack;
 			}
 			else {
 				itemstack = getItemStacks()[slot].splitStack(amount);
@@ -63,13 +62,12 @@ public abstract class TileEntityMachineContainer extends TileEntityMachine imple
 				if(getItemStacks()[slot].stackSize == 0) {
 					getItemStacks()[slot] = null;
 				}
-
-				return itemstack;
 			}
+
+			return itemstack;
 		}
-		else {
-			return null;
-		}
+
+		return null;
 	}
 
 	@Override
@@ -79,9 +77,8 @@ public abstract class TileEntityMachineContainer extends TileEntityMachine imple
 			getItemStacks()[slot] = null;
 			return itemstack;
 		}
-		else {
-			return null;
-		}
+
+		return null;
 	}
 
 	@Override
