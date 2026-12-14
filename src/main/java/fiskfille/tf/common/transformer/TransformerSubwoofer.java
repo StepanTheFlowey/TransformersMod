@@ -40,11 +40,6 @@ public class TransformerSubwoofer extends TransformerTruck {
 	}
 
 	@Override
-	public float getVehicleHeightOffset(final EntityPlayer player, final int altMode) {
-		return -1.25F;
-	}
-
-	@Override
 	public void tick(final EntityPlayer player, final float timer) {
 		super.tick(player, timer);
 
