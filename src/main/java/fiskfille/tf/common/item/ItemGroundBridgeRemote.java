@@ -31,15 +31,12 @@ public class ItemGroundBridgeRemote extends Item {
 
 	@Override
 	public void addInformation(final ItemStack itemstack, final EntityPlayer player, final List list, final boolean flag) {
-		final ItemCSD.DimensionalCoords coords = ItemCSD.getCoords(itemstack);
-		list.add(coords.getFormatted().getFormattedText());
+		list.add(ItemCSD.getCoords(itemstack).getFormatted().getFormattedText());
 	}
 
 	@Override
 	public void onUpdate(final ItemStack itemstack, final World world, final Entity entity, final int usingTick, final boolean holding) {
-		final ItemCSD.DimensionalCoords coords = ItemCSD.getCoords(itemstack);
-
-		if(TFTileHelper.getTileData(coords) instanceof TileDataControlPanel) {
+		if(TFTileHelper.getTileData(ItemCSD.getCoords(itemstack)) instanceof TileDataControlPanel) {
 			itemstack.setItemDamage(1);
 		}
 		else {
