@@ -12,6 +12,7 @@ import fiskfille.tf.common.network.base.TFNetworkManager;
 import fiskfille.tf.helper.TFEnergyHelper;
 import fiskfille.tf.helper.TFRenderHelper;
 import fiskfille.tf.helper.TFVectorHelper;
+import it.unimi.dsi.fastutil.ints.IntArrayList;
 import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
@@ -27,7 +28,6 @@ import java.awt.*;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 @SideOnly(Side.CLIENT)
 public class GuiSelectReceivers extends GuiScreen {
@@ -35,7 +35,7 @@ public class GuiSelectReceivers extends GuiScreen {
 	public final IEnergyTransmitter transmitter;
 
 	public DimensionalCoords[] coordArray;
-	public final List<Integer> layers = Lists.newArrayList();
+	public final IntArrayList layers = new IntArrayList();
 
 	public GuiVerticalHeightSlider heightSlider;
 
@@ -141,9 +141,7 @@ public class GuiSelectReceivers extends GuiScreen {
 
 	@Override
 	protected void actionPerformed(final GuiButton button) {
-		final int id = button.id;
-
-		if(id == 0) {
+		if(button.id == 0) {
 			mc.thePlayer.closeScreen();
 		}
 	}
@@ -336,7 +334,7 @@ public class GuiSelectReceivers extends GuiScreen {
 
 								if(index >= 0 && entry.getCoords().posY == getLayer()) {
 									int k = index;
-									int l = 0;
+									int l;
 
 									for(l = 0; k >= boardWidth; ++l) {
 										k -= boardWidth;
