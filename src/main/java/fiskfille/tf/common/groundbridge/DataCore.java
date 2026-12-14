@@ -1,12 +1,11 @@
 package fiskfille.tf.common.groundbridge;
 
-import net.minecraft.util.MathHelper;
 import net.minecraft.util.StatCollector;
 
-public class DataCore {
-	public static final DataCore[] dataCores = new DataCore[16];
-	public static int indexes = -1;
+import java.util.ArrayList;
 
+public class DataCore {
+	public static final ArrayList<DataCore> dataCores = new ArrayList<>(3);
 	public static final DataCore spaceBridge = new DataCore("space_bridge", 0x5FEEEE);
 	public static final DataCore leveler = new DataCore("leveler", 0x61C37B);
 	public static final DataCore range = new DataCore("range", 0x7C65EA);
@@ -18,8 +17,8 @@ public class DataCore {
 	public DataCore(final String s, final int i) {
 		id = s;
 		color = i;
-
-		dataCores[index = ++indexes] = this;
+		index = dataCores.size();
+		dataCores.add(this);
 	}
 
 	public String getId() {
@@ -35,6 +34,6 @@ public class DataCore {
 	}
 
 	public static DataCore get(final int index) {
-		return dataCores[MathHelper.clamp_int(index, 0, indexes)];
+		return dataCores.get(index);
 	}
 }
