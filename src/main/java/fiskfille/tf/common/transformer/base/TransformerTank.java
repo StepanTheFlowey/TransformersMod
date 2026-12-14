@@ -12,7 +12,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.util.Vec3;
 
-import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * @author gegy1000
@@ -59,7 +59,7 @@ public abstract class TransformerTank extends Transformer {
 
 	@Override
 	public void doNitroParticles(final EntityPlayer player, final int altMode) {
-		final Random rand = new Random();
+		final ThreadLocalRandom rand = ThreadLocalRandom.current();
 
 		for(int i = 0; i < 4; ++i) {
 			final Vec3 side = TFVectorHelper.getBackSideCoords(player, 0.15F, i < 2, -0.6, false);
