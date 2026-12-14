@@ -61,7 +61,7 @@ public class ModelRendererTF extends MowzieModelRenderer {
 					}
 				}
 
-				renderThis(f);
+				renderThis();
 				renderChildren(f);
 			}
 		}
@@ -69,7 +69,7 @@ public class ModelRendererTF extends MowzieModelRenderer {
 		GL11.glPopMatrix();
 	}
 
-	protected void renderThis(final float f) {
+	protected void renderThis() {
 		if(hideUntil.isEmpty()) {
 			GL11.glCallList(displayList);
 		}
