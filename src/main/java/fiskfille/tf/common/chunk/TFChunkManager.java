@@ -1,7 +1,5 @@
 package fiskfille.tf.common.chunk;
 
-import com.google.common.collect.Lists;
-import com.google.common.collect.Maps;
 import fiskfille.tf.TFLog;
 import fiskfille.tf.TransformersMod;
 import net.minecraft.world.ChunkCoordIntPair;
@@ -10,13 +8,14 @@ import net.minecraftforge.common.ForgeChunkManager;
 import net.minecraftforge.common.ForgeChunkManager.Ticket;
 import net.minecraftforge.common.ForgeChunkManager.Type;
 
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
 public final class TFChunkManager {
-	private static final Map<World, LinkedList<Ticket>> ticketsForWorld = Maps.newHashMap();
-	private static final Map<ForcedChunk, Integer> chunkForcers = Maps.newHashMap();
+	private static final HashMap<World, LinkedList<Ticket>> ticketsForWorld = new HashMap<>();
+	private static final HashMap<ForcedChunk, Integer> chunkForcers = new HashMap<>();
 
 	public static void forceChunk(final Ticket ticket, final ForcedChunk chunk) {
 		int i = chunkForcers.get(chunk) == null ? 0 : chunkForcers.get(chunk);
@@ -42,7 +41,7 @@ public final class TFChunkManager {
 			for(int j = 0; j < ticketsForWorld.get(e.getKey()).size(); ++j) {
 				final Ticket ticket = ticketsForWorld.get(e.getKey()).get(j);
 
-				if(ticket.getChunkList().size() == 0) {
+				if(ticket.getChunkList().isEmpty()) {
 					try {
 						ForgeChunkManager.releaseTicket(ticket);
 					}
@@ -89,9 +88,7 @@ public final class TFChunkManager {
 	public static Ticket getTicketForChunk(final ForcedChunk chunk) {
 		final World world = chunk.worldObj;
 
-		if(ticketsForWorld.get(world) == null) {
-			ticketsForWorld.put(world, new LinkedList<Ticket>());
-		}
+		ticketsForWorld.computeIfAbsent(world, k -> new LinkedList<>());
 
 		for(int i = 0; i < ticketsForWorld.get(world).size(); ++i) {
 			final Ticket ticket = ticketsForWorld.get(world).get(i);
@@ -108,9 +105,7 @@ public final class TFChunkManager {
 	}
 
 	public static Ticket requestTicket(final World world) {
-		if(ticketsForWorld.get(world) == null) {
-			ticketsForWorld.put(world, new LinkedList<Ticket>());
-		}
+		ticketsForWorld.computeIfAbsent(world, k -> new LinkedList<>());
 
 		return getNextAvailableTicket(world);
 	}
@@ -126,7 +121,7 @@ public final class TFChunkManager {
 	}
 
 	private static LinkedList<Ticket> getAvailableTickets(final World world) {
-		final LinkedList<Ticket> list = Lists.newLinkedList();
+		final LinkedList<Ticket> list = new LinkedList<>();
 
 		for(int i = 0; i < ticketsForWorld.get(world).size(); ++i) {
 			final Ticket ticket = ticketsForWorld.get(world).get(i);
