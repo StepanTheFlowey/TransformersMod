@@ -6,7 +6,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.Vec3;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import java.util.Set;
+import java.util.HashSet;
 
 public class TileEntityRelayTorch extends TileEntityRelayTower {
 	@Override
@@ -14,7 +14,7 @@ public class TileEntityRelayTorch extends TileEntityRelayTower {
 		AxisAlignedBB bounds = AxisAlignedBB.getBoundingBox(xCoord, yCoord, zCoord, xCoord + 1, yCoord + 1, zCoord + 1);
 
 		if(isValid(getBlockMetadata())) {
-			final Set<ReceiverEntry> receivers = data.transmissionHandler.getReceivers();
+			final HashSet<ReceiverEntry> receivers = data.transmissionHandler.getReceivers();
 
 			for(final ReceiverEntry entry : receivers) {
 				final TileEntity tile = entry.getTile();
