@@ -93,11 +93,11 @@ public class TransmissionHandler {
 		final IEnergyReceiver receiver = entry.getReceiver();
 
 		final DimensionalCoords coords = entry.getCoords();
-		Vec3 hit = receiver.getEnergyInputOffset().addVector(coords.posX + 0.5F, coords.posY + 0.5F, coords.posZ + 0.5F);
-		final Vec3 original = receiver.getEnergyInputOffset().addVector(coords.posX + 0.5F, coords.posY + 0.5F, coords.posZ + 0.5F);
-		Vec3 output = transmitter.getEnergyOutputOffset().addVector(tile.xCoord + 0.5F, tile.yCoord + 0.5F, tile.zCoord + 0.5F);
+		Vec3 hit = receiver.getEnergyInputOffset().addVector(coords.posX + 0.5D, coords.posY + 0.5D, coords.posZ + 0.5D);
+		final Vec3 original = hit;
+		Vec3 output = transmitter.getEnergyOutputOffset().addVector(tile.xCoord + 0.5D, tile.yCoord + 0.5D, tile.zCoord + 0.5D);
 
-		final double deltaScale = 1F / hit.distanceTo(output);
+		final double deltaScale = 1D / hit.distanceTo(output);
 		output = Vec3.createVectorHelper(output.xCoord + (hit.xCoord - output.xCoord) * deltaScale, output.yCoord + (hit.yCoord - output.yCoord) * deltaScale, output.zCoord + (hit.zCoord - output.zCoord) * deltaScale);
 		final MovingObjectPosition result = TFEnergyHelper.rayTraceBlocks(tile.getWorldObj(), output, hit);
 
