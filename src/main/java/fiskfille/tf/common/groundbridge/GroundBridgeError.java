@@ -1,19 +1,18 @@
 package fiskfille.tf.common.groundbridge;
 
-import com.google.common.collect.Lists;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.util.StatCollector;
 
-import java.util.List;
+import java.util.Arrays;
 
 public enum GroundBridgeError {
 	INVALID_COORDS, NOT_ENOUGH_SPACE, NOT_ENOUGH_ENERGY, NO_PORTAL_LINKED, PORTAL_OBSTRUCTED, OUT_OF_BOUNDS;
 
 	public static class ErrorContainer {
 		private final GroundBridgeError error;
-		private final Integer[] arguments;
+		private final int[] arguments;
 
-		public ErrorContainer(final GroundBridgeError error, final Integer... arguments) {
+		public ErrorContainer(final GroundBridgeError error, final int... arguments) {
 			this.error = error;
 			this.arguments = arguments;
 		}
@@ -22,35 +21,30 @@ public enum GroundBridgeError {
 			return error;
 		}
 
-		public Integer[] getArguments() {
-			return arguments;
-		}
-
 		public String translate() {
-			return StatCollector.translateToLocalFormatted("ground_bridge.error." + error.name().toLowerCase(), (Object[]) arguments);
+			return StatCollector.translateToLocalFormatted("ground_bridge.error." + error.name().toLowerCase(), Arrays.stream(arguments).boxed().toArray());
 		}
 
 		public void toBytes(final ByteBuf buf) {
-			buf.writeByte(error.ordinal() & 0xFF);
-			buf.writeByte(arguments.length & 0xFF);
+			buf.writeByte(error.ordinal());
+			buf.writeByte(arguments.length);
 
-			for(int i = 0; i < arguments.length; ++i) {
-				buf.writeInt(arguments[i]);
+			for(final int argument : arguments) {
+				buf.writeInt(argument);
 			}
 		}
 
 		public static ErrorContainer fromBytes(final ByteBuf buf) {
 			try {
 				final GroundBridgeError error = GroundBridgeError.values()[buf.readByte()];
-				final List<Integer> list = Lists.newArrayList();
 
-				final int length = buf.readByte() & 0xFF;
-
-				for(int i = 0; i < length; ++i) {
-					list.add(buf.readInt());
+				final byte length = buf.readByte();
+				final int[] list = new int[length];
+				for(byte i = 0; i < length; ++i) {
+					list[i] = buf.readInt();
 				}
 
-				return new ErrorContainer(error, list.toArray(new Integer[list.size()]));
+				return new ErrorContainer(error, list);
 			}
 			catch(final Exception e) {
 				e.printStackTrace();
@@ -65,20 +59,14 @@ public enum GroundBridgeError {
 		}
 
 		@Override
-		public boolean equals(final Object obj) {
-			if(obj instanceof ErrorContainer) {
-				final ErrorContainer container = (ErrorContainer) obj;
-				final boolean flag = container.arguments.length == arguments.length;
-
-				if(flag) {
-					for(int i = 0; i < arguments.length; ++i) {
-						if(!container.arguments[i].equals(arguments[i])) {
-							return false;
-						}
-					}
+		public boolean equals(final Object object) {
+			if(object instanceof ErrorContainer) {
+				final ErrorContainer container = (ErrorContainer) object;
+				if(container.error != error) {
+					return false;
 				}
 
-				return container.error == error && flag;
+				return Arrays.equals(container.arguments, arguments);
 			}
 
 			return false;
