@@ -1,6 +1,5 @@
 package fiskfille.tf.common.tileentity;
 
-import com.google.common.collect.Lists;
 import fiskfille.tf.common.block.BlockControlPanel;
 import fiskfille.tf.common.block.BlockGroundBridgeFrame;
 import fiskfille.tf.common.block.BlockGroundBridgeTeleporter;
@@ -39,13 +38,16 @@ import net.minecraftforge.common.ForgeChunkManager.Ticket;
 import net.minecraftforge.common.util.Constants.NBT;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.List;
 
 public class TileEntityControlPanel extends TileEntityMachineContainer implements IEnergyReceiver, ITileDataCallback, IChunkLoaderTile, IMultiTile {
 	public static final int[][] directions = new int[][]{{-1, 0}, {0, -1}, {1, 0}, {0, 1}};
 
 	public final ReceiverHandler receiverHandler = new ReceiverHandler(this);
-	public Integer[][] switches = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
+	public int[][] switches = {{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
 
 	public TileDataControlPanel data = new TileDataControlPanel();
 
@@ -58,12 +60,11 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 	public float prevActivationLeverCoverTimer;
 
 	public boolean hasSpace;
-	public float lastUsage;
 	public int destDimIndex = 1;
 	public int prevYCoord;
 
-	public final LinkedList<Ticket> chunkTickets = Lists.newLinkedList(Arrays.asList((Ticket) null, (Ticket) null));
-	public final LinkedList<ForcedChunk> forcedChunks = Lists.newLinkedList(Arrays.asList((ForcedChunk) null, (ForcedChunk) null));
+	public final LinkedList<Ticket> chunkTickets = new LinkedList<>(Arrays.asList(null, null));
+	public final LinkedList<ForcedChunk> forcedChunks = new LinkedList<>(Arrays.asList(null, null));
 
 	@Override
 	public void updateEntity() {
@@ -73,13 +74,8 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 			}
 
 			if(!data.activationLeverState) {
-				final List<TileEntity> list = new ArrayList<TileEntity>(worldObj.loadedTileEntityList);
-				Collections.sort(list, new Comparator<TileEntity>() {
-					@Override
-					public int compare(final TileEntity tile1, final TileEntity tile2) {
-						return Double.valueOf(Math.sqrt(getDistanceFrom(tile1.xCoord, tile1.zCoord, tile1.yCoord))).compareTo(Math.sqrt(getDistanceFrom(tile2.xCoord, tile2.zCoord, tile2.yCoord)));
-					}
-				});
+				final ArrayList<TileEntity> list = new ArrayList<TileEntity>(worldObj.loadedTileEntityList);
+				list.sort((tile1, tile2) -> Double.compare(Math.sqrt(getDistanceFrom(tile1.xCoord, tile1.zCoord, tile1.yCoord)), Math.sqrt(getDistanceFrom(tile2.xCoord, tile2.zCoord, tile2.yCoord))));
 
 				for(final TileEntity tile : list) {
 					if(Math.sqrt(getDistanceFrom(tile.xCoord, tile.yCoord, tile.zCoord)) <= TFConfig.controlPanelMaxRange) {
@@ -117,7 +113,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 			if(!worldObj.isRemote) {
 				data.errors.clear();
 				data.upgrades.clear();
-				final List<DataCore> upgrades = Lists.newArrayList();
+				final ArrayList<DataCore> upgrades = new ArrayList<>();
 
 				for(int i = 0; i < getSizeInventory(); ++i) {
 					final ItemStack itemstack = getStackInSlot(i);
@@ -222,7 +218,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 				activationLeverTimer = MathHelper.clamp_float(activationLeverTimer, 0, 1);
 				activationLeverCoverTimer = MathHelper.clamp_float(activationLeverCoverTimer, 0, 1);
 
-				final int dir = data.direction == 0 && animPortalDirection > data.direction ? animPortalDirection == 0 ? 0 : 4 : data.direction;
+				final int dir = data.direction == 0 && animPortalDirection > data.direction ? 4 : data.direction;
 				final float incr = 0.2F;
 
 				if(animPortalDirection < dir) {
@@ -357,8 +353,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 	}
 
 	private WorldServer getDestWorld() {
-		final MinecraftServer server = MinecraftServer.getServer();
-		return server.worldServerForDimension(getDestDimensionID());
+		return MinecraftServer.getServer().worldServerForDimension(getDestDimensionID());
 	}
 
 	public void changeSwitch(final int group, final int id, final int amount) {
@@ -388,7 +383,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 			final int[] target = {coords.posX, coords.posY, coords.posZ};
 			final int[] current = {xCoord, yCoord, zCoord};
 
-			switches = new Integer[][]{{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
+			switches = new int[][]{{0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
 
 			for(int axisIndex = 0; axisIndex < target.length; ++axisIndex) {
 				final int delta = (target[axisIndex] - current[axisIndex]) / coordinateScale;
@@ -470,17 +465,11 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 			final Ticket ticket = chunkTickets.get(1);
 
 			if(ticket != null) {
-				final SubTicket subTicket = getSubTicket(ticket, 1);
+				final SubTicket subTicket = getSubTicket(1);
 
 				if(subTicket != null) {
 					final NBTTagCompound nbt = subTicket.getTag();
-					boolean updateTicket = true;
-
-					if(data.destination.posX == nbt.getInteger("destX") && data.destination.posZ == nbt.getInteger("destZ") && getDestWorld() == subTicket.owner.world) {
-						updateTicket = false;
-					}
-
-					if(updateTicket) {
+					if(data.destination.posX != nbt.getInteger("destX") || data.destination.posZ != nbt.getInteger("destZ") || getDestWorld() != subTicket.owner.world) {
 						releaseChunk(1);
 						loadChunks();
 					}
@@ -521,8 +510,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 		}
 
 		if(nbt.hasKey("ConfigDataTF", NBT.TAG_COMPOUND)) {
-			final NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
-			data.storage.readFromNBT(config);
+			data.storage.readFromNBT(nbt.getCompoundTag("ConfigDataTF"));
 		}
 
 		if(nbt.hasKey("Switches")) {
@@ -565,12 +553,11 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 
 		final NBTTagList nbttaglist = new NBTTagList();
 
-		for(final Integer[] aint : switches) {
+		for(final int[] aint : switches) {
 			final NBTTagCompound nbttagcompound = new NBTTagCompound();
 
 			for(int j = 0; j < aint.length; ++j) {
-				final int value = aint[j];
-				nbttagcompound.setInteger("Switch" + (j + 1), value);
+				nbttagcompound.setInteger("Switch" + (j + 1), aint[j]);
 			}
 
 			nbttaglist.appendTag(nbttagcompound);
@@ -690,7 +677,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 
 	public void releaseChunk(final int index) {
 		if(chunkTickets.get(index) != null) {
-			final SubTicket subTicket = getSubTicket(chunkTickets.get(index), index);
+			final SubTicket subTicket = getSubTicket(index);
 
 			if(subTicket != null) {
 				TFChunkManager.releaseChunk(subTicket, forcedChunks.get(index));
@@ -700,7 +687,7 @@ public class TileEntityControlPanel extends TileEntityMachineContainer implement
 		}
 	}
 
-	public SubTicket getSubTicket(final Ticket ticket, final int index) {
+	public SubTicket getSubTicket(final int index) {
 		final List<SubTicket> list = SubTicket.getChildren(chunkTickets.get(index));
 
 		for(final SubTicket subTicket : list) {
