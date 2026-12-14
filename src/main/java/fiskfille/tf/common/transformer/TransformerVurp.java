@@ -61,8 +61,7 @@ public class TransformerVurp extends TransformerCar {
 
 	@Override
 	public Entity getShootEntity(final EntityPlayer player, final int altMode) {
-		final EntityLaser entityLaser = new EntityLaser(player.worldObj, player);
-		return entityLaser;
+		return new EntityLaser(player.worldObj, player);
 	}
 
 	@Override
@@ -97,7 +96,7 @@ public class TransformerVurp extends TransformerCar {
 
 		final PotionEffect activePotionEffect = player.getActivePotionEffect(Potion.nightVision);
 
-		if(activePotionEffect == null || activePotionEffect != null && activePotionEffect.getDuration() == 0) {
+		if(activePotionEffect == null || activePotionEffect.getDuration() == 0) {
 			if(holdingSniper && zoomTimer > 7) {
 				player.addPotionEffect(new PotionEffect(Potion.nightVision.id, 1, 0));
 			}
