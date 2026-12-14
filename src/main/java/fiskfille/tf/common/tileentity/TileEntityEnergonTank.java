@@ -27,7 +27,6 @@ public class TileEntityEnergonTank extends TileEntityMachineContainer implements
 	public TileDataEnergonTank data = new TileDataEnergonTank(16000);
 
 	public int fillTime;
-	public int lastFluidUsage;
 
 	@Override
 	public void updateEntity() {
@@ -82,11 +81,10 @@ public class TileEntityEnergonTank extends TileEntityMachineContainer implements
 				else {
 					final ForgeDirection dir = ForgeDirection.getOrientation(getBlockMetadata());
 					final TileEntity tile = worldObj.getTileEntity(xCoord + dir.offsetX, yCoord + dir.offsetY, zCoord + dir.offsetZ);
-					final int maxTransfer = 100;
 
-					if(canActivate() && maxTransfer > 0 && tile instanceof IFluidHandler) {
+					if(canActivate() && tile instanceof IFluidHandler) {
 						final IFluidHandler fluidHandler = (IFluidHandler) tile;
-						final FluidStack fluid = drain(dir, maxTransfer, false);
+						final FluidStack fluid = drain(dir, 100, false);
 
 						if(fluid != null && fluid.amount > 0 && fluidHandler.canFill(dir.getOpposite(), fluid.getFluid())) {
 							final int amount = fluidHandler.fill(dir.getOpposite(), fluid, true);
@@ -144,8 +142,7 @@ public class TileEntityEnergonTank extends TileEntityMachineContainer implements
 						ratios.put(e.getKey(), ratios.get(e.getKey()) / f);
 					}
 
-					for(int i = 0; i < tiles.size(); ++i) {
-						final TileEntityEnergonTank tile = tiles.get(i);
+					for(final TileEntityEnergonTank tile : tiles) {
 						final FluidStack fluid = tile.getTank().getFluid();
 
 						if(fluid != null) {
@@ -329,8 +326,7 @@ public class TileEntityEnergonTank extends TileEntityMachineContainer implements
 		fillTime = nbt.getInteger("FillTime");
 
 		if(nbt.hasKey("ConfigDataTF", NBT.TAG_COMPOUND)) {
-			final NBTTagCompound config = nbt.getCompoundTag("ConfigDataTF");
-			data.tank.readFromNBT(config);
+			data.tank.readFromNBT(nbt.getCompoundTag("ConfigDataTF"));
 		}
 	}
 
