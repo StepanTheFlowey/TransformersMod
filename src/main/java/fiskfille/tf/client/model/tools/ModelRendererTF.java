@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class ModelRendererTF extends MowzieModelRenderer {
-	private ArrayList<ModelRenderer> hideUntil = new ArrayList<>();
+	private final ArrayList<ModelRenderer> hideUntil = new ArrayList<>();
 
 	public ModelRendererTF(final ModelBase modelBase, final String name) {
 		super(modelBase, name);
@@ -77,15 +77,14 @@ public class ModelRendererTF extends MowzieModelRenderer {
 
 	protected void renderChildren(final float f) {
 		if(childModels != null) {
-			for(Object childModel : childModels) {
+			for(final Object childModel : childModels) {
 				final ModelRendererTF model = (ModelRendererTF) childModel;
-				ArrayList list = new ArrayList(hideUntil);
 
-				if(hideUntil.contains(model)) {
-					list = new ArrayList<>();
+				model.hideUntil.clear();
+				if(!hideUntil.contains(model)) {
+					model.hideUntil.addAll(hideUntil);
 				}
 
-				model.hideUntil = list;
 				model.render(f);
 			}
 		}
@@ -96,7 +95,7 @@ public class ModelRendererTF extends MowzieModelRenderer {
 			hideUntil.clear();
 
 			if(childModels != null) {
-				for(Object childModel : childModels) {
+				for(final Object childModel : childModels) {
 					((ModelRendererTF) childModel).hideUntil();
 				}
 			}
