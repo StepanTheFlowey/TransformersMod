@@ -3,109 +3,68 @@ package fiskfille.tf.common.data;
 import com.google.common.base.Predicate;
 import fiskfille.tf.common.transformer.base.Transformer;
 import fiskfille.tf.helper.TFHelper;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 
 public final class TFPredicates {
-	public static Predicate<EntityPlayer> and(final Predicate... predicates) {
-		return new Predicate<EntityPlayer>() {
-			@Override
-			public boolean apply(final EntityPlayer input) {
-				for(final Predicate p : predicates) {
-					if(!p.apply(input)) {
-						return false;
-					}
+	@SafeVarargs
+	public static Predicate<EntityPlayer> and(final Predicate<EntityPlayer>... predicates) {
+		return input -> {
+			for(final Predicate<EntityPlayer> p : predicates) {
+				if(!p.apply(input)) {
+					return false;
 				}
-
-				return true;
 			}
+
+			return true;
 		};
 	}
 
-	public static Predicate<EntityPlayer> or(final Predicate... predicates) {
-		return new Predicate<EntityPlayer>() {
-			@Override
-			public boolean apply(final EntityPlayer input) {
-				for(final Predicate p : predicates) {
-					if(p.apply(input)) {
-						return true;
-					}
+	@SafeVarargs
+	public static Predicate<EntityPlayer> or(final Predicate<EntityPlayer>... predicates) {
+		return input -> {
+			for(final Predicate<EntityPlayer> p : predicates) {
+				if(p.apply(input)) {
+					return true;
 				}
-
-				return false;
 			}
+
+			return false;
 		};
 	}
 
-	public static Predicate<EntityPlayer> not(final Predicate p) {
-		return new Predicate<EntityPlayer>() {
-			@Override
-			public boolean apply(final EntityPlayer input) {
-				return !p.apply(input);
-			}
-		};
+	public static Predicate<EntityPlayer> not(final Predicate<EntityPlayer> p) {
+		return input -> !p.apply(input);
 	}
 
 	public static Predicate<EntityPlayer> isTransformer() {
-		return new Predicate<EntityPlayer>() {
-			@Override
-			public boolean apply(final EntityPlayer input) {
-				return TFHelper.isTransformer(input);
-			}
-		};
+		return TFHelper::isTransformer;
 	}
 
 	public static Predicate<EntityPlayer> isTransformer(final Transformer transformer) {
-		return new Predicate<EntityPlayer>() {
-			@Override
-			public boolean apply(final EntityPlayer input) {
-				return TFHelper.getTransformer(input) == transformer;
-			}
-		};
+		return input -> TFHelper.getTransformer(input) == transformer;
 	}
 
 	public static Predicate<EntityPlayer> isInVehicleMode() {
-		return new Predicate<EntityPlayer>() {
-			@Override
-			public boolean apply(final EntityPlayer input) {
-				return TFHelper.isFullyTransformed(input);
-			}
-		};
+		return TFHelper::isFullyTransformed;
 	}
 
 	public static Predicate<EntityPlayer> hasStealthForce() {
-		return new Predicate<EntityPlayer>() {
-			@Override
-			public boolean apply(final EntityPlayer input) {
-				final Transformer transformer = TFHelper.getTransformer(input);
-				return transformer != null && transformer.hasStealthForce(input, TFData.ALT_MODE.get(input));
-			}
+		return input -> {
+			final Transformer transformer = TFHelper.getTransformer(input);
+			return transformer != null && transformer.hasStealthForce(input, TFData.ALT_MODE.get(input));
 		};
 	}
 
 	public static Predicate<EntityPlayer> isSneaking() {
-		return new Predicate<EntityPlayer>() {
-			@Override
-			public boolean apply(final EntityPlayer input) {
-				return input.isSneaking();
-			}
-		};
+		return Entity::isSneaking;
 	}
 
 	public static Predicate<EntityPlayer> isBacking() {
-		return new Predicate<EntityPlayer>() {
-			@Override
-			public boolean apply(final EntityPlayer input) {
-				return input.moveForward < 0;
-			}
-		};
+		return input -> input.moveForward < 0;
 	}
 
 	public static Predicate<EntityPlayer> isFlying() {
-		return new Predicate<EntityPlayer>() {
-			@Override
-			public boolean apply(final EntityPlayer input) {
-				return input.capabilities.isFlying;
-			}
-		};
+		return input -> input.capabilities.isFlying;
 	}
 }
