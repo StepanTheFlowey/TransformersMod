@@ -135,9 +135,7 @@ public class TileEntityTransmitter extends TileEntityMachineContainer implements
 		AxisAlignedBB bounds = AxisAlignedBB.getBoundingBox(xCoord, yCoord, zCoord, xCoord + 1, yCoord + 1, zCoord + 1).expand(0.35D, 0, 0.35D).addCoord(0, 2, 0);
 
 		if(getBlockMetadata() < 4) {
-			final Set<ReceiverEntry> receivers = data.transmissionHandler.getReceivers();
-
-			for(final ReceiverEntry entry : receivers) {
+			for(final ReceiverEntry entry : data.transmissionHandler.getReceivers()) {
 				final TileEntity tile = entry.getTile();
 
 				if(tile != null) {

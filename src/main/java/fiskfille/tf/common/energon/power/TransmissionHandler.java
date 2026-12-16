@@ -11,16 +11,14 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.Constants.NBT;
 
-import java.util.ArrayDeque;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Handles all receivers this transmitter is transmitting to
  */
 public class TransmissionHandler {
-	private final HashSet<ReceiverEntry> receivers = new HashSet<>();
+	private final Set<ReceiverEntry> receivers = Collections.newSetFromMap(new ConcurrentHashMap<>());
 	private final ArrayDeque<ReceiverEntry> queuedReceivers = new ArrayDeque<>();
 
 	private NetworkEntry owner;
@@ -219,7 +217,7 @@ public class TransmissionHandler {
 		needsUpdate = true;
 	}
 
-	public HashSet<ReceiverEntry> getReceivers() {
+	public Set<ReceiverEntry> getReceivers() {
 		return receivers;
 	}
 

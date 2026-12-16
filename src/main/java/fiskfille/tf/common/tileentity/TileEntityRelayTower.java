@@ -18,6 +18,7 @@ import net.minecraftforge.common.util.Constants.NBT;
 
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Set;
 
 public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmitter, IEnergyReceiver, IChunkLoaderTile, IMultiTile {
 	public final ReceiverHandler receiverHandler = new ReceiverHandler(this);
@@ -90,9 +91,7 @@ public class TileEntityRelayTower extends TileEntityTF implements IEnergyTransmi
 		AxisAlignedBB bounds = AxisAlignedBB.getBoundingBox(xCoord, yCoord, zCoord, xCoord + 1, yCoord + 1, zCoord + 1).addCoord(0, 1.25F, 0);
 
 		if(isValid(getBlockMetadata())) {
-			final HashSet<ReceiverEntry> receivers = data.transmissionHandler.getReceivers();
-
-			for(final ReceiverEntry entry : receivers) {
+			for(final ReceiverEntry entry : data.transmissionHandler.getReceivers()) {
 				final TileEntity tile = entry.getTile();
 
 				if(tile != null) {
