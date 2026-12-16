@@ -22,9 +22,7 @@ public final class TFParticles {
 				final double diffX = mc.renderViewEntity.posX - x;
 				final double diffY = mc.renderViewEntity.posY - y;
 				final double diffZ = mc.renderViewEntity.posZ - z;
-
-				EntityFX particle = null;
-				final double maxRenderDistance = 16D;
+				final int maxRenderDistance = 16;
 
 				if(diffX * diffX + diffY * diffY + diffZ * diffZ > maxRenderDistance * maxRenderDistance) {
 					return null;
@@ -34,11 +32,8 @@ public final class TFParticles {
 				}
 				else {
 					try {
-						final Constructor c = particleType.particleClass.getConstructor(World.class, double.class, double.class, double.class, double.class, double.class, double.class);
-						particle = (EntityFX) c.newInstance(theWorld, x, y, z, motionX, motionY, motionZ);
-
+						final EntityFX particle = particleType.particleClass.getConstructor(World.class, double.class, double.class, double.class, double.class, double.class, double.class).newInstance(theWorld, x, y, z, motionX, motionY, motionZ);
 						mc.effectRenderer.addEffect(particle);
-
 						return particle;
 					}
 					catch(final Exception e) {
