@@ -1414,39 +1414,41 @@ public class ModelPurge extends ModelTransformerBase {
 	public void renderArmorPiece(final int armorPiece) {
 		setToInitPose();
 
-		if(armorPiece == 0) {
-			GL11.glTranslatef(0, 0.075F, -0.1F);
-			headbase.render(0.0625F);
-		}
-		else if(armorPiece == 1) {
-			upperLegL.showModel = false;
-			upperLegR.showModel = false;
-			headbase.showModel = false;
-			waist.render(0.0625F);
-			upperLegL.showModel = true;
-			upperLegR.showModel = true;
-			headbase.showModel = true;
-		}
-		else if(armorPiece == 2) {
-			GL11.glTranslatef(0, 0.05F, 0);
-			feetbaseL1.showModel = false;
-			feetbaseR1.showModel = false;
-			upperLegL.render(0.0625F);
-			upperLegR.render(0.0625F);
-			feetbaseL1.showModel = true;
-			feetbaseR1.showModel = true;
-		}
-		else if(armorPiece == 3) {
-			GL11.glTranslatef(0, 0, -0.0625F);
-			GL11.glRotatef(5, 1, 0, 0);
-			feetbaseL1.rotationPointX -= 3;
-			feetbaseR1.rotationPointX += 3;
-			feetbaseL1.rotateAngleX += 0.2F;
-			feetbaseL1.rotateAngleY += 0.2F;
-			feetbaseR1.rotateAngleX += 0.2F;
-			feetbaseR1.rotateAngleY -= 0.2F;
-			feetbaseL1.render(0.0625F);
-			feetbaseR1.render(0.0625F);
+		switch(armorPiece) {
+			case 0:
+				GL11.glTranslatef(0, 0.075F, -0.1F);
+				headbase.render(0.0625F);
+				break;
+			case 1:
+				upperLegL.showModel = false;
+				upperLegR.showModel = false;
+				headbase.showModel = false;
+				waist.render(0.0625F);
+				upperLegL.showModel = true;
+				upperLegR.showModel = true;
+				headbase.showModel = true;
+				break;
+			case 2:
+				GL11.glTranslatef(0, 0.05F, 0);
+				feetbaseL1.showModel = false;
+				feetbaseR1.showModel = false;
+				upperLegL.render(0.0625F);
+				upperLegR.render(0.0625F);
+				feetbaseL1.showModel = true;
+				feetbaseR1.showModel = true;
+				break;
+			case 3:
+				GL11.glTranslatef(0, 0, -0.0625F);
+				GL11.glRotatef(5, 1, 0, 0);
+				feetbaseL1.rotationPointX -= 3;
+				feetbaseR1.rotationPointX += 3;
+				feetbaseL1.rotateAngleX += 0.2F;
+				feetbaseL1.rotateAngleY += 0.2F;
+				feetbaseR1.rotateAngleX += 0.2F;
+				feetbaseR1.rotateAngleY -= 0.2F;
+				feetbaseL1.render(0.0625F);
+				feetbaseR1.render(0.0625F);
+				break;
 		}
 	}
 }

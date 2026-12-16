@@ -1337,41 +1337,43 @@ public class ModelCloudtrap extends ModelTransformerBase {
 	public void renderArmorPiece(final int armorPiece) {
 		setToInitPose();
 
-		if(armorPiece == 0) {
-			GL11.glTranslatef(0, 0, -0.125F);
-			head.rotationPointX = 0;
-			head.rotationPointY = 0;
-			head.rotationPointZ = 0;
-			head.render(0.0625F);
-		}
-		else if(armorPiece == 1) {
-			GL11.glTranslatef(0, -0.1F, 0.0625F);
-			upperLegL.showModel = false;
-			upperLegR.showModel = false;
-			head.showModel = false;
-			waist.render(0.0625F);
-			upperLegL.showModel = true;
-			upperLegR.showModel = true;
-			head.showModel = true;
-		}
-		else if(armorPiece == 2) {
-			feetbaseL.showModel = false;
-			feetbaseR.showModel = false;
-			upperLegL.render(0.0625F);
-			upperLegR.render(0.0625F);
-			feetbaseL.showModel = true;
-			feetbaseR.showModel = true;
-		}
-		else if(armorPiece == 3) {
-			GL11.glRotatef(5.5F, 1, 0, 0);
-			feetbaseL.rotationPointX -= 3.5F;
-			feetbaseR.rotationPointX += 3.5F;
-			feetbaseL.rotateAngleX += 0.2F;
-			feetbaseL.rotateAngleY += 0.1F;
-			feetbaseR.rotateAngleX += 0.2F;
-			feetbaseR.rotateAngleY -= 0.1F;
-			feetbaseL.render(0.0625F);
-			feetbaseR.render(0.0625F);
+		switch(armorPiece) {
+			case 0:
+				GL11.glTranslatef(0, 0, -0.125F);
+				head.rotationPointX = 0;
+				head.rotationPointY = 0;
+				head.rotationPointZ = 0;
+				head.render(0.0625F);
+				break;
+			case 1:
+				GL11.glTranslatef(0, -0.1F, 0.0625F);
+				upperLegL.showModel = false;
+				upperLegR.showModel = false;
+				head.showModel = false;
+				waist.render(0.0625F);
+				upperLegL.showModel = true;
+				upperLegR.showModel = true;
+				head.showModel = true;
+				break;
+			case 2:
+				feetbaseL.showModel = false;
+				feetbaseR.showModel = false;
+				upperLegL.render(0.0625F);
+				upperLegR.render(0.0625F);
+				feetbaseL.showModel = true;
+				feetbaseR.showModel = true;
+				break;
+			case 3:
+				GL11.glRotatef(5.5F, 1, 0, 0);
+				feetbaseL.rotationPointX -= 3.5F;
+				feetbaseR.rotationPointX += 3.5F;
+				feetbaseL.rotateAngleX += 0.2F;
+				feetbaseL.rotateAngleY += 0.1F;
+				feetbaseR.rotateAngleX += 0.2F;
+				feetbaseR.rotateAngleY -= 0.1F;
+				feetbaseL.render(0.0625F);
+				feetbaseR.render(0.0625F);
+				break;
 		}
 	}
 }

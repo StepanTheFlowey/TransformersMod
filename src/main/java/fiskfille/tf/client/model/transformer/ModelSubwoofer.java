@@ -754,49 +754,51 @@ public class ModelSubwoofer extends ModelTransformerBase {
 	public void renderArmorPiece(final int armorPiece) {
 		setToInitPose();
 
-		if(armorPiece == 0) {
-			GL11.glTranslatef(0, 0.3F, -0.03125F);
-			head.render(0.0625F);
-		}
-		else if(armorPiece == 1) {
-			GL11.glTranslatef(0, 0, 0.0625F);
-			upperLegL.showModel = false;
-			upperLegR.showModel = false;
-			head.showModel = false;
-			waist.render(0.0625F);
-			upperLegL.showModel = true;
-			upperLegR.showModel = true;
-			head.showModel = true;
-		}
-		else if(armorPiece == 2) {
-			GL11.glRotatef(5, 1, 0, 0);
-			GL11.glTranslatef(0, 0.125F, 0);
-			lowerlegL3.showModel = false;
-			lowerlegL4.showModel = false;
-			lowerlegR3.showModel = false;
-			lowerlegR4.showModel = false;
-			legbaseL.showModel = false;
-			legbaseR.showModel = false;
-			upperLegL.render(0.0625F);
-			upperLegR.render(0.0625F);
-			lowerlegL3.showModel = true;
-			lowerlegL4.showModel = true;
-			lowerlegR3.showModel = true;
-			lowerlegR4.showModel = true;
-			legbaseL.showModel = true;
-			legbaseR.showModel = true;
-		}
-		else if(armorPiece == 3) {
-			GL11.glTranslatef(0, 0, -0.0625F);
-			GL11.glRotatef(8, 1, 0, 0);
-			legbaseL.rotationPointX -= 3;
-			legbaseR.rotationPointX += 3;
-			legbaseL.rotateAngleX += 0.2F;
-			legbaseL.rotateAngleY += 0.2F;
-			legbaseR.rotateAngleX += 0.2F;
-			legbaseR.rotateAngleY -= 0.2F;
-			legbaseL.render(0.0625F);
-			legbaseR.render(0.0625F);
+		switch(armorPiece) {
+			case 0:
+				GL11.glTranslatef(0, 0.3F, -0.03125F);
+				head.render(0.0625F);
+				break;
+			case 1:
+				GL11.glTranslatef(0, 0, 0.0625F);
+				upperLegL.showModel = false;
+				upperLegR.showModel = false;
+				head.showModel = false;
+				waist.render(0.0625F);
+				upperLegL.showModel = true;
+				upperLegR.showModel = true;
+				head.showModel = true;
+				break;
+			case 2:
+				GL11.glRotatef(5, 1, 0, 0);
+				GL11.glTranslatef(0, 0.125F, 0);
+				lowerlegL3.showModel = false;
+				lowerlegL4.showModel = false;
+				lowerlegR3.showModel = false;
+				lowerlegR4.showModel = false;
+				legbaseL.showModel = false;
+				legbaseR.showModel = false;
+				upperLegL.render(0.0625F);
+				upperLegR.render(0.0625F);
+				lowerlegL3.showModel = true;
+				lowerlegL4.showModel = true;
+				lowerlegR3.showModel = true;
+				lowerlegR4.showModel = true;
+				legbaseL.showModel = true;
+				legbaseR.showModel = true;
+				break;
+			case 3:
+				GL11.glTranslatef(0, 0, -0.0625F);
+				GL11.glRotatef(8, 1, 0, 0);
+				legbaseL.rotationPointX -= 3;
+				legbaseR.rotationPointX += 3;
+				legbaseL.rotateAngleX += 0.2F;
+				legbaseL.rotateAngleY += 0.2F;
+				legbaseR.rotateAngleX += 0.2F;
+				legbaseR.rotateAngleY -= 0.2F;
+				legbaseL.render(0.0625F);
+				legbaseR.render(0.0625F);
+				break;
 		}
 	}
 }
