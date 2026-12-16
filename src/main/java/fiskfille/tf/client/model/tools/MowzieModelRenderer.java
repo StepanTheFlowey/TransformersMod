@@ -254,7 +254,6 @@ public class MowzieModelRenderer extends ModelRenderer {
 				GL11.glTranslatef(offsetX, offsetY, offsetZ);
 				GL11.glScalef(scaleX, scaleY, scaleZ);
 				GL11.glTranslatef(-rotationPointX * f, -rotationPointY * f, -rotationPointZ * f);
-				int i;
 
 				if(rotateAngleX == 0F && rotateAngleY == 0F && rotateAngleZ == 0F) {
 					if(rotationPointX != 0F || rotationPointY != 0F || rotationPointZ != 0F) {
@@ -279,8 +278,8 @@ public class MowzieModelRenderer extends ModelRenderer {
 
 				GL11.glCallList(displayList);
 				if(childModels != null) {
-					for(i = 0; i < childModels.size(); ++i) {
-						((MowzieModelRenderer) childModels.get(i)).render(f);
+					for(final Object childModel : childModels) {
+						((MowzieModelRenderer) childModel).render(f);
 					}
 				}
 
