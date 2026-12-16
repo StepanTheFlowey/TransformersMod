@@ -48,7 +48,7 @@ public class TFModelVurp extends TransformerModel {
 
 	@Override
 	public ModelRendererTF[] getLegs() {
-		return new ModelRendererTF[]{model.upperLegL, model.upperLegR};
+		return new ModelRendererTF[]{model.upperLegL1, model.upperLegR1};
 	}
 
 	@Override
@@ -58,12 +58,12 @@ public class TFModelVurp extends TransformerModel {
 
 	@Override
 	public ModelRendererTF getUpperArm() {
-		return model.armbaseR1;
+		return model.armbaseR;
 	}
 
 	@Override
 	public ModelRendererTF getBody() {
-		return model.torsobase;
+		return model.torsoBase;
 	}
 
 	@Override
