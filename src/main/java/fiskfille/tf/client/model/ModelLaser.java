@@ -6,15 +6,14 @@ import net.minecraft.entity.Entity;
 import org.lwjgl.opengl.GL11;
 
 public class ModelLaser extends ModelBase {
-	final ModelRenderer laserInner;
-	final ModelRenderer laserOuter;
+	private final ModelRenderer laserInner;
 
 	public ModelLaser() {
 		textureWidth = 64;
 		textureHeight = 16;
 
-		laserOuter = new ModelRenderer(this, 17, 0);
-		laserOuter.addBox(-1F, -1F, -4F, 2, 2, 8);
+		final ModelRenderer laserOuter = new ModelRenderer(this, 17, 0);
+		laserOuter.addBox(-1, -1, -4, 2, 2, 8);
 
 		laserInner = new ModelRenderer(this, 0, 0);
 		laserInner.addBox(-0.5F, -0.5F, -3.5F, 1, 1, 7);
