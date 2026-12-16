@@ -157,24 +157,24 @@ public final class TFHelper {
 	}
 
 	public static int blend(final int a, final int b, float ratio) {
-		if(ratio > 1F) {
-			ratio = 1F;
+		if(ratio > 1) {
+			ratio = 1;
 		}
-		else if(ratio < 0F) {
-			ratio = 0F;
+		else if(ratio < 0) {
+			ratio = 0;
 		}
 
-		final float iRatio = 1F - ratio;
+		final float iRatio = 1 - ratio;
 
-		final int aA = a >> 24 & 0xff;
-		final int aR = (a & 0xff0000) >> 16;
-		final int aG = (a & 0xff00) >> 8;
-		final int aB = a & 0xff;
+		final int aA = a >> 24 & 0xFF;
+		final int aR = (a & 0xFF0000) >> 16;
+		final int aG = (a & 0xFF00) >> 8;
+		final int aB = a & 0xFF;
 
-		final int bA = b >> 24 & 0xff;
-		final int bR = (b & 0xff0000) >> 16;
-		final int bG = (b & 0xff00) >> 8;
-		final int bB = b & 0xff;
+		final int bA = b >> 24 & 0xFF;
+		final int bR = (b & 0xFF0000) >> 16;
+		final int bG = (b & 0xFF00) >> 8;
+		final int bB = b & 0xFF;
 
 		final int A = (int) (aA * iRatio + bA * ratio);
 		final int R = (int) (aR * iRatio + bR * ratio);
