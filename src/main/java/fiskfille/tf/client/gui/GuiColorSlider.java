@@ -25,7 +25,7 @@ public class GuiColorSlider extends GuiSliderBase {
 		if(visible) {
 			final FontRenderer fontrenderer = mc.fontRenderer;
 			mc.getTextureManager().bindTexture(buttonTextures);
-			GL11.glColor3f(1F, 1F, 1F);
+			GL11.glColor3f(1, 1, 1);
 			field_146123_n = mouseX >= xPosition && mouseY >= yPosition && mouseX < xPosition + width && mouseY < yPosition + height;
 			final int k = getHoverState(field_146123_n);
 			GL11.glEnable(GL11.GL_BLEND);
