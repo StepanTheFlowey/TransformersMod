@@ -242,10 +242,10 @@ public class MowzieModelRenderer extends ModelRenderer {
 	@Override
 	@SideOnly(Side.CLIENT)
 	public void render(final float f) {
-		GL11.glPushMatrix();
-
 		if(!isHidden) {
 			if(showModel) {
+				GL11.glPushMatrix();
+
 				if(!compiled) {
 					compileDisplayList(f);
 				}
@@ -283,10 +283,10 @@ public class MowzieModelRenderer extends ModelRenderer {
 						((MowzieModelRenderer) childModels.get(i)).render(f);
 					}
 				}
+
+				GL11.glPopMatrix();
 			}
 		}
-
-		GL11.glPopMatrix();
 	}
 
 	@Override
