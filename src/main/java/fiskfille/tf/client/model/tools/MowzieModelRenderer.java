@@ -252,27 +252,15 @@ public class MowzieModelRenderer extends ModelRenderer {
 			GL11.glTranslatef(rotationPointX * f, rotationPointY * f, rotationPointZ * f);
 			GL11.glTranslatef(offsetX, offsetY, offsetZ);
 			GL11.glScalef(scaleX, scaleY, scaleZ);
-			GL11.glTranslatef(-rotationPointX * f, -rotationPointY * f, -rotationPointZ * f);
 
-			if(rotateAngleX == 0F && rotateAngleY == 0F && rotateAngleZ == 0F) {
-				if(rotationPointX != 0F || rotationPointY != 0F || rotationPointZ != 0F) {
-					GL11.glTranslatef(rotationPointX * f, rotationPointY * f, rotationPointZ * f);
-				}
+			if(rotateAngleZ != 0) {
+				GL11.glRotatef(rotateAngleZ * (180 / (float) Math.PI), 0, 0, 1);
 			}
-			else {
-				GL11.glTranslatef(rotationPointX * f, rotationPointY * f, rotationPointZ * f);
-
-				if(rotateAngleZ != 0F) {
-					GL11.glRotatef(rotateAngleZ * (180F / (float) Math.PI), 0F, 0F, 1F);
-				}
-
-				if(rotateAngleY != 0F) {
-					GL11.glRotatef(rotateAngleY * (180F / (float) Math.PI), 0F, 1F, 0F);
-				}
-
-				if(rotateAngleX != 0F) {
-					GL11.glRotatef(rotateAngleX * (180F / (float) Math.PI), 1F, 0F, 0F);
-				}
+			if(rotateAngleY != 0) {
+				GL11.glRotatef(rotateAngleY * (180 / (float) Math.PI), 0, 1, 0);
+			}
+			if(rotateAngleX != 0) {
+				GL11.glRotatef(rotateAngleX * (180 / (float) Math.PI), 1, 0, 0);
 			}
 
 			GL11.glCallList(displayList);
@@ -296,27 +284,15 @@ public class MowzieModelRenderer extends ModelRenderer {
 
 			GL11.glTranslatef(rotationPointX * f, rotationPointY * f, rotationPointZ * f);
 			GL11.glTranslatef(offsetX, offsetY, offsetZ);
-			GL11.glTranslatef(-rotationPointX * f, -rotationPointY * f, -rotationPointZ * f);
 
-			if(rotateAngleX == 0F && rotateAngleY == 0F && rotateAngleZ == 0F) {
-				if(rotationPointX != 0F || rotationPointY != 0F || rotationPointZ != 0F) {
-					GL11.glTranslatef(rotationPointX * f, rotationPointY * f, rotationPointZ * f);
-				}
+			if(rotateAngleZ != 0) {
+				GL11.glRotatef(rotateAngleZ * (180 / (float) Math.PI), 0, 0, 1);
 			}
-			else {
-				GL11.glTranslatef(rotationPointX * f, rotationPointY * f, rotationPointZ * f);
-
-				if(rotateAngleZ != 0F) {
-					GL11.glRotatef(rotateAngleZ * (180F / (float) Math.PI), 0F, 0F, 1F);
-				}
-
-				if(rotateAngleY != 0F) {
-					GL11.glRotatef(rotateAngleY * (180F / (float) Math.PI), 0F, 1F, 0F);
-				}
-
-				if(rotateAngleX != 0F) {
-					GL11.glRotatef(rotateAngleX * (180F / (float) Math.PI), 1F, 0F, 0F);
-				}
+			if(rotateAngleY != 0) {
+				GL11.glRotatef(rotateAngleY * (180 / (float) Math.PI), 0, 1, 0);
+			}
+			if(rotateAngleX != 0) {
+				GL11.glRotatef(rotateAngleX * (180 / (float) Math.PI), 1, 0, 0);
 			}
 
 			GL11.glScalef(1F / scaleX, 1F / scaleY, 1F / scaleZ);
