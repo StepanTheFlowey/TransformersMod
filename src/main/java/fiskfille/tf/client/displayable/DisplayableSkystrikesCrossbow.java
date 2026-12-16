@@ -10,10 +10,11 @@ import org.lwjgl.opengl.GL11;
 
 public class DisplayableSkystrikesCrossbow extends Displayable {
 	private final ModelSkystrikesCrossbow model = new ModelSkystrikesCrossbow();
+	private final ResourceLocation texture = new ResourceLocation(TransformersMod.modid, "textures/models/weapons/skystrikes_crossbow.png");
 
 	@Override
 	public void render(final ItemStack itemstack) {
-		bindTexture(new ResourceLocation(TransformersMod.modid, "textures/models/weapons/skystrikes_crossbow.png"));
+		bindTexture(texture);
 
 		final float scale = 0.5F;
 		GL11.glScalef(scale, scale, scale);

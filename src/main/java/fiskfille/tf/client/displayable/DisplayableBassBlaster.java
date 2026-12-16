@@ -10,10 +10,11 @@ import org.lwjgl.opengl.GL11;
 
 public class DisplayableBassBlaster extends Displayable {
 	private final ModelBassBlaster model = new ModelBassBlaster();
+	private final ResourceLocation texture = new ResourceLocation(TransformersMod.modid, "textures/models/weapons/bass_blaster.png");
 
 	@Override
 	public void render(final ItemStack itemstack) {
-		bindTexture(new ResourceLocation(TransformersMod.modid, "textures/models/weapons/bass_blaster.png"));
+		bindTexture(texture);
 
 		final float scale = 0.75F;
 		GL11.glScalef(scale, scale, scale);

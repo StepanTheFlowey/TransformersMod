@@ -10,10 +10,11 @@ import org.lwjgl.opengl.GL11;
 
 public class DisplayableVurpsSniper extends Displayable {
 	private final ModelVurpsSniper model = new ModelVurpsSniper();
+	private final ResourceLocation texture = new ResourceLocation(TransformersMod.modid, "textures/models/weapons/sniper.png");
 
 	@Override
 	public void render(final ItemStack itemstack) {
-		bindTexture(new ResourceLocation(TransformersMod.modid, "textures/models/weapons/sniper.png"));
+		bindTexture(texture);
 
 		final float scale = 0.75F;
 		GL11.glScalef(scale, scale, scale);

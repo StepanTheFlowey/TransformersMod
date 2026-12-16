@@ -10,10 +10,11 @@ import org.lwjgl.opengl.GL11;
 
 public class DisplayableFlamethrower extends Displayable {
 	private final ModelFlamethrower model = new ModelFlamethrower();
+	private final ResourceLocation texture = new ResourceLocation(TransformersMod.modid, "textures/models/weapons/flame_thrower.png");
 
 	@Override
 	public void render(final ItemStack itemstack) {
-		bindTexture(new ResourceLocation(TransformersMod.modid, "textures/models/weapons/flame_thrower.png"));
+		bindTexture(texture);
 
 		final float scale = 0.7F;
 		GL11.glScalef(scale, scale, scale);
