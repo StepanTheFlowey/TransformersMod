@@ -192,26 +192,19 @@ public abstract class ModelTransformerBase extends MowzieModelBase {
 		return model;
 	}
 
-	public void setupOffsets(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {
-	}
+	public void setupOffsets(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {}
 
-	public void doActiveAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {
-	}
+	public void doActiveAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {}
 
-	public void doWalkingAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {
-	}
+	public void doWalkingAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {}
 
-	public void doIdleAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {
-	}
+	public void doIdleAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {}
 
-	public void doFallingAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {
-	}
+	public void doFallingAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {}
 
-	public void doPartialAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {
-	}
+	public void doPartialAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {}
 
-	public void doTransformationAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {
-	}
+	public void doTransformationAnimations(final EntityPlayer player, final float progress, final float limbSwing, final float limbSwingAmount, final float ticks, final float rotationYaw, final float rotationPitch, final boolean wearingHead, final boolean wearingChest, final boolean wearingLegs, final boolean wearingFeet) {}
 
 	@Override
 	public void setRotationAngles(final float limbSwing, final float limbSwingAmount, float ticks, final float rotationYaw, final float rotationPitch, final float scale, final Entity entity) {
@@ -281,18 +274,18 @@ public abstract class ModelTransformerBase extends MowzieModelBase {
 			chest.rotateAngleY += change;
 			head.rotateAngleY -= change;
 
-			upperArmR.rotateAngleY += change * 0.5;
-			upperArmL.rotateAngleY += change * 0.5;
-			upperArmL.rotateAngleX += change * 0.5;
+			upperArmR.rotateAngleY += change * 0.5F;
+			upperArmL.rotateAngleY += change * 0.5F;
+			upperArmL.rotateAngleX += change * 0.5F;
 
-			lowerArmR.rotateAngleY += change * 0.5;
-			lowerArmL.rotateAngleY += change * 0.5;
-			lowerArmL.rotateAngleX += change * 0.5;
+			lowerArmR.rotateAngleY += change * 0.5F;
+			lowerArmL.rotateAngleY += change * 0.5F;
+			lowerArmL.rotateAngleX += change * 0.5F;
 
-			hitAnimation = 1F - onGround;
+			hitAnimation = 1 - onGround;
 			hitAnimation *= hitAnimation;
 			hitAnimation *= hitAnimation;
-			hitAnimation = 1F - hitAnimation;
+			hitAnimation = 1 - hitAnimation;
 			final float f7 = MathHelper.sin(hitAnimation * PI);
 			final float f8 = MathHelper.sin(onGround * PI) * -(head.rotateAngleX - 0.7F) * 0.75F;
 
@@ -300,11 +293,11 @@ public abstract class ModelTransformerBase extends MowzieModelBase {
 			final float armRZChange = MathHelper.sin(onGround * PI) * -0.4F * 0.5F;
 
 			upperArmR.rotateAngleX += armRXChange;
-			upperArmR.rotateAngleY += change * 2F * 0.5;
+			upperArmR.rotateAngleY += change * 2 * 0.5F;
 			upperArmR.rotateAngleZ += armRZChange;
 
 			lowerArmR.rotateAngleX += armRXChange;
-			lowerArmR.rotateAngleY += change * 2F * 0.5;
+			lowerArmR.rotateAngleY += change * 2 * 0.5F;
 			lowerArmR.rotateAngleZ += armRZChange;
 		}
 	}
@@ -325,6 +318,5 @@ public abstract class ModelTransformerBase extends MowzieModelBase {
 		return null;
 	}
 
-	public void renderArmorPiece(final int armorPiece) {
-	}
+	public void renderArmorPiece(final int armorPiece) {}
 }
