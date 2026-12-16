@@ -65,7 +65,7 @@ public class MowzieModelBase extends ModelBiped {
 	 * @param parent is the parent box.
 	 */
 	protected void addChildTo(final ModelRenderer child, final ModelRenderer parent) {
-		final float distance = (float) Math.sqrt(Math.pow(child.rotationPointZ - parent.rotationPointZ, 2) + Math.pow(child.rotationPointY - parent.rotationPointY, 2));
+		final double distance = Math.sqrt(Math.pow(child.rotationPointZ - parent.rotationPointZ, 2) + Math.pow(child.rotationPointY - parent.rotationPointY, 2));
 		final float oldRotateAngleX = parent.rotateAngleX;
 		final float parentToChildAngle = (float) Math.atan((child.rotationPointZ - parent.rotationPointZ) / (child.rotationPointY - parent.rotationPointY));
 		final float childRelativeRotation = parentToChildAngle - parent.rotateAngleX;
