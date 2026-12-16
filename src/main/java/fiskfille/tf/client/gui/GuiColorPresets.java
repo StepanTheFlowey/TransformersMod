@@ -121,8 +121,8 @@ public class GuiColorPresets extends GuiScreen {
 		for(final ColorPreset preset : presets) {
 			if(button == 0) {
 				if(mouseX >= preset.posX && mouseX < preset.posX + 50 && mouseY >= preset.posY && mouseY < preset.posY + 50) {
-					final Color primary = new Color(preset.primaryColor);
-					final Color secondary = new Color(preset.secondaryColor);
+					final Color primary = preset.primary;
+					final Color secondary = preset.secondary;
 
 					GuiColor.layerColors[0][0] = primary.getRed() / 255F;
 					GuiColor.layerColors[0][1] = primary.getGreen() / 255F;
@@ -178,8 +178,8 @@ public class GuiColorPresets extends GuiScreen {
 					drawTexturedModalRect(preset.posX + 50, preset.posY, 0, 0, 2, 50);
 					GL11.glEnable(GL11.GL_TEXTURE_2D);
 
-					final Color primary = new Color(preset.primaryColor);
-					final Color secondary = new Color(preset.secondaryColor);
+					final Color primary = preset.primary;
+					final Color secondary = preset.secondary;
 					tempLayerColors[0][0] = primary.getRed() / 255F;
 					tempLayerColors[0][1] = primary.getGreen() / 255F;
 					tempLayerColors[0][2] = primary.getBlue() / 255F;
@@ -293,24 +293,22 @@ public class GuiColorPresets extends GuiScreen {
 		public int posX;
 		public int posY;
 
-		public final int primaryColor;
-		public final int secondaryColor;
+		public final Color primary;
+		public final Color secondary;
 		public final String name;
 
 		public ColorPreset(final int primaryColor, final int secondaryColor, final String name) {
-			this.primaryColor = primaryColor;
-			this.secondaryColor = secondaryColor;
+			this.primary = new Color(primaryColor);
+			this.secondary = new Color(secondaryColor);
 			this.name = name;
 		}
 
 		public void drawScreen() {
 			Minecraft.getMinecraft().getTextureManager().bindTexture(GuiButtonFlat.tfButtonTextures);
 
-			final Color primary = new Color(primaryColor);
 			GL11.glColor3f(primary.getRed() / 255F, primary.getGreen() / 255F,  primary.getBlue() / 255F);
 			drawTexturedModalRect(posX, posY, 156, 206, 50, 50);
 
-			final Color secondary = new Color(secondaryColor);
 			GL11.glColor3f(secondary.getRed() / 255F, secondary.getGreen() / 255F, secondary.getBlue() / 255F);
 			drawTexturedModalRect(posX, posY, 206, 206, 50, 50);
 		}
