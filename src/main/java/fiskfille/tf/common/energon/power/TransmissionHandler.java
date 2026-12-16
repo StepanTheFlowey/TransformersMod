@@ -134,8 +134,7 @@ public class TransmissionHandler {
 			receivers.add(receiver);
 
 			if(receiver.getTile() != null) {
-				final IEnergyReceiver energyReceiver = receiver.getReceiver();
-				energyReceiver.getReceiverHandler().add(owner);
+				receiver.getReceiver().getReceiverHandler().add(owner);
 			}
 
 			needsUpdate = true;
@@ -147,8 +146,7 @@ public class TransmissionHandler {
 			receivers.remove(entry);
 
 			if(entry.getTile() != null) {
-				final IEnergyReceiver receiver = entry.getReceiver();
-				receiver.getReceiverHandler().remove(owner);
+				entry.getReceiver().getReceiverHandler().remove(owner);
 			}
 
 			needsUpdate = true;
@@ -163,9 +161,7 @@ public class TransmissionHandler {
 		receivers.clear();
 		queuedReceivers.clear();
 
-		final NBTTagCompound energy = nbt.getCompoundTag("EmB");
-		final NBTTagList receiverList = energy.getTagList("Receivers", NBT.TAG_COMPOUND);
-
+		final NBTTagList receiverList = nbt.getCompoundTag("EmB").getTagList("Receivers", NBT.TAG_COMPOUND);
 		for(int i = 0; i < receiverList.tagCount(); ++i) {
 			final NBTTagCompound receiverTag = receiverList.getCompoundTagAt(i);
 			queue(ReceiverEntry.readFromNBT(receiverTag));
@@ -173,7 +169,6 @@ public class TransmissionHandler {
 	}
 
 	public void writeToNBT(final NBTTagCompound nbt) {
-		final NBTTagCompound energy = nbt.getCompoundTag("EmB");
 		final NBTTagList receiverList = new NBTTagList();
 
 		for(final ReceiverEntry receiver : receivers) {
@@ -184,6 +179,7 @@ public class TransmissionHandler {
 			writeReceiver(receiverList, receiver);
 		}
 
+		final NBTTagCompound energy = nbt.getCompoundTag("EmB");
 		energy.setTag("Receivers", receiverList);
 		nbt.setTag("EmB", energy);
 	}
