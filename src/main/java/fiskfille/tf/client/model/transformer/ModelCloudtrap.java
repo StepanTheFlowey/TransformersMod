@@ -1046,8 +1046,8 @@ public class ModelCloudtrap extends ModelTransformerBase {
 
 		walk(upperArmL, 0.5F * globalSpeed, 0.5F * globalDegree, true, 0, -0.3F * limbSwingAmount * backwardInverter, limbSwing, limbSwingAmount);
 		walk(upperArmR, 0.5F * globalSpeed, 0.5F * globalDegree, false, 0, -0.3F * limbSwingAmount * backwardInverter, limbSwing, limbSwingAmount);
-		walk(lowerArmL, 0.5F * globalSpeed, 0.5F * globalDegree, true, -1 * backwardInverter, -0.5F * limbSwingAmount, limbSwing, limbSwingAmount);
-		walk(lowerArmR, 0.5F * globalSpeed, 0.5F * globalDegree, false, -1 * backwardInverter, -0.5F * limbSwingAmount, limbSwing, limbSwingAmount);
+		walk(lowerArmL, 0.5F * globalSpeed, 0.5F * globalDegree, true, -backwardInverter, -0.5F * limbSwingAmount, limbSwing, limbSwingAmount);
+		walk(lowerArmR, 0.5F * globalSpeed, 0.5F * globalDegree, false, -backwardInverter, -0.5F * limbSwingAmount, limbSwing, limbSwingAmount);
 
 		if(player.isSneaking()) {
 			waist.rotateAngleX -= 0.1F;
@@ -1185,7 +1185,7 @@ public class ModelCloudtrap extends ModelTransformerBase {
 		if(isSneak) {
 			waist.rotateAngleX += 0.4F;
 			waist.rotationPointZ += 3.5F;
-			waist.rotationPointY -= 2F;
+			waist.rotationPointY -= 2;
 			upperArmR.rotateAngleX -= 0.1F;
 			upperArmL.rotateAngleX -= 0.1F;
 			upperLegR.rotateAngleX -= 0.4F;
