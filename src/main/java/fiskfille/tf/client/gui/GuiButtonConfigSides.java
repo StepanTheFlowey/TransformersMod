@@ -7,7 +7,7 @@ import net.minecraft.client.resources.I18n;
 import org.lwjgl.opengl.GL11;
 
 import java.awt.*;
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 @SideOnly(Side.CLIENT)
@@ -28,6 +28,6 @@ public class GuiButtonConfigSides extends GuiButtonFlat {
 
 	@Override
 	public List<String> getHoverText() {
-		return Arrays.asList(I18n.format("gui.tf.io.desc"));
+		return Collections.singletonList(I18n.format("gui.tf.io.desc"));
 	}
 }
