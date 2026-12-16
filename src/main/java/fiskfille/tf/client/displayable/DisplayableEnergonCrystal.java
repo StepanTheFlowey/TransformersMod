@@ -18,10 +18,6 @@ public class DisplayableEnergonCrystal extends Displayable {
 	public void render(final ItemStack itemstack) {
 		TFRenderHelper.renderTag(StatCollector.translateToLocalFormatted("tile.display_pedestal.amount", itemstack.stackSize), 0, 0.1F, 0);
 
-		final Energon energon = ((BlockEnergonCrystal) Block.getBlockFromItem(itemstack.getItem())).getEnergonType();
-
-		GL11.glPushMatrix();
-
 		final float ticks = mc.thePlayer.ticksExisted + ClientTickHandler.renderTick;
 		GL11.glRotatef(ticks * 0.75F, 0F, 1F, 0F);
 
@@ -35,14 +31,14 @@ public class DisplayableEnergonCrystal extends Displayable {
 		GL11.glEnable(GL11.GL_BLEND);
 		GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
 
+		final Energon energon = ((BlockEnergonCrystal) Block.getBlockFromItem(itemstack.getItem())).getEnergonType();
 		final float[] rgb = TFRenderHelper.hexToRGB(energon.getColor());
 		GL11.glColor4f(rgb[0], rgb[1], rgb[2], 0.5F);
-
 		TFRenderHelper.setLighting(TFRenderHelper.LIGHTING_LUMINOUS);
-		model.render();
-		TFRenderHelper.resetLighting();
 
+		model.render();
+
+		TFRenderHelper.resetLighting();
 		GL11.glEnable(GL11.GL_TEXTURE_2D);
-		GL11.glPopMatrix();
 	}
 }
