@@ -23,7 +23,7 @@ public class MowzieModelBase extends ModelBiped {
 	/**
 	 * Store every MowzieModelRenderer in this array
 	 */
-	protected List<MowzieModelRenderer> parts;
+	protected ArrayList<MowzieModelRenderer> parts;
 
 	@Override
 	public ModelRenderer getRandomModelBox(final Random rand) {
