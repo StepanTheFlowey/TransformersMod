@@ -14,8 +14,6 @@ public class DisplayableTransformiumSeed extends Displayable {
 	public void render(final ItemStack itemstack) {
 		TFRenderHelper.renderTag(StatCollector.translateToLocalFormatted("tile.display_pedestal.amount", itemstack.stackSize), 0F, 0.05F, 0F);
 
-		GL11.glPushMatrix();
-
 		final float ticks = mc.thePlayer.ticksExisted + ClientTickHandler.renderTick;
 		GL11.glRotatef(ticks * 0.75F, 0F, 1F, 0F);
 
@@ -27,6 +25,5 @@ public class DisplayableTransformiumSeed extends Displayable {
 		GL11.glScalef(scale, scale, scale);
 
 		TileEntityRendererDispatcher.instance.renderTileEntityAt(new TileEntityTransformiumSeed(), -0.5F, -0.5F, -0.5F, 0F);
-		GL11.glPopMatrix();
 	}
 }
