@@ -112,11 +112,8 @@ public final class TFFluidRenderHelper {
 			diplayLists[stage] = GLAllocation.generateDisplayLists(1);
 			GL11.glNewList(diplayLists[stage], GL11.GL_COMPILE);
 
-			liquidBlock.minX = 0;
-			liquidBlock.minY = 0;
-			liquidBlock.minZ = 0;
 			liquidBlock.maxX = 1;
-			liquidBlock.maxY = (float) stage / (DISPLAY_STAGES - 1);
+			liquidBlock.maxY = (double) stage / (DISPLAY_STAGES - 1);
 			liquidBlock.maxZ = 1;
 
 			liquidBlock.renderBlock(renderBlocks);
@@ -135,12 +132,11 @@ public final class TFFluidRenderHelper {
 		final FluidStack stack = tank.getFluid();
 
 		if(stack != null && stack.amount > 0) {
-			final Tessellator tessellator = Tessellator.instance;
 			final IIcon icon = stack.getFluid().getStillIcon();
-			final float f = (float) stack.amount / tank.getCapacity();
+			final double f = (double) stack.amount / tank.getCapacity();
 
 			final Vector4d pos = new Vector4d(x, y, width, height);
-			final Vector4d tex = new Vector4d(icon.getMinU(), icon.getInterpolatedV(16 * (1 - f)), icon.getInterpolatedU(16 * (float) width / height), icon.getMaxV());
+			final Vector4d tex = new Vector4d(icon.getMinU(), icon.getInterpolatedV(16 * (1 - f)), icon.getInterpolatedU(16D * width / height), icon.getMaxV());
 			pos.y += pos.w * (1 - f);
 			pos.w *= f;
 			pos.z += pos.x;
@@ -148,6 +144,7 @@ public final class TFFluidRenderHelper {
 
 			mc.getTextureManager().bindTexture(TextureMap.locationBlocksTexture);
 			TFFluidRenderHelper.setColorForFluidStack(stack);
+			final Tessellator tessellator = Tessellator.instance;
 			tessellator.startDrawingQuads();
 			tessellator.setTranslation(0, 0, zLevel);
 			tessellator.addVertexWithUV(pos.x, pos.w, 0, tex.x, tex.w);
