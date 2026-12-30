@@ -54,8 +54,8 @@ public final class CloudtrapJetpackManager {
 
 			final ThreadLocalRandom random = ThreadLocalRandom.current();
 			for(int i = 0; i < 20; ++i) {
-				final Vec3 coords = TFVectorHelper.getSideCoords(player, 0.15, i > 10, false);
-				TFParticles.spawnParticle(TFParticleType.FLAMETHROWER_FLAME, coords.xCoord, coords.yCoord + random.nextFloat() / 4 - 0.125F, coords.zCoord, random.nextFloat() / 4 - 0.125F, -0.8F, random.nextFloat() / 4 - 0.125F);
+				final Vec3 coords = TFVectorHelper.getSideCoords(player, 0.15D, i > 10, false);
+				TFParticles.spawnParticle(TFParticleType.FLAMETHROWER_FLAME, coords.xCoord, coords.yCoord + random.nextDouble() / 4 - 0.125D, coords.zCoord, random.nextFloat() / 4 - 0.125F, -0.8F, random.nextFloat() / 4 - 0.125F);
 			}
 		}
 	}

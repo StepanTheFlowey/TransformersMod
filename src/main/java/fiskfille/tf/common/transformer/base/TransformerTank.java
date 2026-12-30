@@ -59,11 +59,11 @@ public abstract class TransformerTank extends Transformer {
 
 	@Override
 	public void doNitroParticles(final EntityPlayer player, final int altMode) {
-		final ThreadLocalRandom rand = ThreadLocalRandom.current();
+		final ThreadLocalRandom random = ThreadLocalRandom.current();
 
 		for(int i = 0; i < 4; ++i) {
-			final Vec3 side = TFVectorHelper.getBackSideCoords(player, 0.15F, i < 2, -0.6, false);
-			player.worldObj.spawnParticle("smoke", side.xCoord, side.yCoord, side.zCoord, rand.nextFloat() / 20, rand.nextFloat() / 20, rand.nextFloat() / 20);
+			final Vec3 side = TFVectorHelper.getBackSideCoords(player, 0.15D, i < 2, -0.6D, false);
+			player.worldObj.spawnParticle("smoke", side.xCoord, side.yCoord, side.zCoord, random.nextDouble() / 20, random.nextDouble() / 20, random.nextDouble() / 20);
 		}
 	}
 }
