@@ -9,12 +9,10 @@ public final class TFArmorDyeHelper {
 	}
 
 	public static void removeColor(final ItemStack itemstack) {
-		if(itemstack != null) {
-			if(itemstack.hasTagCompound()) {
-				itemstack.stackTagCompound.removeTag("CustomColor");
-				if(itemstack.stackTagCompound.hasNoTags()) {
-					itemstack.stackTagCompound = null;
-				}
+		if(itemstack != null && itemstack.hasTagCompound()) {
+			itemstack.stackTagCompound.removeTag("CustomColor");
+			if(itemstack.stackTagCompound.hasNoTags()) {
+				itemstack.stackTagCompound = null;
 			}
 		}
 	}
