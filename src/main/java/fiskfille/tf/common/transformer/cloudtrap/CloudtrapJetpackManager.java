@@ -11,14 +11,13 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.Vec3;
 
 import java.util.HashMap;
-import java.util.Map;
-import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * @author gegy1000
  */
 public final class CloudtrapJetpackManager {
-	public static final Map<EntityPlayer, Boolean> cloudtrapJetpacking = new HashMap<EntityPlayer, Boolean>();
+	public static final HashMap<EntityPlayer, Boolean> cloudtrapJetpacking = new HashMap<>();
 
 	private static boolean prevJetpacking;
 
@@ -47,16 +46,16 @@ public final class CloudtrapJetpackManager {
 		}
 
 		if(jetpacking) {
-			player.motionY += 0.1F;
+			player.motionY += 0.1;
 
-			if(player.motionY > 0.6F) {
-				player.motionY = 0.6F;
+			if(player.motionY > 0.6) {
+				player.motionY = 0.6;
 			}
 
+			final ThreadLocalRandom random = ThreadLocalRandom.current();
 			for(int i = 0; i < 20; ++i) {
-				final Random rand = new Random();
 				final Vec3 coords = TFVectorHelper.getSideCoords(player, 0.15, i > 10, false);
-				TFParticles.spawnParticle(TFParticleType.FLAMETHROWER_FLAME, coords.xCoord, coords.yCoord + rand.nextFloat() / 4 - 0.125F, coords.zCoord, rand.nextFloat() / 4 - 0.125F, -0.8F, rand.nextFloat() / 4 - 0.125F);
+				TFParticles.spawnParticle(TFParticleType.FLAMETHROWER_FLAME, coords.xCoord, coords.yCoord + random.nextFloat() / 4 - 0.125F, coords.zCoord, random.nextFloat() / 4 - 0.125F, -0.8F, random.nextFloat() / 4 - 0.125F);
 			}
 		}
 	}
