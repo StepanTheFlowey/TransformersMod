@@ -27,14 +27,10 @@ import net.minecraftforge.common.util.FakePlayerFactory;
 import java.util.UUID;
 
 public class TileEntityDisplayStation extends TileEntityContainer implements IMultiTile, ITileDataCallback {
-	protected final GameProfile username;
+	protected final GameProfile username = new GameProfile(UUID.randomUUID(), String.format("[%s]", new DimensionalCoords(this)));
 
 	public EntityPlayer fakePlayer;
 	public boolean isRedstonePowered = false;
-
-	public TileEntityDisplayStation() {
-		username = new GameProfile(UUID.randomUUID(), String.format("[%s]", new DimensionalCoords(this)));
-	}
 
 	@Override
 	public void updateEntity() {
