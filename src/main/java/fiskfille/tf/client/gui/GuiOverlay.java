@@ -52,17 +52,18 @@ public class GuiOverlay extends Gui {
 				final boolean flag = transformer == null || transformer.renderSpeedAndNitro(player, TFData.ALT_MODE.get(player));
 
 				if(flag) {
-					renderNitroAndSpeed(event, width, height, player);
+					renderNitroAndSpeed(event, player);
 				}
 
-				renderKatanaDash(event, width, height, player);
-				renderShotsLeft(event, width, height, player);
-				renderLaserCharge(event, width, height, player);
+				renderKatanaDash(width, height, player);
+				renderShotsLeft(width, height, player);
+				renderLaserCharge(player);
 			}
 		}
 	}
 
-	public void renderLaserCharge(final RenderGameOverlayEvent.Pre event, final int width, final int height, final EntityPlayer player) {
+	@SideOnly(Side.CLIENT)
+	private void renderLaserCharge(final EntityPlayer player) {
 		final int altMode = TFData.ALT_MODE.get(player);
 
 		final ItemStack heldItem = player.getHeldItem();
@@ -75,7 +76,7 @@ public class GuiOverlay extends Gui {
 			GL11.glDisable(GL11.GL_TEXTURE_2D);
 			GL11.glEnable(GL11.GL_BLEND);
 			GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-			GL11.glColor4f(0F, 0F, 0F, 0.3F);
+			GL11.glColor4f(0, 0, 0, 0.3F);
 
 			final int offset = Math.round((1 - Math.min(TFHelper.getTransformationTimer(player), stealthModeTimer)) * 210);
 			int x = 6 - offset;
@@ -94,16 +95,16 @@ public class GuiOverlay extends Gui {
 			drawTexturedModalRect(x + 17, y, 0, 0, 102, 12);
 
 			if(hasSniper) {
-				GL11.glColor4f(0F, 1F, 1F, 0.5F);
+				GL11.glColor4f(0, 1, 1, 0.5F);
 			}
 			else {
-				GL11.glColor4f(1F, 0F, 0F, 0.5F);
+				GL11.glColor4f(1, 0, 0, 0.5F);
 			}
 
 			// Charge Bar
 			drawTexturedModalRect(x + 18, y + 1, 0, 0, TFShootManager.laserCharge * 2, 10);
 
-			GL11.glColor4f(0F, 0F, 0F, 0.2F);
+			GL11.glColor4f(0, 0, 0, 0.2F);
 			drawTexturedModalRect(x - 1, y, 0, 0, 16, 16);
 			drawTexturedModalRect(x, y + 1, 0, 0, 14, 14);
 			GL11.glEnable(GL11.GL_TEXTURE_2D);
@@ -128,7 +129,8 @@ public class GuiOverlay extends Gui {
 		}
 	}
 
-	public void renderNitroAndSpeed(final RenderGameOverlayEvent.Pre event, final int width, final int height, final EntityPlayer player) {
+	@SideOnly(Side.CLIENT)
+	private void renderNitroAndSpeed(final RenderGameOverlayEvent.Pre event, final EntityPlayer player) {
 		final float transformationTimer = TFHelper.getTransformationTimer(player);
 
 		if(transformationTimer > 0) {
@@ -139,16 +141,19 @@ public class GuiOverlay extends Gui {
 			GL11.glDisable(GL11.GL_TEXTURE_2D);
 			GL11.glEnable(GL11.GL_BLEND);
 			GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-			GL11.glColor4f(0F, 0F, 0F, 0.3F);
+			GL11.glColor4f(0, 0, 0, 0.3F);
+
 			// Speed Outline
 			drawTexturedModalRect(5 - offset, 3, 0, 0, 202, 12);
 
 			// Nitro Outline
 			drawTexturedModalRect(5 - offset, 16, 0, 0, 202, 12);
-			GL11.glColor4f(0F, 1F, 1F, 0.5F);
+			GL11.glColor4f(0, 1, 1, 0.5F);
+
 			// Nitro Bar
 			drawTexturedModalRect(6 - offset, 4, 0, 0, Math.round(nitro * 200), 10);
-			GL11.glColor4f(1F, 0F, 0F, 0.5F);
+			GL11.glColor4f(1, 0, 0, 0.5F);
+
 			// Speed Bar
 			drawTexturedModalRect(6 - offset, 17, 0, 0, speed > 200 ? 200 : (int) speed, 10);
 			GL11.glEnable(GL11.GL_TEXTURE_2D);
@@ -158,7 +163,8 @@ public class GuiOverlay extends Gui {
 		}
 	}
 
-	public void renderShotsLeft(final RenderGameOverlayEvent.Pre event, final int width, final int height, final EntityPlayer player) {
+	@SideOnly(Side.CLIENT)
+	private void renderShotsLeft(final int width, final int height, final EntityPlayer player) {
 		final Transformer transformer = TFHelper.getTransformer(player);
 		final int altMode = TFData.ALT_MODE.get(player);
 
@@ -189,12 +195,12 @@ public class GuiOverlay extends Gui {
 				GL11.glDisable(GL11.GL_TEXTURE_2D);
 				GL11.glEnable(GL11.GL_BLEND);
 				GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-				GL11.glColor4f(0F, 0F, 0F, 0.15F);
+				GL11.glColor4f(0, 0, 0, 0.15F);
 				drawTexturedModalRect(x + 94 - offset, y, 0, 0, 52, 12);
-				GL11.glColor4f(0F, 0F, 0F, 0.2F);
+				GL11.glColor4f(0, 0, 0, 0.2F);
 				drawTexturedModalRect(x - 1 - offset, y - 1, 0, 0, 16, 16);
 				drawTexturedModalRect(x - offset, y, 0, 0, 14, 14);
-				GL11.glColor4f(1F, 0F, 0F, 0.25F);
+				GL11.glColor4f(1, 0, 0, 0.25F);
 				drawTexturedModalRect(x + 95 - offset, y + 1, 0, 0, (int) d, 10);
 				GL11.glEnable(GL11.GL_TEXTURE_2D);
 
@@ -224,7 +230,7 @@ public class GuiOverlay extends Gui {
 				if(transformationTimer == 0 && heldItem.getItem() == TFItems.vurpsSniper) {
 					GL11.glEnable(GL11.GL_BLEND);
 					GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-					GL11.glColor4f(0F, 0F, 0F, 0.15F);
+					GL11.glColor4f(0, 0, 0, 0.15F);
 
 					if(mc.gameSettings.thirdPersonView == 0 && heldItem.getItem() == TFItems.vurpsSniper && TFDataManager.getZoomTimer(player) > 7) {
 						GL11.glDisable(GL11.GL_DEPTH_TEST);
@@ -235,10 +241,10 @@ public class GuiOverlay extends Gui {
 						mc.getTextureManager().bindTexture(new ResourceLocation(TransformersMod.modid, "textures/misc/sniper_scope.png"));
 						final Tessellator tessellator = Tessellator.instance;
 						tessellator.startDrawingQuads();
-						tessellator.addVertexWithUV(0D, height, -90D, 0D, 1D);
-						tessellator.addVertexWithUV(width, height, -90D, 1D, 1D);
-						tessellator.addVertexWithUV(width, 0D, -90D, 1D, 0D);
-						tessellator.addVertexWithUV(0D, 0D, -90D, 0D, 0D);
+						tessellator.addVertexWithUV(0, height, -90, 0, 1);
+						tessellator.addVertexWithUV(width, height, -90, 1, 1);
+						tessellator.addVertexWithUV(width, 0, -90, 1, 0);
+						tessellator.addVertexWithUV(0, 0, -90, 0, 0);
 						tessellator.draw();
 						GL11.glDepthMask(true);
 						GL11.glEnable(GL11.GL_DEPTH_TEST);
@@ -250,23 +256,24 @@ public class GuiOverlay extends Gui {
 		}
 	}
 
-	public void renderKatanaDash(final RenderGameOverlayEvent.Pre event, final int width, final int height, final EntityPlayer player) {
+	@SideOnly(Side.CLIENT)
+	private void renderKatanaDash(final int width, final int height, final EntityPlayer player) {
 		if(player.getHeldItem() != null && player.getHeldItem().getItem() == TFItems.purgesKatana && !TFHelper.isFullyTransformed(player) && TFHelper.getTransformer(player) instanceof TransformerPurge) {
 			if(player.isUsingItem()) {
 				final int x = width / 2 - 26;
 				final int j = TFItems.purgesKatana.getMaxItemUseDuration(player.getHeldItem()) - player.getItemInUseCount();
 				double d = (double) j / 10;
 
-				if(d > 2D) {
-					d = 2D;
+				if(d > 2) {
+					d = 2;
 				}
 
 				GL11.glDisable(GL11.GL_TEXTURE_2D);
 				GL11.glEnable(GL11.GL_BLEND);
 				GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-				GL11.glColor4f(0F, 0F, 0F, 0.15F);
+				GL11.glColor4f(0, 0, 0, 0.15F);
 
-				int y = 0;
+				final int y;
 
 				if(TFConfig.purgeDashTop) {
 					y = 5;
@@ -276,15 +283,11 @@ public class GuiOverlay extends Gui {
 				}
 
 				drawTexturedModalRect(x, y, 0, 0, 52, 12);
-				GL11.glColor4f(1F, 0F, 0F, 0.25F);
+				GL11.glColor4f(1, 0, 0, 0.25F);
 				drawTexturedModalRect(x + 1, y + 1, 0, 0, (int) (d * 25), 10);
 
 				GL11.glEnable(GL11.GL_TEXTURE_2D);
 			}
 		}
-	}
-
-	public void renderCrossbowAmmo(final RenderGameOverlayEvent.Pre event, final int width, final int height, final EntityPlayer player) {
-
 	}
 }
