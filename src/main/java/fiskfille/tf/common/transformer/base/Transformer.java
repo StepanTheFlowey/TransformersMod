@@ -56,8 +56,7 @@ public abstract class Transformer {
 	 * @param player The player wearing the armor.
 	 * @param timer  The transformation timer.
 	 */
-	public void tick(final EntityPlayer player, final float timer) {
-	}
+	public void tick(final EntityPlayer player, final float timer) {}
 
 	public boolean canZoom(final EntityPlayer player) {
 		return false;

@@ -41,8 +41,6 @@ public class TransformerSubwoofer extends TransformerTruck {
 
 	@Override
 	public void tick(final EntityPlayer player, final float timer) {
-		super.tick(player, timer);
-
 		player.addStat(TFAchievements.subwoofer, 1);
 	}
 }

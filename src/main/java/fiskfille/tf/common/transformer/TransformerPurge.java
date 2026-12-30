@@ -46,8 +46,6 @@ public class TransformerPurge extends TransformerTank {
 
 	@Override
 	public void tick(final EntityPlayer player, final float timer) {
-		super.tick(player, timer);
-
 		player.addStat(TFAchievements.purge, 1);
 	}
 }

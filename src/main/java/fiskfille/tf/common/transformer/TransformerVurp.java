@@ -86,8 +86,6 @@ public class TransformerVurp extends TransformerCar {
 
 	@Override
 	public void tick(final EntityPlayer player, final float timer) {
-		super.tick(player, timer);
-
 		final ItemStack heldItem = player.getHeldItem();
 
 		final boolean holdingSniper = heldItem != null && heldItem.getItem() instanceof ItemVurpsSniper;
