@@ -146,7 +146,7 @@ public final class TFShootManager {
 				if(transformer.canShoot(player, altMode)) {
 					if(!laserFilling && laserCharge > 0) {
 						laserCharge -= 5;
-						player.playSound("random.fizz", 1, 2F);
+						player.playSound("random.fizz", 1, 2);
 						TFNetworkManager.networkWrapper.sendToServer(new MessageLaserShoot(player, false));
 					}
 					else {
