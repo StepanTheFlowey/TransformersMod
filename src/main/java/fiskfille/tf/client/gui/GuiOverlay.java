@@ -116,7 +116,7 @@ public class GuiOverlay extends Gui {
 			GL11.glEnable(GL12.GL_RESCALE_NORMAL);
 			GL11.glEnable(GL11.GL_COLOR_MATERIAL);
 			GL11.glEnable(GL11.GL_LIGHTING);
-			itemRenderer.renderItemIntoGUI(mc.fontRenderer, mc.getTextureManager(), new ItemStack(transformer.getShootItem(altMode)), x - 1, y);
+			itemRenderer.renderItemIntoGUI(mc.fontRenderer, mc.getTextureManager(), new ItemStack(transformer.getShootItem()), x - 1, y);
 			GL11.glDisable(GL11.GL_LIGHTING);
 			GL11.glDepthMask(true);
 			GL11.glEnable(GL11.GL_DEPTH_TEST);
@@ -124,7 +124,7 @@ public class GuiOverlay extends Gui {
 			final float scale = 0.5F;
 			GL11.glPushMatrix();
 			GL11.glScalef(scale, scale, scale);
-			drawString(mc.fontRenderer, I18n.format("stats.ammo.name", I18n.format(transformer.getShootItem(altMode).getUnlocalizedName() + ".name")), (int) ((x - 1) / scale), (int) ((y + 17) / scale), 0xffffff);
+			drawString(mc.fontRenderer, I18n.format("stats.ammo.name", I18n.format(transformer.getShootItem().getUnlocalizedName() + ".name")), (int) ((x - 1) / scale), (int) ((y + 17) / scale), 0xffffff);
 			GL11.glPopMatrix();
 		}
 	}
@@ -208,7 +208,7 @@ public class GuiOverlay extends Gui {
 				GL11.glEnable(GL12.GL_RESCALE_NORMAL);
 				GL11.glEnable(GL11.GL_COLOR_MATERIAL);
 				GL11.glEnable(GL11.GL_LIGHTING);
-				itemRenderer.renderItemIntoGUI(mc.fontRenderer, mc.getTextureManager(), new ItemStack(transformer.getShootItem(altMode)), x - 1 - offset, y - 1);
+				itemRenderer.renderItemIntoGUI(mc.fontRenderer, mc.getTextureManager(), new ItemStack(transformer.getShootItem()), x - 1 - offset, y - 1);
 				GL11.glDisable(GL11.GL_LIGHTING);
 				GL11.glDepthMask(true);
 				GL11.glEnable(GL11.GL_DEPTH_TEST);
@@ -217,7 +217,7 @@ public class GuiOverlay extends Gui {
 				GL11.glPushMatrix();
 				GL11.glTranslatef(x - 1 - offset, y + 16, 0);
 				GL11.glScalef(scale, scale, scale);
-				drawString(mc.fontRenderer, I18n.format("stats.ammo.name", I18n.format(transformer.getShootItem(altMode).getUnlocalizedName() + ".name")), 0, 0, 0xffffff);
+				drawString(mc.fontRenderer, I18n.format("stats.ammo.name", I18n.format(transformer.getShootItem().getUnlocalizedName() + ".name")), 0, 0, 0xffffff);
 				GL11.glPopMatrix();
 			}
 		}

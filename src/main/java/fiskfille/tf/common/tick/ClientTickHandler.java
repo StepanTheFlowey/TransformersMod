@@ -144,7 +144,7 @@ public final class ClientTickHandler {
 
 						final int altMode = TFData.ALT_MODE.get(player);
 						if(transformer.canZoom(player) && TFHelper.isFullyTransformed(player) && TFKeyBinds.keyBindingZoom.getIsKeyPressed() && !TFKeyBinds.keyBindingViewFront.getIsKeyPressed()) {
-							thirdPersonDistance = transformer.getZoomAmount(player, altMode);
+							thirdPersonDistance = transformer.getZoomAmount();
 						}
 						else {
 							thirdPersonDistance = transformer.getThirdPersonDistance(player, altMode);

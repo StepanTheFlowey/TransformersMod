@@ -62,7 +62,7 @@ public abstract class Transformer {
 		return false;
 	}
 
-	public float getZoomAmount(final EntityPlayer player, final int altMode) {
+	public float getZoomAmount() {
 		return 0.1F;
 	}
 
@@ -84,7 +84,7 @@ public abstract class Transformer {
 
 	public abstract void updateMovement(EntityPlayer player, int altMode);
 
-	public Item getShootItem(final int altMode) {
+	public Item getShootItem() {
 		return null;
 	}
 

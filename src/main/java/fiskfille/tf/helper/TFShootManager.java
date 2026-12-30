@@ -53,7 +53,7 @@ public final class TFShootManager {
 							shootCooldown--;
 						}
 
-						final Item ammo = transformer.getShootItem(altMode);
+						final Item ammo = transformer.getShootItem();
 
 						if(ammo != null) {
 							final int ammoCount = getShotsLeft(player, transformer, ammo, altMode);
@@ -150,7 +150,7 @@ public final class TFShootManager {
 						TFNetworkManager.networkWrapper.sendToServer(new MessageLaserShoot(player, false));
 					}
 					else {
-						if(!laserFilling && (player.inventory.hasItem(transformer.getShootItem(altMode)) || player.capabilities.isCreativeMode)) {
+						if(!laserFilling && (player.inventory.hasItem(transformer.getShootItem()) || player.capabilities.isCreativeMode)) {
 							TFNetworkManager.networkWrapper.sendToServer(new MessageLaserShoot(player, true));
 							laserFilling = true;
 						}
@@ -161,7 +161,7 @@ public final class TFShootManager {
 				if(shotsLeft > 0) {
 					if(shootCooldown <= 0) {
 						if(transformer.canShoot(player, altMode)) {
-							final Item shootItem = transformer.getShootItem(altMode);
+							final Item shootItem = transformer.getShootItem();
 							final boolean isCreative = player.capabilities.isCreativeMode;
 
 							if(isCreative || player.inventory.hasItem(shootItem)) {

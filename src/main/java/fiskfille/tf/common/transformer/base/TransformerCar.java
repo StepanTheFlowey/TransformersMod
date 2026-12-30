@@ -52,7 +52,7 @@ public abstract class TransformerCar extends Transformer {
 	}
 
 	@Override
-	public Item getShootItem(final int altMode) {
+	public Item getShootItem() {
 		return TFItems.missile;
 	}
 

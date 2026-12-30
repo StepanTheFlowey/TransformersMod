@@ -48,7 +48,7 @@ public abstract class TransformerTank extends Transformer {
 	}
 
 	@Override
-	public Item getShootItem(final int altMode) {
+	public Item getShootItem() {
 		return TFItems.tankShell;
 	}
 

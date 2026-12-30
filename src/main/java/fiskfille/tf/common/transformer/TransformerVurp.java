@@ -55,7 +55,7 @@ public class TransformerVurp extends TransformerCar {
 	}
 
 	@Override
-	public Item getShootItem(final int altMode) {
+	public Item getShootItem() {
 		return Item.getItemFromBlock(TFBlocks.energonCube);
 	}
 

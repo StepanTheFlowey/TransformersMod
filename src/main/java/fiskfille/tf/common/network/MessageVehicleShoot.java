@@ -78,7 +78,7 @@ public class MessageVehicleShoot implements IMessage {
 						final int altMode = TFData.ALT_MODE.get(from);
 
 						if(transformer.canShoot(from, altMode) && TFHelper.isFullyTransformed(from)) {
-							final Item shootItem = transformer.getShootItem(altMode);
+							final Item shootItem = transformer.getShootItem();
 							final boolean isCreative = from.capabilities.isCreativeMode;
 							final boolean hasAmmo = isCreative || from.inventory.hasItem(shootItem);
 
