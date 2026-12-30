@@ -106,43 +106,43 @@ public final class TFEnergyHelper {
 					boolean flag6 = true;
 					boolean flag3 = true;
 					boolean flag4 = true;
-					double d0 = 999D;
-					double d1 = 999D;
-					double d2 = 999D;
+					double d0 = 999;
+					double d1 = 999;
+					double d2 = 999;
 
 					if(x > x1) {
-						d0 = x1 + 1D;
+						d0 = x1 + 1;
 					}
 					else if(x < x1) {
-						d0 = x1 + 0D;
+						d0 = x1;
 					}
 					else {
 						flag6 = false;
 					}
 
 					if(y > y1) {
-						d1 = y1 + 1D;
+						d1 = y1 + 1;
 					}
 					else if(y < y1) {
-						d1 = y1 + 0D;
+						d1 = y1;
 					}
 					else {
 						flag3 = false;
 					}
 
 					if(z > z1) {
-						d2 = z1 + 1D;
+						d2 = z1 + 1;
 					}
 					else if(z < z1) {
-						d2 = z1 + 0D;
+						d2 = z1;
 					}
 					else {
 						flag4 = false;
 					}
 
-					double d3 = 999D;
-					double d4 = 999D;
-					double d5 = 999D;
+					double d3 = 999;
+					double d4 = 999;
+					double d5 = 999;
 					final double d6 = dst.xCoord - src.xCoord;
 					final double d7 = dst.yCoord - src.yCoord;
 					final double d8 = dst.zCoord - src.zCoord;
@@ -239,13 +239,9 @@ public final class TFEnergyHelper {
 
 				return flag2 ? movingobjectposition2 : null;
 			}
-			else {
-				return null;
-			}
 		}
-		else {
-			return null;
-		}
+
+		return null;
 	}
 
 	public static ArrayList<ReceiverEntry> getReceiversToPower(final IEnergyTransmitter transmitter) {
@@ -320,10 +316,10 @@ public final class TFEnergyHelper {
 	public static void applyEnergyUsage(final EnergyStorage storage) {
 		final float usage = storage.getUsage();
 
-		if(usage < 0F) {
+		if(usage < 0) {
 			storage.remove(-usage, false);
 		}
-		else if(usage > 0F) {
+		else if(usage > 0) {
 			storage.add(usage, false);
 		}
 	}
