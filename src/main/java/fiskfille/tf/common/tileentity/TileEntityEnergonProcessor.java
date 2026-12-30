@@ -193,9 +193,7 @@ public class TileEntityEnergonProcessor extends TileEntityMachineContainer imple
 		if(itemstack != null && isItemValidForSlot(1, itemstack) && canActivate()) {
 			final IEnergon ienergon = (IEnergon) (itemstack.getItem() instanceof ItemBlock ? Block.getBlockFromItem(itemstack.getItem()) : itemstack.getItem());
 
-			if(data.getFluidAmount() + ienergon.getMass() <= data.getCapacity()) {
-				return true;
-			}
+			return data.getFluidAmount() + ienergon.getMass() <= data.getCapacity();
 		}
 
 		return false;
