@@ -153,9 +153,7 @@ public class BlockDisplayStation extends BlockMachineBase {
 		try {
 			TFNetworkManager.networkWrapper.sendTo(new MessageUpdateArmor(player, armor, armorSlot), (EntityPlayerMP) player);
 		}
-		catch(final Exception e) {
-
-		}
+		catch(final Exception ignored) {}
 	}
 
 	@Override
