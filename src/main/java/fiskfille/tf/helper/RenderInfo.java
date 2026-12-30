@@ -7,12 +7,9 @@ import net.minecraft.init.Blocks;
 import net.minecraft.util.IIcon;
 
 public final class RenderInfo {
-	public double minX = 0D;
-	public double minY = 0D;
-	public double minZ = 0D;
-	public double maxX = 1D;
-	public double maxY = 1D;
-	public double maxZ = 1D;
+	public double maxX = 1;
+	public double maxY = 1;
+	public double maxZ = 1;
 	public Block baseBlock = Blocks.sand;
 	public IIcon texture = null;
 	public IIcon[] textureArray = null;
@@ -41,7 +38,7 @@ public final class RenderInfo {
 		final Tessellator tessellator = Tessellator.instance;
 		tessellator.startDrawingQuads();
 
-		renderBlocks.setRenderBounds(minX, minY, minZ, maxX, maxY, maxZ);
+		renderBlocks.setRenderBounds(0, 0, 0, maxX, maxY, maxZ);
 
 		if(renderSide[0]) {
 			tessellator.setNormal(0, -1, 0);
