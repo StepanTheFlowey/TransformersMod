@@ -48,13 +48,7 @@ public class GuiOverlay extends Gui {
 			final EntityPlayer player = mc.thePlayer;
 
 			if(event.type == ElementType.HOTBAR) {
-				final Transformer transformer = TFHelper.getTransformer(player);
-				final boolean flag = transformer == null || transformer.renderSpeedAndNitro(player, TFData.ALT_MODE.get(player));
-
-				if(flag) {
-					renderNitroAndSpeed(event, player);
-				}
-
+				renderNitroAndSpeed(event, player);
 				renderKatanaDash(width, height, player);
 				renderShotsLeft(width, height, player);
 				renderLaserCharge(player);

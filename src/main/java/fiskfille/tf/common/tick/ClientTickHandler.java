@@ -53,32 +53,30 @@ public final class ClientTickHandler {
 				}
 
 				if(player == mc.thePlayer) {
-					if(transformer.overrideFirstPerson(player, altMode)) {
-						final GameSettings gameSettings = mc.gameSettings;
+					final GameSettings gameSettings = mc.gameSettings;
 
-						if(transformationTimer >= 0.5F) {
-							if(TFKeyBinds.keyBindingViewFront.getIsKeyPressed() && mc.currentScreen == null) {
-								gameSettings.thirdPersonView = 2;
-							}
-							else if(TFKeyBinds.keyBindingVehicleFirstPerson.getIsKeyPressed()) {
-								gameSettings.thirdPersonView = 0;
-							}
-							else {
-								gameSettings.thirdPersonView = 1;
-							}
+					if(transformationTimer >= 0.5F) {
+						if(TFKeyBinds.keyBindingViewFront.getIsKeyPressed() && mc.currentScreen == null) {
+							gameSettings.thirdPersonView = 2;
 						}
-
-						boolean useNitro = false;
-						if(transformationTimer >= 0.5F && transformer.canUseNitro(player, altMode)) {
-							useNitro = gameSettings.keyBindForward.getIsKeyPressed() && (gameSettings.keyBindSprint.getIsKeyPressed());
+						else if(TFKeyBinds.keyBindingVehicleFirstPerson.getIsKeyPressed()) {
+							gameSettings.thirdPersonView = 0;
 						}
+						else {
+							gameSettings.thirdPersonView = 1;
+						}
+					}
 
-						TFData.BOOSTING.set(player, useNitro);
+					boolean useNitro = false;
+					if(transformationTimer >= 0.5F && transformer.canUseNitro(player, altMode)) {
+						useNitro = gameSettings.keyBindForward.getIsKeyPressed() && (gameSettings.keyBindSprint.getIsKeyPressed());
+					}
 
-						if(TFData.TRANSFORM_PROGRESS.get(player) == 0 && TFData.PREV_TRANSFORM_PROGRESS.get(player) > 0) {
-							if(TFConfig.firstPersonAfterTransformation) {
-								gameSettings.thirdPersonView = 0;
-							}
+					TFData.BOOSTING.set(player, useNitro);
+
+					if(TFData.TRANSFORM_PROGRESS.get(player) == 0 && TFData.PREV_TRANSFORM_PROGRESS.get(player) > 0) {
+						if(TFConfig.firstPersonAfterTransformation) {
+							gameSettings.thirdPersonView = 0;
 						}
 					}
 				}

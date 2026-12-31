@@ -41,15 +41,10 @@ public final class CommonEventHandler {
 
 	@SubscribeEvent
 	public void onHit(final LivingAttackEvent event) {
-		final Entity cause = event.source.getEntity();
+		if(!event.source.isProjectile()) {
+			final Entity cause = event.source.getEntity();
 
-		if(cause instanceof EntityPlayer) {
-			final EntityPlayer player = (EntityPlayer) cause;
-			final Transformer transformer = TFHelper.getTransformer(player);
-
-			final int altMode = TFData.ALT_MODE.get(player);
-
-			if(TFHelper.isFullyTransformed(player) && !event.source.isProjectile() && (transformer == null || transformer.canInteractInVehicleMode(player, altMode))) {
+			if(cause instanceof EntityPlayer && TFHelper.isFullyTransformed((EntityPlayer) cause)) {
 				event.setCanceled(true);
 			}
 		}
@@ -80,12 +75,7 @@ public final class CommonEventHandler {
 
 	@SubscribeEvent
 	public void onBlockBreak(final BlockEvent.BreakEvent event) {
-		final EntityPlayer player = event.getPlayer();
-		final Transformer transformer = TFHelper.getTransformer(player);
-
-		final int altMode = TFData.ALT_MODE.get(player);
-
-		if(TFHelper.isFullyTransformed(player) && (transformer == null || transformer.canInteractInVehicleMode(player, altMode))) {
+		if(TFHelper.isFullyTransformed(event.getPlayer())) {
 			event.setCanceled(true);
 		}
 	}
@@ -119,12 +109,7 @@ public final class CommonEventHandler {
 
 	@SubscribeEvent
 	public void onEntityInteract(final EntityInteractEvent event) {
-		final EntityPlayer player = event.entityPlayer;
-		final Transformer transformer = TFHelper.getTransformer(player);
-
-		final int altMode = TFData.ALT_MODE.get(player);
-
-		if(TFHelper.isFullyTransformed(player) && (transformer == null || transformer.canInteractInVehicleMode(player, altMode))) {
+		if(TFHelper.isFullyTransformed(event.entityPlayer)) {
 			event.setCanceled(true);
 		}
 	}
@@ -234,7 +219,6 @@ public final class CommonEventHandler {
 	public void onLivingFall(final LivingFallEvent event) {
 		if(event.entity instanceof EntityPlayer) {
 			final EntityPlayer player = (EntityPlayer) event.entity;
-
 			final Transformer transformer = TFHelper.getTransformer(player);
 
 			if(transformer != null) {

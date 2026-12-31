@@ -139,30 +139,6 @@ public abstract class Transformer {
 		return false;
 	}
 
-	public boolean disableViewBobbing(final EntityPlayer player, final int altMode) {
-		return true;
-	}
-
-	public boolean disableStepSounds(final EntityPlayer player, final int altMode) {
-		return true;
-	}
-
-	public boolean overrideFirstPerson(final EntityPlayer player, final int altMode) {
-		return true;
-	}
-
-	public boolean renderSpeedAndNitro(final EntityPlayer player, final int altMode) {
-		return true;
-	}
-
-	/**
-	 * @param player The player
-	 * @return Whether this Transformer can interact with the world while in vehicle mode, i.e. break blocks, damage entities, etc.
-	 */
-	public boolean canInteractInVehicleMode(final EntityPlayer player, final int altMode) {
-		return true;
-	}
-
 	public int getAltModeCount() {
 		return 1;
 	}

@@ -135,21 +135,14 @@ public final class ClientEventHandler {
 
 	@SubscribeEvent
 	public void onTransform(final PlayerTransformEvent event) {
-		final EntityPlayer player = event.entityPlayer;
-		final Transformer transformer = event.transformer;
-
-		if(player == mc.thePlayer) {
-			final boolean isTransformed = event.altMode != -1;
-
-			if(transformer == null || transformer.disableViewBobbing(player, event.altMode)) {
-				if(isTransformed) {
-					final GameSettings gameSettings = mc.gameSettings;
-					prevViewBobbing = gameSettings.viewBobbing;
-					gameSettings.viewBobbing = false;
-				}
-				else {
-					mc.gameSettings.viewBobbing = prevViewBobbing;
-				}
+		if(event.entityPlayer == mc.thePlayer) {
+			if(event.altMode != -1) {
+				final GameSettings gameSettings = mc.gameSettings;
+				prevViewBobbing = gameSettings.viewBobbing;
+				gameSettings.viewBobbing = false;
+			}
+			else {
+				mc.gameSettings.viewBobbing = prevViewBobbing;
 			}
 		}
 	}
@@ -160,11 +153,7 @@ public final class ClientEventHandler {
 			final EntityPlayer player = (EntityPlayer) event.entity;
 
 			if(event.name.startsWith("step.") && TFHelper.isFullyTransformed(player)) {
-				final Transformer transformer = TFHelper.getTransformer(player);
-
-				final int altMode = TFData.ALT_MODE.get(player);
-
-				if(transformer != null && transformer.disableStepSounds(player, altMode)) {
+				if(TFHelper.getTransformer(player) != null) {
 					event.setCanceled(true);
 				}
 			}
