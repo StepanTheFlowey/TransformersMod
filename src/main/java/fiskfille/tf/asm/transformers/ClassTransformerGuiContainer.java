@@ -1,9 +1,11 @@
 package fiskfille.tf.asm.transformers;
 
 import fiskfille.tf.asm.ASMHooksClient;
-import fiskfille.tf.asm.TFTranslator;
 import org.objectweb.asm.Type;
-import org.objectweb.asm.tree.*;
+import org.objectweb.asm.tree.AbstractInsnNode;
+import org.objectweb.asm.tree.InsnList;
+import org.objectweb.asm.tree.MethodInsnNode;
+import org.objectweb.asm.tree.MethodNode;
 
 public class ClassTransformerGuiContainer extends ClassTransformerMethodProcess {
 	public ClassTransformerGuiContainer() {
@@ -18,9 +20,7 @@ public class ClassTransformerGuiContainer extends ClassTransformerMethodProcess 
 			final AbstractInsnNode node = method.instructions.get(i);
 
 			if(node.getOpcode() == RETURN) {
-				list.add(new VarInsnNode(ALOAD, 0));
-				list.add(new VarInsnNode(ALOAD, 1));
-				list.add(new MethodInsnNode(INVOKESTATIC, Type.getInternalName(ASMHooksClient.class), "renderSlotPost", TFTranslator.getMappedName("(Lbex;Laay;)V", "(Lnet/minecraft/client/gui/inventory/GuiContainer;Lnet/minecraft/inventory/Slot;)V"), false));
+				list.add(new MethodInsnNode(INVOKESTATIC, Type.getInternalName(ASMHooksClient.class), "renderSlotPost", "()V", false));
 			}
 
 			list.add(node);
