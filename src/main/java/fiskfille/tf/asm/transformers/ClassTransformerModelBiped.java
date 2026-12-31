@@ -8,9 +8,6 @@ import org.objectweb.asm.tree.*;
 import java.util.List;
 
 public class ClassTransformerModelBiped extends ClassTransformerBase {
-	public static String varPlayer;
-	public static String varEntity;
-
 	public ClassTransformerModelBiped() {
 		super("net.minecraft.client.model.ModelBiped");
 	}
@@ -55,8 +52,5 @@ public class ClassTransformerModelBiped extends ClassTransformerBase {
 	}
 
 	@Override
-	public void setupMappings() {
-		varPlayer = TFTranslator.getMappedName("yz", "net/minecraft/entity/player/EntityPlayer");
-		varEntity = TFTranslator.getMappedName("sa", "net/minecraft/entity/Entity");
-	}
+	public void setupMappings() {}
 }
